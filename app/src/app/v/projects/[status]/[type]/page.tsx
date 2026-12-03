@@ -10,10 +10,9 @@ import { TYPE_COLOR, TYPE_LABEL } from '@/lib/projectTypes';
 import projectLatest from '@/data/project-latest.json';
 import type { ProjectMeta, ProjectContribution, LabelStatus, ProjectType } from '@/types/dashboard';
 
-export const dynamic = 'force-dynamic';
 
 interface PageProps {
-  searchParams: Promise<{ status?: string; type?: string }>;
+  params: Promise<{ status: string; type: string }>;
 }
 
 /** ID 오름차순 정렬 — 숫자 부분 기준, 동일하면 알파벳 (03a < 03b) */
@@ -24,8 +23,8 @@ function sortByIdAscending(a: ProjectMeta, b: ProjectMeta): number {
   return a.id.localeCompare(b.id);
 }
 
-export default async function ProjectsIndexPage({ searchParams }: PageProps) {
-  const sp = await searchParams;
+export default async function ProjectsIndexPage({ params }: PageProps) {
+  const sp = await params;
   const filter = (sp.status as LabelStatus | 'all' | undefined) ?? 'all';
   const typeFilter = (sp.type as ProjectType | 'all' | undefined) ?? 'all';
 
@@ -460,4 +459,9 @@ function TypeFilterChips({ active, counts, statusParam }: TypeFilterChipsProps) 
       })}
     </div>
   );
+}
+
+/* 처음 열릴 때 한 번 그리고 다음 배포까지 저장해 둔다 (CPU 절약) */
+export async function generateStaticParams() {
+  return [];
 }

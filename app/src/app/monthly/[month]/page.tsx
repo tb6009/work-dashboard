@@ -23,7 +23,6 @@ import TokenSummary from '@/components/TokenSummary';
 import { aggregateWeeks } from '@/lib/tokens';
 import type { ProjectType, WeeklySnapshot, MonthlyRetro } from '@/types/dashboard';
 
-export const dynamic = 'force-dynamic';
 
 interface PageProps {
   params: Promise<{ month: string }>;
@@ -838,4 +837,9 @@ function RetroSection({ retro }: { retro: MonthlyRetro }) {
       </div>
     </section>
   );
+}
+
+/* 처음 열릴 때 한 번 그리고 다음 배포까지 저장해 둔다 (CPU 절약) */
+export async function generateStaticParams() {
+  return [];
 }

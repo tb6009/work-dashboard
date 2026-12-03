@@ -23,7 +23,6 @@ import ExternalAIUsage from '@/components/ExternalAIUsage';
 import { aggregateWeek } from '@/lib/tokens';
 import type { ProjectContribution, ProjectType } from '@/types/dashboard';
 
-export const dynamic = 'force-dynamic';
 
 export default async function Home() {
   const currentWeekId = await getCurrentWeekId();

@@ -10,14 +10,17 @@ import {
 } from '@/lib/calendar';
 import Link from 'next/link';
 
-export const dynamic = 'force-dynamic';
-
-interface PageProps {
-  searchParams: Promise<{ w?: string }>;
+export async function generateStaticParams() {
+  return [...(await listWeekIds()), 'latest'].map((w) => ({ w }));
 }
 
-export default async function DailyPage({ searchParams }: PageProps) {
-  const sp = await searchParams;
+interface PageProps {
+  params: Promise<{ w: string }>;
+}
+
+export default async function DailyPage({ params }: PageProps) {
+  const { w } = await params;
+  const sp = { w: w === 'latest' ? undefined : w };
   const fallbackWeekId = await getCurrentWeekId();
   const selectedWeekId = sp.w ?? fallbackWeekId;
   const week = await loadWeek(selectedWeekId);

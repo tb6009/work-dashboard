@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AuthButton from './AuthButton';
 
 type NavKey = 'current' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'projects';
 
@@ -103,44 +104,7 @@ export default function Topbar({
             <span style={{ color: 'var(--gray-300)' }}>Next · {nextRefresh}</span>
           </div>
 
-          {userLabel && signOutAction ? (
-            <form action={signOutAction}>
-              <button
-                type="submit"
-                title={`Logged in as ${userLabel}`}
-                style={{
-                  padding: '4px 10px',
-                  fontSize: 'var(--text-2xs)',
-                  fontWeight: 600,
-                  letterSpacing: 'var(--tracking-wide)',
-                  color: 'var(--gray-700)',
-                  background: 'var(--gray-100)',
-                  border: 'none',
-                  cursor: 'pointer',
-                  textTransform: 'uppercase',
-                }}
-              >
-                {userLabel} · LOGOUT
-              </button>
-            </form>
-          ) : (
-            <Link
-              href="/login"
-              style={{
-                padding: '4px 10px',
-                fontSize: 'var(--text-2xs)',
-                fontWeight: 600,
-                letterSpacing: 'var(--tracking-wide)',
-                color: 'var(--gray-500)',
-                background: 'transparent',
-                border: 'var(--border-1)',
-                textDecoration: 'none',
-                textTransform: 'uppercase',
-              }}
-            >
-              LOGIN
-            </Link>
-          )}
+          <AuthButton />
         </div>
       </div>
     </header>

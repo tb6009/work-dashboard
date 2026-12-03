@@ -10,7 +10,6 @@ import { TYPE_COLOR } from '@/lib/projectTypes';
 import TokenSummary from '@/components/TokenSummary';
 import { aggregateWeeks } from '@/lib/tokens';
 
-export const dynamic = 'force-dynamic';
 
 interface PageProps {
   params: Promise<{ year: string }>;
@@ -537,4 +536,9 @@ function NotAvailable({
       </div>
     </div>
   );
+}
+
+/* 처음 열릴 때 한 번 그리고 다음 배포까지 저장해 둔다 (CPU 절약) */
+export async function generateStaticParams() {
+  return [];
 }

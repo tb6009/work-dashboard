@@ -502,3 +502,8 @@ function PlaceholderPanel({ name }: { name: string }) {
     </div>
   );
 }
+
+/* 처음 열릴 때 한 번 그리고 다음 배포까지 저장해 둔다 (CPU 절약) */
+export async function generateStaticParams() {
+  return [];
+}

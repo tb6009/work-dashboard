@@ -9,6 +9,7 @@ import { aggregateWeek } from '@/lib/tokens';
 import {
   loadWeek,
   getCurrentWeekId,
+  listWeekIds,
   getProject,
 } from '@/lib/data';
 import {
@@ -18,14 +19,17 @@ import {
   getCurrentWeekId as calCurrentWeekId,
 } from '@/lib/calendar';
 
-export const dynamic = 'force-dynamic';
-
-interface PageProps {
-  searchParams: Promise<{ w?: string }>;
+export async function generateStaticParams() {
+  return [...(await listWeekIds()), 'latest'].map((w) => ({ w }));
 }
 
-export default async function WeeklyPage({ searchParams }: PageProps) {
-  const sp = await searchParams;
+interface PageProps {
+  params: Promise<{ w: string }>;
+}
+
+export default async function WeeklyPage({ params }: PageProps) {
+  const { w } = await params;
+  const sp = { w: w === 'latest' ? undefined : w };
 
   // 선택된 주차 = 쿼리스트링 ?w= / 없으면 가장 최근 데이터 있는 주차
   const fallbackWeekId = await getCurrentWeekId();

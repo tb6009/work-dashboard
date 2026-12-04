@@ -7,10 +7,10 @@
   "status": "current",
   "summary": "2026 교재개발 구성 개정과 이미지 제작기획으로 주를 열었고, 기람테크는 AI 디자인 가이드를 v0.8까지 올렸다. 디자인실무프로젝트2는 KPS 브랜드 에센스 북 구성안과 딥체크 성과 보고서를 진행 중이다.",
   "kpis": {
-    "activeProjects": 9,
+    "activeProjects": 11,
     "sessions": 0,
     "newProjects": 5,
-    "filesChanged": 471
+    "filesChanged": 475
   },
   "daily": [
     {
@@ -109,7 +109,8 @@
         "03",
         "1303",
         "1300",
-        "063"
+        "063",
+        "02"
       ],
       "entries": [
         {
@@ -152,6 +153,30 @@
           }
         },
         {
+          "projectId": "02",
+          "did": "[ai] (no file changes)",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 36,
+                "out": 7390,
+                "cache_read": 1399977,
+                "cache_write": 107918,
+                "messages": 16,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 36,
+              "out": 7390,
+              "cache_read": 1399977,
+              "cache_write": 107918,
+              "messages": 16
+            },
+            "costUSD": 0
+          }
+        },
+        {
           "projectId": "1300",
           "did": "[fs scan] 12주차.md · 13주차.md · PROJECT_CONTEXT.md"
         }
@@ -160,8 +185,22 @@
     {
       "date": "2026-12-04",
       "weekday": "금",
-      "filesChanged": 0,
-      "topProjectIds": []
+      "filesChanged": 4,
+      "topProjectIds": [
+        "039",
+        "0310"
+      ],
+      "entries": [
+        {
+          "projectId": "039",
+          "did": "RISE 의왕시 디자인터칭데이",
+          "logFilePath": "/Users/jinhyunpark/Documents/cloude_Code/docs/logs/20261204_log.md"
+        },
+        {
+          "projectId": "0310",
+          "did": "[fs scan] KGPS_시각화_콘텐츠구성안.md · KGPS_일반인과투자자_도판원고_v0.2.md"
+        }
+      ]
     },
     {
       "date": "2026-12-05",
@@ -222,13 +261,13 @@
     "021"
   ],
   "labelChanges": [],
-  "buildAt": "2026-12-03T10:52:38.281Z",
+  "buildAt": "2026-12-04T02:18:47.299Z",
   "tokens": {
     "total": {
-      "in": 152,
-      "out": 37751,
-      "cache_read": 7807812,
-      "cache_write": 141586
+      "in": 188,
+      "out": 45141,
+      "cache_read": 9207789,
+      "cache_write": 249504
     },
     "costUSD": 0,
     "costKRW": 0
@@ -519,18 +558,39 @@
       {
         "date": "2026-12-03",
         "projectId": "1303",
-        "in": 330446,
-        "out": 5465,
-        "cache_read": 2962944,
+        "in": 330632,
+        "out": 6358,
+        "cache_read": 3298048,
         "cache_write": 0,
-        "requests": 10,
+        "requests": 11,
         "byModel": {
           "gpt-6.1-sol": {
-            "in": 330446,
-            "out": 5465,
-            "cache_read": 2962944,
+            "in": 330632,
+            "out": 6358,
+            "cache_read": 3298048,
             "cache_write": 0,
-            "messages": 10
+            "messages": 11
+          }
+        },
+        "attribution": [
+          "explicit-user-path"
+        ]
+      },
+      {
+        "date": "2026-12-04",
+        "projectId": "03",
+        "in": 358222,
+        "out": 12984,
+        "cache_read": 1402112,
+        "cache_write": 0,
+        "requests": 16,
+        "byModel": {
+          "gpt-6.2-astra": {
+            "in": 358222,
+            "out": 12984,
+            "cache_read": 1402112,
+            "cache_write": 0,
+            "messages": 16
           }
         },
         "attribution": [
@@ -539,8 +599,8 @@
       }
     ],
     "audit": {
-      "response-id": 1532,
-      "assigned": 1478,
+      "response-id": 1549,
+      "assigned": 1495,
       "unassigned": 54
     },
     "note": "Codex output includes reasoning; cached input is a subset of input, separated here. Same-turn tool-path attribution is an inference. Claude entry.tokens unchanged. Unassigned usage is not distributed."
@@ -549,11 +609,11 @@
     "codex": {
       "byModel": {
         "gpt-6.1-sol": {
-          "in": 935609,
-          "cached": 4405760,
-          "out": 12209,
-          "turns": 25,
-          "costUSD": 0
+          "in": 935795,
+          "cached": 4740864,
+          "out": 13102,
+          "turns": 26,
+          "costUSD": 0.0
         },
         "gpt-6-astra": {
           "in": 1249085,
@@ -563,37 +623,38 @@
           "costUSD": 52.57
         },
         "gpt-6.2-astra": {
-          "in": 1670612,
-          "cached": 89529216,
-          "out": 297499,
-          "turns": 566,
-          "costUSD": 0
+          "in": 2028834,
+          "cached": 90931328,
+          "out": 310483,
+          "turns": 582,
+          "costUSD": 0.0
         },
         "gpt-6.2-sol": {
           "in": 2098500,
           "cached": 162931712,
           "out": 391964,
           "turns": 704,
-          "costUSD": 0
+          "costUSD": 0.0
         },
         "codex-auto-review": {
           "in": 241687,
           "cached": 137600,
           "out": 1281,
           "turns": 9,
-          "costUSD": 0
+          "costUSD": 0.0
         }
       },
       "costUSD": 52.57,
       "costByDay": {
-        "2026-11-30": 0,
+        "2026-11-30": 0.0,
         "2026-12-01": 8.96,
         "2026-12-02": 23.99,
-        "2026-12-03": 19.62
+        "2026-12-03": 19.62,
+        "2026-12-04": 0.0
       },
       "audit": {
-        "response-id": 1532,
-        "assigned": 1478,
+        "response-id": 1549,
+        "assigned": 1495,
         "unassigned": 54
       },
       "unpricedModels": [
@@ -617,10 +678,10 @@
           "cached": 3588760,
           "out": 16120,
           "requests": 28,
-          "costUSD": 0
+          "costUSD": 0.0
         }
       },
-      "costUSD": 0,
+      "costUSD": 0.0,
       "estimated": true,
       "audit": {
         "databasesSeen": 70,

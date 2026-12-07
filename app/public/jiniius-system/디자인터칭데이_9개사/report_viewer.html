@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jiniius · 기업 분석 보고서 뷰어</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root { --bg-desk:#f0eee9; --bg:#ffffff; --fg:#000000; --mute:#8a8a8a; --mute-10:#fafafa; --line:#e6e6e6; --accent:#ffd900; }
+    * { box-sizing: border-box; font-style: normal !important; }
+    body { margin: 0; padding: 28px 24px 80px; font: 17px/1.75 'Pretendard Variable', Pretendard, system-ui, sans-serif; color: var(--fg); background: var(--bg-desk); -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .btn { text-decoration: none; border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 7px 14px; font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color 0.15s; }
+    .btn:hover { border-color: var(--fg); }
+    .btn-accent { background: var(--fg); color: var(--bg); border-color: var(--fg); font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; }
+    article { background: var(--bg); border: 1px solid var(--line); padding: 56px 68px; }
+    h1 { margin-top: 0; font-size: 36px; font-weight: 400; letter-spacing: -0.025em; border-bottom: 1px solid var(--fg); padding-bottom: 18px; line-height: 1.2; }
+    h2 { margin-top: 44px; font-size: 22px; font-weight: 500; color: var(--fg); border-top: 1px solid var(--line); padding-top: 24px; letter-spacing: -0.01em; }
+    h3 { margin-top: 28px; font-size: 17.5px; font-weight: 600; color: var(--fg); }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+    th { border-bottom: 1px solid var(--fg); padding: 0 14px 10px 0; text-align: left; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 11.5px; color: var(--mute); letter-spacing: 0.05em; }
+    td { border-top: 1px solid var(--line); padding: 14px 14px 14px 0; text-align: left; vertical-align: top; }
+    tbody tr:first-child td { border-top: none; }
+    tbody tr:hover td { background: var(--mute-10); }
+    code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; background: var(--mute-10); border: 1px solid var(--line); padding: 1px 5px; font-size: 13.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
+    @media (max-width: 760px) { article { padding: 28px 22px; } h1 { font-size: 26px; } }
+    @media print { .bar { display: none; } body { background: #fff; padding: 0; } article { border: none; padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="index.html">← 포털 홈</a><a class="btn" href="dashboard.html">10개사 대시보드</a>
+        <a class="btn" href="gallery.html">실물 캡처 갤러리</a>
+        <a class="btn" href="keyword_network.html">인텐트 관계망</a>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <a class="btn" id="rawLink" href="#" target="_blank">원본 MD 열기</a>
+        <button class="btn btn-accent" onclick="window.print()">인쇄 / PDF 저장</button>
+      </div>
+    </div>
+    <article id="content">보고서를 불러오는 중입니다...</article>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const file = params.get("file") || "md/00_의왕시_9개사_1차_종합분석리포트_v1.0.md";
+    document.getElementById("rawLink").href = file;
+
+    function esc(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function inlineFmt(s) {
+      return esc(s)
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" style="color:#000000;border-bottom:1px solid #000000;text-decoration:none;font-weight:500;">$1</a>');
+    }
+    function mdToHtml(md) {
+      const lines = md.replace(/\r/g, "").split("\n");
+      let out = [], i = 0;
+      while (i < lines.length) {
+        const line = lines[i];
+        if (!line.trim()) { i++; continue; }
+        if (/^---+$/.test(line.trim())) { out.push("<hr>"); i++; continue; }
+        if (line.startsWith("### ")) { out.push("<h3>" + inlineFmt(line.slice(4)) + "</h3>"); i++; continue; }
+        if (line.startsWith("## ")) { out.push("<h2>" + inlineFmt(line.slice(3)) + "</h2>"); i++; continue; }
+        if (line.startsWith("# ")) { out.push("<h1>" + inlineFmt(line.slice(2)) + "</h1>"); i++; continue; }
+        // Table
+        if (line.trim().startsWith("|") && i + 1 < lines.length && lines[i + 1].trim().startsWith("|") && lines[i + 1].includes("---")) {
+          const headCells = line.trim().slice(1, -1).split("|").map(c => "<th>" + inlineFmt(c.trim()) + "</th>").join("");
+          i += 2;
+          let bodyRows = "";
+          while (i < lines.length && lines[i].trim().startsWith("|")) {
+            const cells = lines[i].trim().slice(1, -1).split("|").map(c => "<td>" + inlineFmt(c.trim()) + "</td>").join("");
+            bodyRows += "<tr>" + cells + "</tr>";
+            i++;
+          }
+          out.push("<table><thead><tr>" + headCells + "</tr></thead><tbody>" + bodyRows + "</tbody></table>");
+          continue;
+        }
+        // Unordered list
+        if (/^\s*[-*]\s+/.test(line)) {
+          let items = "";
+          while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+            items += "<li>" + inlineFmt(lines[i].replace(/^\s*[-*]\s+/, "")) + "</li>";
+            i++;
+          }
+          out.push("<ul>" + items + "</ul>");
+          continue;
+        }
+        // Ordered list
+        if (/^\s*\d+\.\s+/.test(line)) {
+          let items = "";
+          while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+            items += "<li>" + inlineFmt(lines[i].replace(/^\s*\d+\.\s+/, "")) + "</li>";
+            i++;
+          }
+          out.push("<ol>" + items + "</ol>");
+          continue;
+        }
+        out.push("<p>" + inlineFmt(line) + "</p>");
+        i++;
+      }
+      return out.join("\n");
+    }
+
+    fetch(file)
+      .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(md => {
+        document.getElementById("content").innerHTML = mdToHtml(md);
+        const h1 = document.querySelector("article h1");
+        if (h1) document.title = h1.textContent + " · jiniius";
+      })
+      .catch(err => {
+        document.getElementById("content").innerHTML = `<p style="color:#8a4b08;">보고서를 불러오지 못했습니다: ${esc(err.message)}<br>파일 경로: <code>${esc(file)}</code></p>`;
+      });
+  </script>
+</body>
+</html>

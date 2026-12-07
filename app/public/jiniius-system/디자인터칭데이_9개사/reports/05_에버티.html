@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05. 에버티 (EVERTEA) — 종합 분석 및 디자인 실행 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg-desk: #f0eee9;
+      --bg: #ffffff;
+      --fg: #000000;
+      --mute: #8a8a8a;
+      --mute-25: #bfbfbf;
+      --mute-10: #fafafa;
+      --line: #e6e6e6;
+      --line-soft: #f0f0f0;
+      --accent: #ffd900;
+      --ko: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+      --en: 'DM Sans', 'Pretendard Variable', system-ui, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; font-style: normal !important; }
+    html, body { margin: 0; padding: 0; background: var(--bg-desk); color: var(--fg); }
+    body {
+      font-family: var(--ko);
+      font-size: 17.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 24px 80px;
+    }
+
+    .desk-nav {
+      max-width: 1120px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .desk-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+    .desk-links a {
+      font-family: var(--ko);
+      font-size: 14.5px;
+      color: var(--mute);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .desk-links a:hover { color: var(--fg); }
+    .print-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 8px 15px;
+      border: 1px solid var(--fg);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .print-btn:hover { background: var(--fg); color: var(--bg); }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .running-head {
+      padding: 28px 72px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      text-transform: uppercase;
+    }
+
+    .rule { height: 1px; background: var(--line); margin: 0 72px; border: 0; }
+    .sec { padding: 68px 72px; }
+    .sec-masthead { padding: 84px 72px 68px; }
+
+    .sec-label {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .sec-label .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute); }
+    .sec-label .en { font-family: var(--en); font-size: 14px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg); }
+    .sec-label .ko { font-family: var(--ko); font-size: 14.5px; color: var(--mute); }
+
+    .mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--mute); text-transform: uppercase; }
+
+    .hl {
+      background-image: linear-gradient(transparent 56%, rgba(255, 217, 0, 0.72) 56%, rgba(255, 217, 0, 0.72) 92%, transparent 92%);
+      padding-inline: 0.06em;
+    }
+
+    .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute); margin-bottom: 22px; }
+    .title-display {
+      margin: 0;
+      font-family: var(--ko);
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--fg);
+    }
+    .title-en { font-family: var(--en); font-weight: 300; font-size: 21px; letter-spacing: -0.01em; color: var(--mute); margin-top: 10px; }
+    .channel-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .ch-link {
+      display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+      border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+      padding: 6px 12px; font-size: 14px; font-weight: 500; transition: border-color 0.15s, background 0.15s;
+    }
+    .ch-link:hover { border-color: var(--fg); background: var(--mute-10); }
+    .ch-link.ch-ppt { border-color: var(--fg); background: var(--mute-10); font-weight: 600; }
+    .ch-link.ch-ppt:hover { background: var(--fg); color: var(--bg); }
+    .ch-link.ch-ppt:hover .ch-type { color: var(--bg); border-right-color: #555; }
+    .ch-type {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em;
+      color: var(--mute); border-right: 1px solid var(--line); padding-right: 7px;
+    }
+    .ch-empty { font-size: 14px; color: var(--mute); border: 1px dashed var(--line); padding: 6px 12px; }
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 64px;
+      margin-top: 48px;
+      align-items: start;
+    }
+    .thesis {
+      font-size: 21.5px;
+      line-height: 1.62;
+      letter-spacing: -0.01em;
+      font-weight: 400;
+      color: var(--fg);
+      margin: 0;
+      max-width: 600px;
+    }
+    .meta-col {
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .meta-item .mk { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--mute); margin-bottom: 4px; }
+    .meta-item .mv { font-size: 15.5px; line-height: 1.52; color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .metric-val {
+      font-family: var(--en);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+      margin-top: 6px;
+    }
+    .metric-unit { font-size: 18px; color: var(--mute); }
+    .metric-sub { font-size: 14.5px; color: var(--mute); margin-top: 6px; line-height: 1.52; }
+
+    .lead { font-size: 17.5px; line-height: 1.72; color: var(--fg); max-width: 64ch; margin: 0 0 32px; }
+    .lead-mute { font-size: 16px; line-height: 1.7; color: var(--mute); max-width: 66ch; margin: 0 0 28px; }
+    .subhead { font-size: 15.5px; font-weight: 600; letter-spacing: -0.005em; color: var(--fg); margin: 44px 0 16px; }
+
+    .note-box {
+      padding: 22px 26px;
+      background: var(--mute-10);
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--fg);
+      max-width: 780px;
+      margin-bottom: 32px;
+    }
+    .note-box .mono { display: block; margin-bottom: 8px; }
+
+    table.ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15.5px;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+    }
+    table.ds-table thead th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      padding: 0 16px 12px 0;
+      border-bottom: 1px solid var(--fg);
+      text-transform: uppercase;
+    }
+    table.ds-table tbody td {
+      padding: 18px 16px 18px 0;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--fg);
+    }
+    table.ds-table tbody tr:first-child td { border-top: none; }
+    table.ds-table tbody tr:hover td { background: var(--mute-10); }
+    table.ds-table td.num-col { font-family: var(--en); font-weight: 500; text-align: right; padding-right: 20px; white-space: nowrap; }
+    table.ds-table td.mute { color: var(--mute); font-size: 14.5px; }
+
+    .status-dot { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot-black { background: var(--fg); }
+    .dot-mute { background: var(--mute-25); }
+    .dot-yellow { background: var(--accent); border: 1px solid var(--fg); }
+
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 16px; }
+    .t-card { border-top: 1px solid var(--fg); padding-top: 16px; }
+    .t-step { font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: 0.05em; margin-bottom: 10px; }
+    .t-body { font-size: 15px; line-height: 1.68; color: #1f1f1f; margin: 0; }
+
+    .case-list { display: flex; flex-direction: column; }
+    .case-item {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 40px;
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+    .case-item:first-child { border-top: 1px solid var(--fg); }
+    .case-media a {
+      display: block;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--mute-10);
+      transition: border-color 0.15s;
+    }
+    .case-media a:hover { border-color: var(--fg); }
+    .case-media img { width: 100%; height: 210px; object-fit: cover; object-position: top; display: block; }
+    .no-img { height: 150px; border: 1px solid var(--line); background: var(--mute-10); display: flex; align-items: center; justify-content: center; padding: 16px; font-size: 14px; color: var(--mute); text-align: center; }
+    .case-cap { font-family: var(--mono); font-size: 11px; color: var(--mute); margin-top: 8px; }
+    .case-title { font-size: 19px; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 14px; color: var(--fg); }
+    .case-row { display: grid; grid-template-columns: 88px 1fr; gap: 12px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.65; }
+    .case-row .ck { font-family: var(--mono); font-size: 11.5px; color: var(--mute); padding-top: 3px; }
+    .case-fix { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+    .strat-two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 16px 0 28px; padding-top: 20px; border-top: 1px solid var(--fg); }
+    .strat-col { font-size: 15px; line-height: 1.68; }
+    .clean-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+    @media (max-width: 860px) { .strat-two { grid-template-columns: 1fr; gap: 24px; } }
+
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag { padding: 6px 13px; border: 1px solid var(--fg); font-size: 14px; color: var(--fg); background: var(--bg); }
+
+    .map-wrap { margin: 32px 0 12px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .map-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .map-legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--mute); }
+
+    .colophon {
+      padding: 36px 72px 44px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+    }
+
+    code { font-family: var(--mono); font-size: 13px; background: var(--mute-10); padding: 1px 5px; border: 1px solid var(--line); }
+
+    @media (max-width: 860px) {
+      body { padding: 12px 12px 48px; }
+      .running-head, .sec, .sec-masthead, .colophon { padding-left: 24px; padding-right: 24px; }
+      .rule { margin: 0 24px; }
+      .title-display { font-size: 36px; }
+      .masthead-grid, .metric-strip, .timeline, .case-item { grid-template-columns: 1fr; gap: 24px; }
+      .meta-col { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 20px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .desk-nav { display: none; }
+      .page { border: none; max-width: 100%; }
+      .sec { padding: 40px 28px; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="desk-nav">
+    <div class="desk-links">
+      <a href="../index.html">← 포털 홈</a>
+      <a href="../dashboard.html">10개사 대시보드</a>
+      <a href="../gallery.html">실물 캡처 모음</a>
+      <a href="../cluster_report.html">인텐트 군집보고서</a>
+      <a href="../keyword_network.html">검색어 관계망</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:0;"><a class="print-btn" href="../ppt/05_에버티_디자인진단.pptx" download style="text-decoration:none;margin-right:8px;">PPTX 다운로드 ↓</a><button class="print-btn" onclick="window.print()">PRINT / PDF</button></div>
+  </nav>
+
+  <main class="page">
+    <div class="running-head">
+      <span>JINIIUS — COMPANY DOSSIER</span>
+      <span>NO. 05 · 2026.12</span>
+      <span>UIWANG DESIGN TOUCHING DAY</span>
+    </div>
+
+    <header class="sec-masthead">
+      <div class="kicker">군집 A · 식품·음료 제조 · UIWANG-SI</div>
+      <h1 class="title-display">에버티 (EVERTEA)</h1>
+      <div class="title-en">Evertea — Strategy, Design Audit &amp; Execution Guide</div>
+      <div class="channel-bar"><a class="ch-link" href="https://evertea.co.kr" target="_blank" rel="noopener noreferrer"><span class="ch-type">SHOP</span>공식 쇼핑몰 (evertea.co.kr) ↗</a><a class="ch-link" href="https://smartstore.naver.com/evertea" target="_blank" rel="noopener noreferrer"><span class="ch-type">SHOP</span>네이버 스마트스토어 ↗</a><a class="ch-link" href="https://www.instagram.com/everteaofficial/" target="_blank" rel="noopener noreferrer"><span class="ch-type">IG</span>인스타그램 (@everteaofficial) ↗</a><a class="ch-link" href="https://www.youtube.com/channel/UCIVSBA8vkllDJwSxXE7r5ZA" target="_blank" rel="noopener noreferrer"><span class="ch-type">YT</span>유튜브 공식 채널 ↗</a><a class="ch-link" href="https://blog.naver.com/everteaofficial" target="_blank" rel="noopener noreferrer"><span class="ch-type">BLOG</span>네이버 블로그 ↗</a><a class="ch-link ch-ppt" href="../ppt/05_에버티_디자인진단.pptx" download><span class="ch-type">PPTX</span>디자인 진단 발표자료 다운로드 ↓</a></div>
+
+      <div class="masthead-grid">
+        <p class="thesis">WJ 공법·인스타 팔로워 8,417명·쿠팡 로켓배송·카카오톡 선물하기·롯데 평촌 팝업까지 이미 최상급 자산을 갖췄으므로, 새 채널을 늘리지 말고 &#x27;15배 반응이 검증된 대비 질문 카피 + AI 주간 발행(AX)&#x27;으로 5.3억 매출 병목을 돌파해야 합니다.</p>
+
+        <aside class="meta-col">
+          <div class="meta-item">
+            <div class="mk">SCALE &amp; REVENUE</div>
+            <div class="mv">1-9명 · 매출 약 5.3억 원</div>
+          </div>
+          <div class="meta-item">
+            <div class="mk">LOCATION</div>
+            <div class="mv">경기도 의왕시 이미로 40 (포일동, 인덕원IT밸리) · 2017년 설립</div>
+          </div>
+          <div class="meta-item">
+            <div class="mk">ADVISORY REQUEST</div>
+            <div class="mv">온라인 마케팅 방향·기업 대응 전략, 소기업 AI 업무화(AX), 직원 역량 교육</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="metric-strip">
+        <div>
+          <div class="mono">DESIGN AUDIT SCORE</div>
+          <div class="metric-val">27.3 <span class="metric-unit">/ 40</span></div>
+          <div class="metric-sub">3개 독립 AI 평가 평균 · 강점 유지: 포지셔닝, 콘셉트 적합성</div>
+        </div>
+        <div>
+          <div class="mono">CAPTURED EVIDENCE</div>
+          <div class="metric-val">10 <span class="metric-unit">SCREENS</span></div>
+          <div class="metric-sub">실제 PC·모바일·상품·SNS 화면 직접 캡처 기반 점검</div>
+        </div>
+        <div>
+          <div class="mono">SEARCH EVIDENCE</div>
+          <div class="metric-val">58 <span class="metric-unit">EDGES</span></div>
+          <div class="metric-sub">자사 및 경쟁사 네이버 29건 · 구글 29건 자동완성 대조</div>
+        </div>
+      </div>
+    </header>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">01</span>
+        <span class="en">Strategy &amp; Priorities</span>
+        <span class="ko">경영·마케팅 전략 방향</span>
+      </div>
+      <p class="lead">새로운 것을 무리하게 덧붙이기 전에, 지금 우리 회사를 먹여 살리는 강점을 먼저 지키고 시장 흐름에 맞는 순서대로 확장하는 것이 핵심입니다.</p>
+      <table class="ds-table">
+        <thead><tr><th style="width:200px;">Focus</th><th>Strategic Judgment</th></tr></thead>
+        <tbody>
+          <tr><td><strong>지켜야 할 핵심 강점</strong></td><td>20년 마스터 티블렌더의 한국 연수 최적화 블렌딩(WJ 공법) + 809개 인스타 게시물 + 쿠팡·카톡선물하기·카페쇼·백화점 팝업 풀채널.</td></tr>
+          <tr><td><strong>목표 시장 적합성</strong></td><td>국내 차 시장 1.41조(3년 +30.6%)·액상차 CAGR 9.8%로 시장 적합도 &#x27;최상&#x27;. 네이버 인텐트에서 &#x27;에버티 밀크티 냉침·카페인함량·레시피&#x27;와 &#x27;차지(CHAGEE) 티에스프레소&#x27; 실수요가 직접 확인되었습니다.</td></tr>
+          <tr><td><strong>피해야 할 함정</strong></td><td><span class="hl">신규 오프라인 팝업·채널 무리한 확장으로 1-9명 운영 인력 소진, 일반 공지 위주(좋아요 9~11)의 단조로운 SNS 반복</span></td></tr>
+        </tbody>
+      </table>
+      <div class="subhead">30 · 60 · 90일 실행 순서</div>
+      <div class="timeline">
+        <div class="t-card">
+          <div class="t-step">STEP 01 · 1~30일 · 카피·채널 정비</div>
+          <p class="t-body">유튜브 &#x27;16년 경력&#x27; 구버전 문구 수정 + 쿠팡(무파우더 3분 밀크티·냉침 일상 재구매) vs 카톡선물하기(6종 디자인 선물박스) 역할 분리</p>
+        </div>
+        
+        <div class="t-card">
+          <div class="t-step">STEP 02 · 30~60일 · AX 재가동</div>
+          <p class="t-body">반응 15배 검증 카피(&#x27;홍삼 말고 홍차 어때요?&#x27;) 공식을 릴스·선물하기에 적용 + 7개월 멈춘 블로그에 &#x27;냉침·카페인함량·차지 비교&#x27; AI 주간 연재</p>
+        </div>
+        
+        <div class="t-card">
+          <div class="t-step">STEP 03 · 60~90일 · 구글 SEO·B2B</div>
+          <p class="t-body">구글 &#x27;에버티스 임플란트&#x27; 오염 방어를 위해 &#x27;에버티 밀크티&#x27; 결합 SEO 강화 + 카페쇼 리드용 개인카페 B2B 원가 제안 퍼널 자동화</p>
+        </div>
+        </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">02</span>
+        <span class="en">Design Audit</span>
+        <span class="ko">디자인 8대 기준 진단</span>
+      </div>
+      <div class="note-box">
+        <span class="mono">GUIDE · 디자인을 처음 점검하는 팀을 위한 기준</span>
+        좋은 디자인은 단순히 예쁜 그림이 아닙니다. 처음 들어온 고객이 <strong>3초 안에 무엇을 파는 곳인지 이해하고, 경쟁사와 다른 이유를 느껴 안심하고 구매·문의하게 만드는 설계</strong>입니다. 아래 8가지 기준으로 점수를 보면 전면 개편이 필요한지, 문구와 연결 몇 군데만 고치면 되는지 분명하게 가를 수 있습니다.
+      </div>
+      <p class="lead">3개 독립 AI 평가 기준을 종합하면 <strong>포지셔닝, 콘셉트 적합성</strong> 영역이 강점으로 확인되었습니다. 전면 개편보다 핵심 카피와 채널 연결을 정돈하면 전환 효율을 더 높일 수 있습니다.</p>
+      <table class="ds-table">
+        <thead>
+          <tr>
+            <th style="width:165px;">Criterion</th>
+            <th>What We Check (실무 판단 질문)</th>
+            <th style="width:90px;text-align:right;padding-right:20px;">Score</th>
+            <th style="width:140px;">Status</th>
+          </tr>
+        </thead>
+        <tbody><tr><td><strong>1. 포지셔닝</strong></td><td>처음 들어온 고객이 3초 안에 누구에게 무엇을 파는 곳인지 바로 알 수 있는가</td><td class='num-col'>4.0</td><td><span class="status-dot"><span class="dot dot-black"></span>강점 유지</span></td></tr><tr><td><strong>2. 차별화</strong></td><td>경쟁사 이름만 바꿔 끼워도 똑같지 않고, 우리만의 기준 하나가 기억에 남는가</td><td class='num-col'>3.3</td><td><span class="status-dot"><span class="dot dot-mute"></span>보통 · 개선 여지</span></td></tr><tr><td><strong>3. 콘셉트 적합성</strong></td><td>브랜드 이름·슬로건·사진이 모두 같은 이야기를 하고 있는가</td><td class='num-col'>4.0</td><td><span class="status-dot"><span class="dot dot-black"></span>강점 유지</span></td></tr><tr><td><strong>4. 카피</strong></td><td>추상적인 미사여구 대신 숫자·상황·이점이 바로 읽히는가</td><td class='num-col'>3.3</td><td><span class="status-dot"><span class="dot dot-mute"></span>보통 · 개선 여지</span></td></tr><tr><td><strong>5. 언어 사용</strong></td><td>웹사이트·SNS·쇼핑몰에서 브랜드 표기와 해시태그가 하나로 통일되어 있는가</td><td class='num-col'>3.0</td><td><span class="status-dot"><span class="dot dot-mute"></span>보통 · 개선 여지</span></td></tr><tr><td><strong>6. 비주얼 방향</strong></td><td>색상·사진·패키지 분위기가 한 회사처럼 정돈되어 있는가</td><td class='num-col'>3.3</td><td><span class="status-dot"><span class="dot dot-mute"></span>보통 · 개선 여지</span></td></tr><tr><td><strong>7. 레이아웃</strong></td><td>PC와 모바일에서 시선이 자연스럽게 흐르고 글자나 버튼이 잘리지 않는가</td><td class='num-col'>3.0</td><td><span class="status-dot"><span class="dot dot-mute"></span>보통 · 개선 여지</span></td></tr><tr><td><strong>8. 일관성</strong></td><td>어느 채널로 들어와도 같은 브랜드로 느끼고 깨진 링크나 오류가 없는가</td><td class='num-col'>3.3</td><td><span class="status-dot"><span class="dot dot-mute"></span>보통 · 개선 여지</span></td></tr></tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">03</span>
+        <span class="en">Screen Cases</span>
+        <span class="ko">실제 화면 문제와 수정 방법</span>
+      </div>
+      <p class="lead-mute">추측이 아니라 실제 PC·모바일·상품·SNS 화면 캡처에서 확인한 핵심 지점입니다. 이미지를 클릭하면 원본 크기로 열립니다.</p>
+      <div class="case-list">
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/05_에버티/evertea_desktop_fold.png" target="_blank">
+                    <img src="../assets/05_에버티/evertea_desktop_fold.png" alt="메인 첫 화면의 강력한 B2B 숫자 증거와 B2C 진입 분리" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 01 · EVERTEA_DESKTOP_FOLD.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">메인 첫 화면의 강력한 B2B 숫자 증거와 B2C 진입 분리</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>중앙 메인 히어로 및 상단 메뉴(`일반회원룸`)</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>`5,000 Cafe Partners`라는 숫자는 신뢰도가 매우 높다. 반면 B2C 홈카페·밀크티백 검색 유입 방문자가 첫 화면에서 B2B 사업자 전용 사이트로 오해할 여지가 있다(관점 1·4 강점, 관점 3 보완).</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">첫 화면 CTA를 `외식사업자룸 입장`과 `홈카페·밀크티백 보러가기` 2개 버튼으로 병렬 배치한다.</span></span></div>
+              </div>
+            </article>
+            
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/05_에버티/evertea_mobile_fold.png" target="_blank">
+                    <img src="../assets/05_에버티/evertea_mobile_fold.png" alt="모바일 상단 `8만원 쿠폰팩` 말풍선의 로고 가림 및 메뉴 잘림" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 02 · EVERTEA_MOBILE_FOLD.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">모바일 상단 `8만원 쿠폰팩` 말풍선의 로고 가림 및 메뉴 잘림</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>모바일 최상단 헤더 로고 영역 및 가로 메뉴바 우측</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>브랜드 로고가 프로모션 툴팁에 가려 첫인상 완성도를 깎는다. 하단 `루이보스카라멜향기` 검색창과 원형 카테고리 아이콘 구성은 우수하다(관점 7 문제, 관점 6 강점).</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">`8만원 쿠폰팩` 말풍선을 상단 띠배너 텍스트로 이동해 로고 영역과 겹치지 않게 분리한다.</span></span></div>
+              </div>
+            </article>
+            
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/05_에버티/evertea_product_fold.png" target="_blank">
+                    <img src="../assets/05_에버티/evertea_product_fold.png" alt="원물 클로즈업과 선물하기 버튼이 정돈된 상품 상세 첫 화면" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 03 · EVERTEA_PRODUCT_FOLD.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">원물 클로즈업과 선물하기 버튼이 정돈된 상품 상세 첫 화면</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>좌측 상품 이미지 갤러리 및 우측 옵션·결제 영역</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>원물 사진과 향미 설명, 선물하기 전환 동선이 매우 완성도 높다(관점 4·6·7 강점).</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">현재 레이아웃을 유지하고, 검색 인텐트 1위인 `냉침 방법·카페인 함량` 배지를 가격 아래에 1줄 추가한다.</span></span></div>
+              </div>
+            </article>
+            
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/05_에버티/sns_insta_evertea.png" target="_blank">
+                    <img src="../assets/05_에버티/sns_insta_evertea.png" alt="인스타그램 8,413 팔로워 자산과 박람회 중심 피드" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 04 · SNS_INSTA_EVERTEA.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">인스타그램 8,413 팔로워 자산과 박람회 중심 피드</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>프로필 상단 바이오 및 하단 고정 게시물 썸네일</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>소기업 대비 매우 큰 팔로워·스토리 하이라이트 자산을 보유하며 톤 일관성이 높다(관점 8 강점).</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">오프라인 박람회 스케치 비중을 줄이고, 반응이 15배 높았던 대비 질문형 카피(`홍삼 말고 홍차 어때요?`) 릴스를 상단 고정한다.</span></span></div>
+              </div>
+            </article>
+            </div>
+      
+      <div class="subhead">디자인 개선 방향과 전략 실행 (유지 · 전략 대비 공백 · 우선 개선)</div>
+      <div class="strat-two">
+        <div class="strat-col">
+          <div class="mono" style="margin-bottom:10px;">KEEP · 함부로 바꾸지 말고 유지할 자산</div>
+          <ul class="clean-ul"><li>찻잔 모양 로고와 보라·연두 색을 자사몰 헤더, 블로그, 유튜브, 인스타그램 프로필에 같게 쓰는 점은 유지합니다(관점 3·8, 사례 4·5·6).</li><li>첫 화면의 위계, 즉 헤드라인→&quot;5,000 Cafe Partners&quot;→부제→주황 버튼 순서는 유지합니다(관점 4·7, 사례 2).</li><li>흰 배경에 찻잎을 원형으로 놓은 상품 사진 방식은 유지합니다(관점 6, evertea_product_fold.png).</li><li>인스타그램의 &quot;홍삼 말고 홍차 어때요?&quot; 같은 비교형 카피 훅은 유지합니다. SNS 분석에서 이 글은 좋아요 172, 댓글 158을 받아 일반 공지(좋아요 9~11)와 차이가 컸습니다(관점 4).</li></ul>
+        </div>
+        <div class="strat-col">
+          <div class="mono" style="margin-bottom:10px;">STRATEGY–DESIGN GAP · 전략 대비 현재 화면의 공백</div>
+          <ul class="clean-ul"><li>공백 1, 「파우더·설탕 걱정 없는 3분 수제 홈카페 밀크티백」: 지금 디자인은 이 자리를 보여 주지 않습니다. 홈 화면의 첫 슬라이드는 카페를 대상으로 합니다. 모바일 카테고리에 &quot;밀크티용홍차&quot;가 있지만 당류·파우더 비교 문구는 화면에서 찾지 못했습니다. 첫 화면 이후 슬라이드는 이미지에 담기지 않아 미확인입니다.</li><li>공백 2, 「#파우더없는밀크티 같은 문제해결형 해시태그」: 보여 주지 않습니다. 확인된 해시태그는 &quot;#프리미엄홍차 #밀크티 #홍차추천&quot; 같은 범주어와 &quot;#내생애첫가향차&quot;뿐입니다.</li><li>공백 3, 「개인 카페용 티에스프레소 B2B 턴키 솔루션」: 일부 보여 줍니다. 첫 화면의 &quot;외식사업자룸 입장&quot;과 &quot;5,000 Cafe Partners&quot;가 B2B 입구 역할을 합니다. 그러나 원가 계산이나 샘플 신청 흐름은 화면에서 확인하지 못했습니다. 유튜브의 &quot;에버티 티에스프레소(Tea Espresso)&quot; 영상은 6년 전 자료입니다.</li></ul>
+        </div>
+      </div>
+      
+      <div class="subhead">디자인 개선 우선순위 및 검증 기준</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:60px;">Order</th><th>무엇을 어떻게 고칠 것인가</th><th style="width:22%;">적용 대상 자산</th><th style="width:26%;">개선 확인 지표</th></tr></thead>
+        <tbody><tr><td class='num-col' style='text-align:left;'><strong>1</strong></td><td><strong>커피 간판 사진을 차·티에스프레소 장면으로 바꾸고, 부제에 카페의 편익 하나를 넣습니다</strong></td><td class='mute'>자사몰 첫 화면 1번 슬라이드</td><td class='mute'>&quot;외식사업자룸 입장&quot; 클릭률을 교체 전과 비교합니다</td></tr><tr><td class='num-col' style='text-align:left;'><strong>2</strong></td><td><strong>대표 차별점 하나(예: 관능 설문 블렌딩)를 골라 모든 채널 소개 문구를 같은 말로 맞춥니다</strong></td><td class='mute'>자사몰 메타, 인스타그램·블로그·유튜브 소개</td><td class='mute'>채널 소개 문구가 서로 일치하는 수를 셉니다 (현재 4개 채널에 4개 표현)</td></tr><tr><td class='num-col' style='text-align:left;'><strong>3</strong></td><td><strong>쿠폰 배지와 로고의 겹침을 풀고, 잘리는 탭에 스크롤 표시를 넣습니다</strong></td><td class='mute'>모바일 상단</td><td class='mute'>모바일에서 첫 화면 이탈률과 메뉴 탭 클릭 수를 봅니다</td></tr></tbody>
+      </table>
+      
+        
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">04</span>
+        <span class="en">Search Intent</span>
+        <span class="ko">고객 검색어 경쟁사 비교</span>
+      </div>
+      
+          <p class="lead">고객이 네이버와 구글 검색창에 브랜드나 제품명을 입력할 때 자동으로 뜨는 추천어를 경쟁사와 나란히 대조했습니다. 구매 직전 고객이 궁금해하는 질문과 타사 브랜드에 가려지는 구간을 한눈에 볼 수 있습니다.</p>
+          <table class="ds-table">
+            <thead><tr><th style="width:95px;">Role</th><th style="width:155px;">Brand</th><th style="width:155px;">Collected</th><th>Primary Topics &amp; Autocomplete Queries</th></tr></thead>
+            <tbody><tr><td><span class="status-dot"><span class="dot dot-black"></span>자사</span></td><td><strong>에버티</strong></td><td class='mute'>네이버 11 · 구글 11</td><td><strong>오염</strong> — 에버티스, 에버틴, 에버티스 임플란트, 에버틴 마취제<br><strong>품목·제품</strong> — 에버티 밀크티, 에버티 홍차, 에버티 티백, 에버티 밀크티백<br><strong>미분류</strong> — 에버티 히비스커스, 에버티 웰니스, 에버티 루이보스</td></tr><tr><td><span class="status-dot"><span class="dot dot-mute"></span>경쟁사</span></td><td><strong>오설록</strong></td><td class='mute'>네이버 9 · 구글 9</td><td><strong>미분류</strong> — 오설록 티, 오설록 달빛걷기, 오설록 티 크리에이터, 오설록 해리포터<br><strong>매장·방문</strong> — 오설록 티뮤지엄, 오설록 제주, 제주 오설록<br><strong>가격·구매</strong> — 오설록 티세트, 오설록 선물세트</td></tr><tr><td><span class="status-dot"><span class="dot dot-mute"></span>경쟁사</span></td><td><strong>알디프</strong></td><td class='mute'>네이버 9 · 구글 9</td><td><strong>미분류</strong> — 알디프 티, 알디플러스, 알디프 차, 알디프 티룸<br><strong>매장·방문</strong> — 알디프 매장<br><strong>품목·제품</strong> — 알디프 티백</td></tr></tbody>
+          </table>
+        
+      <div class="subhead">상세페이지·블로그·SNS 추천 시드 키워드</div>
+      <div class="tag-wrap"><span class="tag">수제 밀크티 티백</span><span class="tag">파우더 없는 밀크티</span><span class="tag">저당 밀크티백</span><span class="tag">홈카페 밀크티 레시피</span><span class="tag">한국 물에 맞는 홍차</span><span class="tag">티에스프레소 원액</span><span class="tag">카페 납품 블렌딩티</span></div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">05</span>
+        <span class="en">Market &amp; Positioning</span>
+        <span class="ko">시장 변화와 기회 공간</span>
+      </div>
+      <p class="lead">최근 산업 통계와 경쟁사의 움직임을 대조해, 대형 브랜드와 정면 충돌하지 않고 우리 회사가 이길 수 있는 자리를 정리했습니다.</p>
+      <div class="subhead">최근 시장 변화 근거 (2024~2026)</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:190px;">Market Indicator</th><th>Verified Change &amp; Figures</th><th style="width:190px;">Source</th></tr></thead>
+        <tbody><tr><td><strong>국내 전체 차 시장</strong></td><td>약 1조 4,100억~1조 4,175억 원 (3년 대비 +30.6%+)</td><td class='mute'>유로모니터·aT</td></tr><tr><td><strong>액상차(RTD) 성장</strong></td><td>연 약 4,150억 원(+6.9%), 3개년 CAGR 9.8%</td><td class='mute'>aT FIS·유통집계</td></tr><tr><td><strong>홍차·선도 사례</strong></td><td>차 수입 중 홍차 90%+ / 오설록 2024년 매출 937억 원</td><td class='mute'>KREI·언론집계</td></tr><tr><td><strong>글로벌 RTD 차</strong></td><td>2024년 약 395억$, 연평균 +5.8% 성장 전망</td><td class='mute'>KREI·글로벌 리포트</td></tr><tr><td><strong>채널 이원화</strong></td><td>쿠팡(가성비·홈카페) 대 카카오톡 선물하기(디자인 티박스)</td><td class='mute'>유통 동향(에버티 기입점)</td></tr></tbody>
+      </table>
+      <div class="subhead">주요 경쟁사 및 참고 브랜드</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:150px;">Role</th><th style="width:200px;">Brand</th><th>Reference Point</th></tr></thead>
+        <tbody><tr><td><strong>직접 경쟁자 1</strong></td><td><strong>알디프 (altdif.com)</strong></td><td>2030 여성 감성 블렌딩티, 스토리텔링·향미 노트 카드·티 바</td></tr><tr><td><strong>직접 경쟁자 2</strong></td><td><strong>타바론 (tavalon.co.kr)</strong></td><td>호텔·카페 B2B 신뢰를 고급 선물세트로 전환</td></tr><tr><td><strong>선도기업 1</strong></td><td><strong>오설록 (osulloc.com)</strong></td><td>2024 매출 약 937억 원, 제주 스토리·선물하기 최적화</td></tr><tr><td><strong>선도기업 2</strong></td><td><strong>티젠 (teazen.co.kr)</strong></td><td>콤부차 15초 숏폼·간편 루틴 바이럴</td></tr></tbody>
+      </table>
+      
+    <div class="map-wrap">
+      <div class="map-top">
+        <span class="mono">POSITIONING MAP · 경쟁 구도와 기회 공간</span>
+        <div class="map-legend">
+          <span>● (검정) 우리 회사</span>
+          <span>● (회색) 경쟁·선도사</span>
+          <span>◌ (옐로우) 우선 공략 기회</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 680 310" style="width:100%;height:auto;display:block;background:#ffffff;">
+        <line x1="196.0" y1="52" x2="196.0" y2="258" stroke="#f0f0f0" stroke-width="1"/><line x1="52" y1="206.5" x2="628" y2="206.5" stroke="#f0f0f0" stroke-width="1"/><line x1="340.0" y1="52" x2="340.0" y2="258" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="3 3"/><line x1="52" y1="155.0" x2="628" y2="155.0" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="3 3"/><line x1="484.0" y1="52" x2="484.0" y2="258" stroke="#f0f0f0" stroke-width="1"/><line x1="52" y1="103.5" x2="628" y2="103.5" stroke="#f0f0f0" stroke-width="1"/>
+        <rect x="52" y="52" width="576" height="206" fill="none" stroke="#000000" stroke-width="1"/>
+        <text x="340.0" y="296" text-anchor="middle" font-size="11.5" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">가격·프리미엄 포지션 (0=저가 파우더 ↔ 100=럭셔리 수입 홍차)</text>
+        <text x="18" y="155.0" text-anchor="middle" font-size="11.5" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif" transform="rotate(-90 18 155.0)">디지털 콘텐츠·브랜드 확산력 (0=박람회·제품 중심 ↔ 100=숏폼·선물 장악)</text>
+        <circle cx="426.4" cy="150.9" r="8" fill="#000000"/><text x="426.4" y="170.9" text-anchor="middle" font-size="12" font-weight="700" fill="#000000" font-family="Pretendard Variable, sans-serif">에버티</text><circle cx="282.4" cy="72.6" r="6" fill="#8a8a8a"/><text x="282.4" y="91.6" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">티젠</text><circle cx="466.7" cy="85.0" r="6" fill="#8a8a8a"/><text x="466.7" y="104.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">알디프</text><circle cx="501.3" cy="101.4" r="6" fill="#8a8a8a"/><text x="501.3" y="120.4" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">타바론</text><circle cx="484.0" cy="62.3" r="6" fill="#8a8a8a"/><text x="484.0" y="81.3" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">오설록</text><circle cx="409.1" cy="82.9" r="23" fill="rgba(255,217,0,0.28)" stroke="#000000" stroke-width="1" stroke-dasharray="3 3"/><text x="409.1" y="54.9" text-anchor="middle" font-size="11.5" font-weight="600" fill="#000000" font-family="Pretendard Variable, sans-serif">WS1: 무파우더 3분 수제 밀크티</text><circle cx="455.2" cy="97.3" r="23" fill="rgba(255,217,0,0.28)" stroke="#000000" stroke-width="1" stroke-dasharray="3 3"/><text x="455.2" y="69.3" text-anchor="middle" font-size="11.5" font-weight="600" fill="#000000" font-family="Pretendard Variable, sans-serif">WS2: 개인카페 티에스프레소 B2B</text>
+      </svg>
+    </div>
+    
+      <div class="subhead">우리가 먼저 잡을 기회 제안</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:140px;">Axis</th><th style="width:38%;">Crowded Space (경쟁 밀집)</th><th>Opportunity &amp; Action (공략 제안)</th></tr></thead>
+        <tbody><tr><td><strong>제품·가격</strong></td><td class='mute'>3~5만 원+ 수입 홍차 대 1만 원 이하 당류 높은 파우더 밀크티</td><td>1.5만~2만 원대 파우더·설탕 걱정 없는 3분 수제 홈카페 밀크티백</td></tr><tr><td><strong>키워드·해시태그</strong></td><td class='mute'>홍차 추천·밀크티·오설록 (레드오션)</td><td>파우더 없는 밀크티, 저당 밀크티백, 한국 물에 맞는 홍차, 카페 납품 블렌딩티</td></tr><tr><td><strong>콘텐츠·채널</strong></td><td class='mute'>오프라인 박람회 시음·정적 상세페이지 중심</td><td>AI 기반 주 3회 15초 브루잉 릴스 + 개인카페용 원가·레시피 자동 제안 퍼널</td></tr></tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">06</span>
+        <span class="en">Evidence &amp; Sources</span>
+        <span class="ko">적용 근거 및 출처 상세</span>
+      </div>
+      <p class="lead-mute">이 보고서의 진단과 실행 제안이 어떤 확인 자료에서 나왔는지 항목별로 연결했습니다. 확인된 사실·실물 캡처와 현장 논의용 제안을 구분해 표기합니다.</p>
+      <table class="ds-table">
+        <thead><tr><th style="width:175px;">Area</th><th style="width:37%;">Verified Facts &amp; Figures</th><th>Application Basis &amp; Source</th></tr></thead>
+        <tbody><tr><td><strong>기업 기본·매출 현황</strong></td><td>규모·매출: 1-9명 · 매출 약 5.3억 원 / 소재지: 경기도 의왕시 이미로 40 (포일동, 인덕원IT밸리) · 2017년 설립 / 자문 요청: 온라인 마케팅 방향·기업 대응 전략, 소기업 AI 업무화(AX), 직원 역량 교육</td><td class='mute'>공식 웹사이트·쇼핑몰, 기업정보 공시(NICE·사람인 등), 의왕시 참가 명단 기준(2026-12-07). 조직 규모와 채널 상태에 맞춰 실행 우선순위를 정한 근거</td></tr><tr><td><strong>디자인 8대 기준 진단</strong></td><td>실물 화면 캡처 10장 확보, 3개 독립 AI 평가 평균 <strong>27.3점 / 40점</strong></td><td class='mute'>실제 PC·모바일·SNS 캡처(<code>04_디자인평가_증거/assets/05_에버티/</code>)와 3모델 비교표(<code>10_AI평가/05_에버티/99_비교/비교표.md</code>)를 대조해 화면에서 확인된 결함만 반영</td></tr><tr><td><strong>검색어·경쟁사 비교</strong></td><td>비교 대상(에버티, 오설록, 알디프) 자동완성 네이버 29건 · 구글 29건 직접 수집</td><td class='mute'>지니어스 검색 원장(<code>mns_3brand_edges.csv</code>, 2026-12-07). 실제 고객 질문과 타사 브랜드 혼선 구간을 확인해 추천 키워드와 콘텐츠 주제로 연결</td></tr><tr><td><strong>시장 근거 · 국내 전체 차 시장</strong></td><td>약 1조 4,100억~1조 4,175억 원 (3년 대비 +30.6%+)</td><td class='mute'>출처: 유로모니터·aT (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · 액상차(RTD) 성장</strong></td><td>연 약 4,150억 원(+6.9%), 3개년 CAGR 9.8%</td><td class='mute'>출처: aT FIS·유통집계 (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · 홍차·선도 사례</strong></td><td>차 수입 중 홍차 90%+ / 오설록 2024년 매출 937억 원</td><td class='mute'>출처: KREI·언론집계 (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · 글로벌 RTD 차</strong></td><td>2024년 약 395억$, 연평균 +5.8% 성장 전망</td><td class='mute'>출처: KREI·글로벌 리포트 (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · 채널 이원화</strong></td><td>쿠팡(가성비·홈카페) 대 카카오톡 선물하기(디자인 티박스)</td><td class='mute'>출처: 유통 동향(에버티 기입점) (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>포지셔닝·실행안</strong></td><td>경쟁 구도 좌표, 기회 공간 제안, 30·60·90일 실행 순서</td><td class='mute'><strong>[연구자 추론]</strong> 위 공개 통계·실물 화면·검색 관찰을 종합한 현장 논의용 가설. 실제 매출 비중·마진·내부 일정은 현장 인터뷰로 최종 확정 필요</td></tr></tbody>
+      </table>
+    </section>
+
+    <footer class="colophon">
+      <span>JINIIUS SYSTEM · DESIGN FOUNDATION 02</span>
+      <span>05. 에버티 (EVERTEA) · UPDATED 2026-12-07</span>
+    </footer>
+  </main>
+
+</body>
+</html>

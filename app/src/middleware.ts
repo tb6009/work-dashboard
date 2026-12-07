@@ -9,7 +9,8 @@ export default auth((req) => {
 
   const isProtected = PROTECTED_PREFIXES.some(p => pathname.startsWith(p));
   if (!isProtected) return;          // public
-  if (!req.auth) {
+  // 로그인 비밀값이 없으면 로그인 확인이 실패하므로, 열지 않고 로그인 화면으로 보낸다.
+  if (!process.env.AUTH_SECRET || !req.auth) {
     const url = new URL('/login', req.nextUrl.origin);
     url.searchParams.set('next', pathname + req.nextUrl.search);
     return NextResponse.redirect(url);

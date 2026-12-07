@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>06. (주)단디메카 — 종합 분석 및 디자인 실행 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg-desk: #f0eee9;
+      --bg: #ffffff;
+      --fg: #000000;
+      --mute: #8a8a8a;
+      --mute-25: #bfbfbf;
+      --mute-10: #fafafa;
+      --line: #e6e6e6;
+      --line-soft: #f0f0f0;
+      --accent: #ffd900;
+      --ko: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+      --en: 'DM Sans', 'Pretendard Variable', system-ui, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; font-style: normal !important; }
+    html, body { margin: 0; padding: 0; background: var(--bg-desk); color: var(--fg); }
+    body {
+      font-family: var(--ko);
+      font-size: 17.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 24px 80px;
+    }
+
+    .desk-nav {
+      max-width: 1120px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .desk-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+    .desk-links a {
+      font-family: var(--ko);
+      font-size: 14.5px;
+      color: var(--mute);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .desk-links a:hover { color: var(--fg); }
+    .print-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 8px 15px;
+      border: 1px solid var(--fg);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .print-btn:hover { background: var(--fg); color: var(--bg); }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .running-head {
+      padding: 28px 72px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      text-transform: uppercase;
+    }
+
+    .rule { height: 1px; background: var(--line); margin: 0 72px; border: 0; }
+    .sec { padding: 68px 72px; }
+    .sec-masthead { padding: 84px 72px 68px; }
+
+    .sec-label {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .sec-label .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute); }
+    .sec-label .en { font-family: var(--en); font-size: 14px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg); }
+    .sec-label .ko { font-family: var(--ko); font-size: 14.5px; color: var(--mute); }
+
+    .mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--mute); text-transform: uppercase; }
+
+    .hl {
+      background-image: linear-gradient(transparent 56%, rgba(255, 217, 0, 0.72) 56%, rgba(255, 217, 0, 0.72) 92%, transparent 92%);
+      padding-inline: 0.06em;
+    }
+
+    .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute); margin-bottom: 22px; }
+    .title-display {
+      margin: 0;
+      font-family: var(--ko);
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--fg);
+    }
+    .title-en { font-family: var(--en); font-weight: 300; font-size: 21px; letter-spacing: -0.01em; color: var(--mute); margin-top: 10px; }
+    .channel-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .ch-link {
+      display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+      border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+      padding: 6px 12px; font-size: 14px; font-weight: 500; transition: border-color 0.15s, background 0.15s;
+    }
+    .ch-link:hover { border-color: var(--fg); background: var(--mute-10); }
+    .ch-link.ch-ppt { border-color: var(--fg); background: var(--mute-10); font-weight: 600; }
+    .ch-link.ch-ppt:hover { background: var(--fg); color: var(--bg); }
+    .ch-link.ch-ppt:hover .ch-type { color: var(--bg); border-right-color: #555; }
+    .ch-type {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em;
+      color: var(--mute); border-right: 1px solid var(--line); padding-right: 7px;
+    }
+    .ch-empty { font-size: 14px; color: var(--mute); border: 1px dashed var(--line); padding: 6px 12px; }
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 64px;
+      margin-top: 48px;
+      align-items: start;
+    }
+    .thesis {
+      font-size: 21.5px;
+      line-height: 1.62;
+      letter-spacing: -0.01em;
+      font-weight: 400;
+      color: var(--fg);
+      margin: 0;
+      max-width: 600px;
+    }
+    .meta-col {
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .meta-item .mk { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--mute); margin-bottom: 4px; }
+    .meta-item .mv { font-size: 15.5px; line-height: 1.52; color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .metric-val {
+      font-family: var(--en);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+      margin-top: 6px;
+    }
+    .metric-unit { font-size: 18px; color: var(--mute); }
+    .metric-sub { font-size: 14.5px; color: var(--mute); margin-top: 6px; line-height: 1.52; }
+
+    .lead { font-size: 17.5px; line-height: 1.72; color: var(--fg); max-width: 64ch; margin: 0 0 32px; }
+    .lead-mute { font-size: 16px; line-height: 1.7; color: var(--mute); max-width: 66ch; margin: 0 0 28px; }
+    .subhead { font-size: 15.5px; font-weight: 600; letter-spacing: -0.005em; color: var(--fg); margin: 44px 0 16px; }
+
+    .note-box {
+      padding: 22px 26px;
+      background: var(--mute-10);
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--fg);
+      max-width: 780px;
+      margin-bottom: 32px;
+    }
+    .note-box .mono { display: block; margin-bottom: 8px; }
+
+    table.ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15.5px;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+    }
+    table.ds-table thead th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      padding: 0 16px 12px 0;
+      border-bottom: 1px solid var(--fg);
+      text-transform: uppercase;
+    }
+    table.ds-table tbody td {
+      padding: 18px 16px 18px 0;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--fg);
+    }
+    table.ds-table tbody tr:first-child td { border-top: none; }
+    table.ds-table tbody tr:hover td { background: var(--mute-10); }
+    table.ds-table td.num-col { font-family: var(--en); font-weight: 500; text-align: right; padding-right: 20px; white-space: nowrap; }
+    table.ds-table td.mute { color: var(--mute); font-size: 14.5px; }
+
+    .status-dot { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot-black { background: var(--fg); }
+    .dot-mute { background: var(--mute-25); }
+    .dot-yellow { background: var(--accent); border: 1px solid var(--fg); }
+
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 16px; }
+    .t-card { border-top: 1px solid var(--fg); padding-top: 16px; }
+    .t-step { font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: 0.05em; margin-bottom: 10px; }
+    .t-body { font-size: 15px; line-height: 1.68; color: #1f1f1f; margin: 0; }
+
+    .case-list { display: flex; flex-direction: column; }
+    .case-item {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 40px;
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+    .case-item:first-child { border-top: 1px solid var(--fg); }
+    .case-media a {
+      display: block;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--mute-10);
+      transition: border-color 0.15s;
+    }
+    .case-media a:hover { border-color: var(--fg); }
+    .case-media img { width: 100%; height: 210px; object-fit: cover; object-position: top; display: block; }
+    .no-img { height: 150px; border: 1px solid var(--line); background: var(--mute-10); display: flex; align-items: center; justify-content: center; padding: 16px; font-size: 14px; color: var(--mute); text-align: center; }
+    .case-cap { font-family: var(--mono); font-size: 11px; color: var(--mute); margin-top: 8px; }
+    .case-title { font-size: 19px; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 14px; color: var(--fg); }
+    .case-row { display: grid; grid-template-columns: 88px 1fr; gap: 12px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.65; }
+    .case-row .ck { font-family: var(--mono); font-size: 11.5px; color: var(--mute); padding-top: 3px; }
+    .case-fix { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+    .strat-two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 16px 0 28px; padding-top: 20px; border-top: 1px solid var(--fg); }
+    .strat-col { font-size: 15px; line-height: 1.68; }
+    .clean-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+    @media (max-width: 860px) { .strat-two { grid-template-columns: 1fr; gap: 24px; } }
+
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag { padding: 6px 13px; border: 1px solid var(--fg); font-size: 14px; color: var(--fg); background: var(--bg); }
+
+    .map-wrap { margin: 32px 0 12px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .map-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .map-legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--mute); }
+
+    .colophon {
+      padding: 36px 72px 44px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+    }
+
+    code { font-family: var(--mono); font-size: 13px; background: var(--mute-10); padding: 1px 5px; border: 1px solid var(--line); }
+
+    @media (max-width: 860px) {
+      body { padding: 12px 12px 48px; }
+      .running-head, .sec, .sec-masthead, .colophon { padding-left: 24px; padding-right: 24px; }
+      .rule { margin: 0 24px; }
+      .title-display { font-size: 36px; }
+      .masthead-grid, .metric-strip, .timeline, .case-item { grid-template-columns: 1fr; gap: 24px; }
+      .meta-col { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 20px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .desk-nav { display: none; }
+      .page { border: none; max-width: 100%; }
+      .sec { padding: 40px 28px; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="desk-nav">
+    <div class="desk-links">
+      <a href="../index.html">← 포털 홈</a>
+      <a href="../dashboard.html">10개사 대시보드</a>
+      <a href="../gallery.html">실물 캡처 모음</a>
+      <a href="../cluster_report.html">인텐트 군집보고서</a>
+      <a href="../keyword_network.html">검색어 관계망</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:0;"><a class="print-btn" href="../ppt/06_단디메카_디자인진단.pptx" download style="text-decoration:none;margin-right:8px;">PPTX 다운로드 ↓</a><button class="print-btn" onclick="window.print()">PRINT / PDF</button></div>
+  </nav>
+
+  <main class="page">
+    <div class="running-head">
+      <span>JINIIUS — COMPANY DOSSIER</span>
+      <span>NO. 06 · 2026.12</span>
+      <span>UIWANG DESIGN TOUCHING DAY</span>
+    </div>
+
+    <header class="sec-masthead">
+      <div class="kicker">군집 C · B2B 산업재·SW · UIWANG-SI</div>
+      <h1 class="title-display">(주)단디메카</h1>
+      <div class="title-en">Dandi Meca — Strategy, Design Audit &amp; Execution Guide</div>
+      <div class="channel-bar"><a class="ch-link" href="https://www.dhandy.co.kr" target="_blank" rel="noopener noreferrer"><span class="ch-type">WEB</span>공식 홈페이지 (dhandy.co.kr) ↗</a><a class="ch-link" href="https://www.youtube.com/@dhandymecha" target="_blank" rel="noopener noreferrer"><span class="ch-type">YT</span>유튜브 (@dhandymecha) ↗</a><a class="ch-link" href="https://www.instagram.com/dhandy.mecha/" target="_blank" rel="noopener noreferrer"><span class="ch-type">IG</span>인스타그램 (@dhandy.mecha) ↗</a><a class="ch-link ch-ppt" href="../ppt/06_단디메카_디자인진단.pptx" download><span class="ch-type">PPTX</span>디자인 진단 발표자료 다운로드 ↓</a></div>
+
+      <div class="masthead-grid">
+        <p class="thesis">연 매출 50억·36명·씨젠 자회사 편입·국제기능올림픽 금메달 대표라는 최상위 기술 자산을 보유했으므로, 모회사 NDA 범위를 명확히 선 긋고 &#x27;기존 시연 영상의 AI 글로벌 쇼룸화 + 팀 간 소통 정렬&#x27;에 집중해야 합니다.</p>
+
+        <aside class="meta-col">
+          <div class="meta-item">
+            <div class="mk">SCALE &amp; REVENUE</div>
+            <div class="mv">약 36명 · 매출 49.8억 (씨젠 자회사)</div>
+          </div>
+          <div class="meta-item">
+            <div class="mk">LOCATION</div>
+            <div class="mv">경기도 의왕시 오전공업길 19, 대현테크노월드 (2공장 군포) · 2010 창업</div>
+          </div>
+          <div class="meta-item">
+            <div class="mk">ADVISORY REQUEST</div>
+            <div class="mv">직원 실무역량 교육, 팀 간 소통, AI 활용 제품 영상·콘텐츠 제작</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="metric-strip">
+        <div>
+          <div class="mono">DESIGN AUDIT SCORE</div>
+          <div class="metric-val">26.3 <span class="metric-unit">/ 40</span></div>
+          <div class="metric-sub">3개 독립 AI 평가 평균 · 우선 보완: 카피, 언어 사용</div>
+        </div>
+        <div>
+          <div class="mono">CAPTURED EVIDENCE</div>
+          <div class="metric-val">7 <span class="metric-unit">SCREENS</span></div>
+          <div class="metric-sub">실제 PC·모바일·상품·SNS 화면 직접 캡처 기반 점검</div>
+        </div>
+        <div>
+          <div class="mono">SEARCH EVIDENCE</div>
+          <div class="metric-val">42 <span class="metric-unit">EDGES</span></div>
+          <div class="metric-sub">자사 및 경쟁사 네이버 20건 · 구글 22건 자동완성 대조</div>
+        </div>
+      </div>
+    </header>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">01</span>
+        <span class="en">Strategy &amp; Priorities</span>
+        <span class="ko">경영·마케팅 전략 방향</span>
+      </div>
+      <p class="lead">새로운 것을 무리하게 덧붙이기 전에, 지금 우리 회사를 먹여 살리는 강점을 먼저 지키고 시장 흐름에 맞는 순서대로 확장하는 것이 핵심입니다.</p>
+      <table class="ds-table">
+        <thead><tr><th style="width:200px;">Focus</th><th>Strategic Judgment</th></tr></thead>
+        <tbody>
+          <tr><td><strong>지켜야 할 핵심 강점</strong></td><td>메카트로닉스 원스톱 설비 기술력 + 씨젠 무인 PCR(CURECA) 공동개발 레퍼런스 + B2B 제조사 중 드문 인스타 361건·유튜브 영한 해시태그 40개 자산.</td></tr>
+          <tr><td><strong>목표 시장 적합성</strong></td><td>국내 로봇 6.17조·한국 로봇 밀도 세계 1위(1,012~1,066대)·협동로봇 CAGR 11~13%로 &#x27;초적합&#x27;. 구글에서 &#x27;단디메카 씨젠·이건희·매출&#x27;이 즉시 노출되어 브랜드 신뢰 모멘텀이 최고조입니다.</td></tr>
+          <tr><td><strong>피해야 할 함정</strong></td><td><span class="hl">보안 검토 없는 모회사 바이오 장비 영상 공개, 새 촬영 예산 과다 투입(기존 영상 AI 재편집이 훨씬 빠름)</span></td></tr>
+        </tbody>
+      </table>
+      <div class="subhead">30 · 60 · 90일 실행 순서</div>
+      <div class="timeline">
+        <div class="t-card">
+          <div class="t-step">STEP 01 · 1~30일 · 거버넌스·소통</div>
+          <p class="t-body">씨젠 편입 이후 대외 공개 가능 영상/레퍼런스 NDA 가이드라인 확정 + 설계·제어·영업·지원 36명 팀 간 프로젝트 소통 프로세스 정렬</p>
+        </div>
+        
+        <div class="t-card">
+          <div class="t-step">STEP 02 · 30~60일 · AI 영상 고도화</div>
+          <p class="t-body">기존 @dhandymecha 동작 녹화본을 AI 자막·영문 더빙·택타임/불량률 개선 지표가 담긴 15초 PoC 숏폼으로 재가공</p>
+        </div>
+        
+        <div class="t-card">
+          <div class="t-step">STEP 03 · 60~90일 · 톤 통합</div>
+          <p class="t-body">유튜브(글로벌 바이오 랩)와 인스타(일반 산업 설비)의 브랜드 톤을 &#x27;하이엔드 메카트로닉스·바이오 로보틱스 R&amp;D 파트너&#x27;로 통합</p>
+        </div>
+        </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">02</span>
+        <span class="en">Design Audit</span>
+        <span class="ko">디자인 8대 기준 진단</span>
+      </div>
+      <div class="note-box">
+        <span class="mono">GUIDE · 디자인을 처음 점검하는 팀을 위한 기준</span>
+        좋은 디자인은 단순히 예쁜 그림이 아닙니다. 처음 들어온 고객이 <strong>3초 안에 무엇을 파는 곳인지 이해하고, 경쟁사와 다른 이유를 느껴 안심하고 구매·문의하게 만드는 설계</strong>입니다. 아래 8가지 기준으로 점수를 보면 전면 개편이 필요한지, 문구와 연결 몇 군데만 고치면 되는지 분명하게 가를 수 있습니다.
+      </div>
+      <p class="lead">3개 독립 AI 평가 기준을 종합하면 <strong>레이아웃, 일관성</strong> 영역은 이미 경쟁력을 갖추고 있어 크게 바꾸지 않아도 됩니다. 반면 <span class='hl'>카피, 언어 사용</span> 영역은 고객이 처음 접할 때 손실이 생기는 지점이므로 가장 먼저 손보는 것이 효과적입니다.</p>
+      <table class="ds-table">
+        <thead>
+          <tr>
+            <th style="width:165px;">Criterion</th>
+            <th>What We Check (실무 판단 질문)</th>
+            <th style="width:90px;text-align:right;padding-right:20px;">Score</th>
+            <th style="width:140px;">Status</th>
+          </tr>
+        </thead>
+        <tbody><tr><td><strong>1. 포지셔닝</strong></td><td>처음 들어온 고객이 3초 안에 누구에게 무엇을 파는 곳인지 바로 알 수 있는가</td><td class='num-col'>3.0</td><td><span class="status-dot"><span class="dot dot-mute"></span>보통 · 개선 여지</span></td></tr><tr><td><strong>2. 차별화</strong></td><td>경쟁사 이름만 바꿔 끼워도 똑같지 않고, 우리만의 기준 하나가 기억에 남는가</td><td class='num-col'>3.0</td><td><span class="status-dot"><span class="dot dot-mute"></span>보통 · 개선 여지</span></td></tr><tr><td><strong>3. 콘셉트 적합성</strong></td><td>브랜드 이름·슬로건·사진이 모두 같은 이야기를 하고 있는가</td><td class='num-col'>3.7</td><td><span class="status-dot"><span class="dot dot-mute"></span>보통 · 개선 여지</span></td></tr><tr><td><strong>4. 카피</strong></td><td>추상적인 미사여구 대신 숫자·상황·이점이 바로 읽히는가</td><td class='num-col'><strong>2.7</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr><tr><td><strong>5. 언어 사용</strong></td><td>웹사이트·SNS·쇼핑몰에서 브랜드 표기와 해시태그가 하나로 통일되어 있는가</td><td class='num-col'><strong>2.7</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr><tr><td><strong>6. 비주얼 방향</strong></td><td>색상·사진·패키지 분위기가 한 회사처럼 정돈되어 있는가</td><td class='num-col'>3.3</td><td><span class="status-dot"><span class="dot dot-mute"></span>보통 · 개선 여지</span></td></tr><tr><td><strong>7. 레이아웃</strong></td><td>PC와 모바일에서 시선이 자연스럽게 흐르고 글자나 버튼이 잘리지 않는가</td><td class='num-col'>4.0</td><td><span class="status-dot"><span class="dot dot-black"></span>강점 유지</span></td></tr><tr><td><strong>8. 일관성</strong></td><td>어느 채널로 들어와도 같은 브랜드로 느끼고 깨진 링크나 오류가 없는가</td><td class='num-col'>4.0</td><td><span class="status-dot"><span class="dot dot-black"></span>강점 유지</span></td></tr></tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">03</span>
+        <span class="en">Screen Cases</span>
+        <span class="ko">실제 화면 문제와 수정 방법</span>
+      </div>
+      <p class="lead-mute">추측이 아니라 실제 PC·모바일·상품·SNS 화면 캡처에서 확인한 핵심 지점입니다. 이미지를 클릭하면 원본 크기로 열립니다.</p>
+      <div class="case-list">
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/06_단디메카/dhandy_desktop_fold.png" target="_blank">
+                    <img src="../assets/06_단디메카/dhandy_desktop_fold.png" alt="웹사이트 데스크톱 첫 화면의 배경 비주얼 부재" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 01 · DHANDY_DESKTOP_FOLD.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">웹사이트 데스크톱 첫 화면의 배경 비주얼 부재</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>상단 내비게이션 바 및 첫 화면(Hero) 전체 배경</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>정밀 자동화 장비 기업임에도 첫 화면에 실제 장비·로봇·클린룸 비주얼이 전혀 없어 회색 임시 배경(플레이스홀더)처럼 보이며, 메뉴 9개는 정보 구조가 겹침 (관점 1, 3, 6, 7)</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">회색 배경에 `D·LAMS` 또는 협동로봇 공정 시연 스틸·루프 영상을 어두운 틴트와 함께 깔고 상단 메뉴를 5~6개 핵심 항목으로 통합한다.</span></span></div>
+              </div>
+            </article>
+            
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/06_단디메카/dhandy_mobile_fold.png" target="_blank">
+                    <img src="../assets/06_단디메카/dhandy_mobile_fold.png" alt="모바일 첫 화면의 과도한 회색 여백과 타깃 미특정" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 02 · DHANDY_MOBILE_FOLD.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">모바일 첫 화면의 과도한 회색 여백과 타깃 미특정</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>모바일 첫 화면 상단·하단 여백 및 중앙 텍스트 블록</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>모바일 반응형 정렬 자체는 안정적이나(관점 7 강점), 장비 사진 부재로 빈 화면 인상이 강하고 어떤 산업·공정을 잘하는 회사인지 바로 안 읽힘 (관점 1, 6, 7)</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">모바일 히어로 높이를 줄여 첫 화면 안에 장비 작동 컷과 핵심 수치(납품 실적·기술 인력 비율)가 함께 보이도록 수정한다.</span></span></div>
+              </div>
+            </article>
+            
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/06_단디메카/sns_youtube_dhandy.png" target="_blank">
+                    <img src="../assets/06_단디메카/sns_youtube_dhandy.png" alt="유튜브 채널의 일관된 브랜드 비주얼과 랩 자동화 자산" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 03 · SNS_YOUTUBE_DHANDY.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">유튜브 채널의 일관된 브랜드 비주얼과 랩 자동화 자산</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>채널 배너, 프로필 아이콘, 대표 재생 영상(`D·LAMS Powder Dosing Station`)</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>채널 배너와 대표 영상의 오렌지·블랙 브랜드 톤이 가장 완성도 높게 구현됐고 `D·LAMS` 모듈형 랩 자동화 정체성이 가장 잘 드러남 (관점 6, 8 강점; 하단 썸네일과 추상 영문 배너는 관점 4, 6 보완 대상)</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">유튜브 배너·영상 썸네일 템플릿에 15초 핵심 공정 성과(예: 계량 오차·택타임) 한국어·영문 문구를 얹고 이 비주얼 톤을 웹 첫 화면으로 역이식한다.</span></span></div>
+              </div>
+            </article>
+            
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/06_단디메카/sns_insta_dhandy.png" target="_blank">
+                    <img src="../assets/06_단디메카/sns_insta_dhandy.png" alt="인스타그램 채널의 심볼 일관성과 메시지 불일치" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 04 · SNS_INSTA_DHANDY.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">인스타그램 채널의 심볼 일관성과 메시지 불일치</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>상단 프로필 아바타, 소개글(Bio), 하단 게시물 썸네일 상단</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>프로필 로고와 브랜드 컬러는 웹·유튜브와 일치하나(관점 8), 소개글 문장이 비문·띄어쓰기 오류를 포함하고 부품 유통(`Festo·Omron·Sick`) 중심이라 유튜브의 하이엔드 랩 자동화 포지션과 어긋남 (관점 2, 5)</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">인스타 소개글을 표준 표기(`Dhandy Mecha`)와 정돈된 문장으로 고치고 바이오·정밀 자동화 레퍼런스 하이라이트를 전면에 추가한다.</span></span></div>
+              </div>
+            </article>
+            </div>
+      
+      <div class="subhead">디자인 개선 방향과 전략 실행 (유지 · 전략 대비 공백 · 우선 개선)</div>
+      <div class="strat-two">
+        <div class="strat-col">
+          <div class="mono" style="margin-bottom:10px;">KEEP · 함부로 바꾸지 말고 유지할 자산</div>
+          <ul class="clean-ul"><li>「단단히, 제대로」 슬로건과 「단디」라는 이름의 결합을 유지합니다(관점 3, 사례 1).</li><li>주황·검정 블록 로고와 색을 유지합니다. 웹, 유튜브, 인스타 세 채널에서 같게 쓰고 있습니다(관점 6, 8).</li><li>첫 화면의 헤드라인 → 설명 → 버튼 2개 순서와 모바일 정리를 유지합니다(관점 7, dhandy_mobile_fold.png).</li><li>유튜브 D·LAMS 영상의 구체적 기능 나열 방식을 유지합니다(관점 2, 사례 5).</li></ul>
+        </div>
+        <div class="strat-col">
+          <div class="mono" style="margin-bottom:10px;">STRATEGY–DESIGN GAP · 전략 대비 현재 화면의 공백</div>
+          <ul class="clean-ul"><li>공백 1. 「산업 정밀 자동화 + 바이오 랩 오토메이션」 하이엔드 R&amp;D 파트너: 웹 첫 화면은 보여 주지 않습니다. 「실험 자동화 (Lab Automation)」는 메뉴 하위 항목에만 있습니다. 유튜브 대표 영상은 이 자리를 부분적으로 보여 줍니다. 씨젠 편입, 기능올림픽 금메달 같은 신뢰 근거는 수집한 화면에서 보이지 않습니다.</li><li>공백 2. 공정 특화 키워드: 유튜브 해시태그(#DLAMS, #랩자동화, #실험실자동화)는 이 방향에 가깝습니다. 그러나 보고서가 제안한 #택타임제로에러, #정밀조립PoC는 증거에 없고, 인스타 태그는 범용(#자동화설비)입니다. 부분 충족으로 판정합니다.</li><li>공백 3. 15초 공정 해결 숏폼과 견적 직결 웹 쇼룸: 웹에 「견적 문의하기」 버튼은 있지만 영상이나 성과 지표와 연결되지 않습니다. 숏폼에 자막이나 지표가 있는지는 볼 수 없었습니다. 판정 불가에 가깝고 현재 화면에서는 보이지 않습니다.</li></ul>
+        </div>
+      </div>
+      
+      <div class="subhead">디자인 개선 우선순위 및 검증 기준</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:60px;">Order</th><th>무엇을 어떻게 고칠 것인가</th><th style="width:22%;">적용 대상 자산</th><th style="width:26%;">개선 확인 지표</th></tr></thead>
+        <tbody><tr><td class='num-col' style='text-align:left;'><strong>1</strong></td><td><strong>설명문에 대상·상황(바이오 실험실, 정밀 조립)을 넣고, 장비 이미지를 배경으로 깝니다</strong></td><td class='mute'>웹 첫 화면</td><td class='mute'>3초 안에 「무엇을, 누구에게」를 말할 수 있는 사람의 비율(5명 테스트)</td></tr><tr><td class='num-col' style='text-align:left;'><strong>2</strong></td><td><strong>한 줄 소개와 영문 표기를 하나로 통일합니다</strong></td><td class='mute'>유튜브 배너·소개, 인스타 소개</td><td class='mute'>세 채널 소개 문구가 같은지 대조(같음/다름 개수)</td></tr><tr><td class='num-col' style='text-align:left;'><strong>3</strong></td><td><strong>D·LAMS 영상을 웹 대표 사례 카드와 견적 버튼에 연결합니다</strong></td><td class='mute'>웹 첫 화면 아래, 유튜브 설명란</td><td class='mute'>영상에서 견적 문의로 넘어간 건수</td></tr></tbody>
+      </table>
+      
+        
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">04</span>
+        <span class="en">Search Intent</span>
+        <span class="ko">고객 검색어 경쟁사 비교</span>
+      </div>
+      
+          <p class="lead">고객이 네이버와 구글 검색창에 브랜드나 제품명을 입력할 때 자동으로 뜨는 추천어를 경쟁사와 나란히 대조했습니다. 구매 직전 고객이 궁금해하는 질문과 타사 브랜드에 가려지는 구간을 한눈에 볼 수 있습니다.</p>
+          <table class="ds-table">
+            <thead><tr><th style="width:95px;">Role</th><th style="width:155px;">Brand</th><th style="width:155px;">Collected</th><th>Primary Topics &amp; Autocomplete Queries</th></tr></thead>
+            <tbody><tr><td><span class="status-dot"><span class="dot dot-black"></span>자사</span></td><td><strong>단디메카</strong></td><td class='mute'>네이버 2 · 구글 4</td><td><strong>이슈·신뢰</strong> — 단디메카 매출, 단디메카 이건희, 단디메카 씨젠<br><strong>미분류</strong> — 단디메카 창립기념일, (주)단디메카</td></tr><tr><td><span class="status-dot"><span class="dot dot-mute"></span>경쟁사</span></td><td><strong>두산로보틱스</strong></td><td class='mute'>네이버 9 · 구글 9</td><td><strong>미분류</strong> — 두산로보틱스 배당, 두산로보틱스부트캠프, 두산로보틱스 전망, 두산로보틱스 배당금<br><strong>B2B·기술</strong> — 두산로보틱스 주가, 두산로보틱스 주가전망, 두산로보틱스 채용, 두산로보틱스 목표주가<br><strong>이슈·신뢰</strong> — 두산로보틱스 연봉, 두산로보틱스 매출</td></tr><tr><td><span class="status-dot"><span class="dot dot-mute"></span>경쟁사</span></td><td><strong>뉴로메카</strong></td><td class='mute'>네이버 9 · 구글 9</td><td><strong>미분류</strong> — 뉴로메카 삼성, 뉴로메카 주식, 뉴로메카 대표, 뉴로메카 실적<br><strong>B2B·기술</strong> — 뉴로메카 주가, 뉴로메카 주가 전망, 뉴로메카 목표주가, 뉴로메카 채용<br><strong>이슈·신뢰</strong> — 뉴로메카 연봉, 뉴로메카 삼성 인수, 뉴로메카 인수, 뉴로메카 매출</td></tr></tbody>
+          </table>
+        
+      <div class="subhead">상세페이지·블로그·SNS 추천 시드 키워드</div>
+      <div class="tag-wrap"><span class="tag">모듈형 랩오토메이션</span><span class="tag">택타임 제로에러</span><span class="tag">정밀진단 자동화 DNA</span><span class="tag">공정 PoC 아카이브</span><span class="tag">메카트로닉스 턴키 파트너</span></div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">05</span>
+        <span class="en">Market &amp; Positioning</span>
+        <span class="ko">시장 변화와 기회 공간</span>
+      </div>
+      <p class="lead">최근 산업 통계와 경쟁사의 움직임을 대조해, 대형 브랜드와 정면 충돌하지 않고 우리 회사가 이길 수 있는 자리를 정리했습니다.</p>
+      <div class="subhead">최근 시장 변화 근거 (2024~2026)</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:190px;">Market Indicator</th><th>Verified Change &amp; Figures</th><th style="width:190px;">Source</th></tr></thead>
+        <tbody><tr><td><strong>국내 로봇산업 매출</strong></td><td>2024년 6조 1,695억(+3.2%), 97.9%가 중소기업(100억+ 3.2%)</td><td class='mute'>로봇산업 실태조사(2025-12)</td></tr><tr><td><strong>한국 로봇 밀도</strong></td><td>근로자 1만 명당 1,012~1,066대 (세계 1위)</td><td class='mute'>IFR World Robotics</td></tr><tr><td><strong>협동로봇·스마트제조</strong></td><td>글로벌 협동로봇 CAGR 11~13%, 국내 스마트제조 연 +8.6%</td><td class='mute'>GMI·한국기계연구원</td></tr><tr><td><strong>정부 정책</strong></td><td>2030년 로봇 100만 대(제조 70만·서비스 30만) 보급 목표</td><td class='mute'>산업부 제4차 기본계획</td></tr></tbody>
+      </table>
+      <div class="subhead">주요 경쟁사 및 참고 브랜드</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:150px;">Role</th><th style="width:200px;">Brand</th><th>Reference Point</th></tr></thead>
+        <tbody><tr><td><strong>선도기업 1</strong></td><td><strong>두산로보틱스</strong></td><td>머신텐딩·고하중 팔레타이징·안전제어 시연으로 현장 PoC 장벽 완화</td></tr><tr><td><strong>선도기업 2</strong></td><td><strong>뉴로메카</strong></td><td>협동로봇+AMR+피지컬 AI 모방학습 결합 기술 브랜딩</td></tr><tr><td><strong>영상 대표 샘플</strong></td><td><strong>유니버설로봇 (UR)</strong></td><td>5~15초 동작 숏폼 + 구축 인터뷰 롱폼 투트랙, 견적 직결 퍼널</td></tr></tbody>
+      </table>
+      
+    <div class="map-wrap">
+      <div class="map-top">
+        <span class="mono">POSITIONING MAP · 경쟁 구도와 기회 공간</span>
+        <div class="map-legend">
+          <span>● (검정) 우리 회사</span>
+          <span>● (회색) 경쟁·선도사</span>
+          <span>◌ (옐로우) 우선 공략 기회</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 680 310" style="width:100%;height:auto;display:block;background:#ffffff;">
+        <line x1="196.0" y1="52" x2="196.0" y2="258" stroke="#f0f0f0" stroke-width="1"/><line x1="52" y1="206.5" x2="628" y2="206.5" stroke="#f0f0f0" stroke-width="1"/><line x1="340.0" y1="52" x2="340.0" y2="258" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="3 3"/><line x1="52" y1="155.0" x2="628" y2="155.0" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="3 3"/><line x1="484.0" y1="52" x2="484.0" y2="258" stroke="#f0f0f0" stroke-width="1"/><line x1="52" y1="103.5" x2="628" y2="103.5" stroke="#f0f0f0" stroke-width="1"/>
+        <rect x="52" y="52" width="576" height="206" fill="none" stroke="#000000" stroke-width="1"/>
+        <text x="340.0" y="296" text-anchor="middle" font-size="11.5" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">기술 난이도·특화도 (0=범용 설비 ↔ 100=정밀·바이오 랩 자동화)</text>
+        <text x="18" y="155.0" text-anchor="middle" font-size="11.5" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif" transform="rotate(-90 18 155.0)">브랜드·영상 마케팅 완성도 (0=오프라인 수주 ↔ 100=글로벌 PoC 쇼룸)</text>
+        <circle cx="535.8" cy="159.1" r="8" fill="#000000"/><text x="535.8" y="179.1" text-anchor="middle" font-size="12" font-weight="700" fill="#000000" font-family="Pretendard Variable, sans-serif">(주)단디메카</text><circle cx="282.4" cy="192.1" r="6" fill="#8a8a8a"/><text x="282.4" y="211.1" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">일반 중소 SI</text><circle cx="512.8" cy="89.1" r="6" fill="#8a8a8a"/><text x="512.8" y="108.1" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">뉴로메카</text><circle cx="558.9" cy="68.5" r="6" fill="#8a8a8a"/><text x="558.9" y="87.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">두산로보틱스</text><circle cx="570.4" cy="85.0" r="23" fill="rgba(255,217,0,0.28)" stroke="#000000" stroke-width="1" stroke-dasharray="3 3"/><text x="570.4" y="57.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#000000" font-family="Pretendard Variable, sans-serif">WS1: 바이오·정밀 PoC 쇼룸</text><circle cx="524.3" cy="97.3" r="23" fill="rgba(255,217,0,0.28)" stroke="#000000" stroke-width="1" stroke-dasharray="3 3"/><text x="524.3" y="69.3" text-anchor="middle" font-size="11.5" font-weight="600" fill="#000000" font-family="Pretendard Variable, sans-serif">WS2: AI 숏폼 인바운드 영업</text>
+      </svg>
+    </div>
+    
+      <div class="subhead">우리가 먼저 잡을 기회 제안</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:140px;">Axis</th><th style="width:38%;">Crowded Space (경쟁 밀집)</th><th>Opportunity &amp; Action (공략 제안)</th></tr></thead>
+        <tbody><tr><td><strong>브랜드 포지션</strong></td><td class='mute'>영세 임가공 기계제작사 대 대기업 로봇 완제품</td><td>산업 정밀 자동화 + 바이오 랩 오토메이션 하이엔드 턴키 R&amp;D 파트너</td></tr><tr><td><strong>키워드·해시태그</strong></td><td class='mute'>자동화장비·스마트팩토리 (범용)</td><td>모듈형 랩오토메이션, 택타임 제로에러, 정밀진단 자동화</td></tr><tr><td><strong>콘텐츠·AX</strong></td><td class='mute'>무자막 기계 동작 녹화 영상</td><td>AI 자막·영문 더빙 15초 공정 해결 숏폼 + 사양·견적 직결 쇼룸</td></tr></tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">06</span>
+        <span class="en">Evidence &amp; Sources</span>
+        <span class="ko">적용 근거 및 출처 상세</span>
+      </div>
+      <p class="lead-mute">이 보고서의 진단과 실행 제안이 어떤 확인 자료에서 나왔는지 항목별로 연결했습니다. 확인된 사실·실물 캡처와 현장 논의용 제안을 구분해 표기합니다.</p>
+      <table class="ds-table">
+        <thead><tr><th style="width:175px;">Area</th><th style="width:37%;">Verified Facts &amp; Figures</th><th>Application Basis &amp; Source</th></tr></thead>
+        <tbody><tr><td><strong>기업 기본·매출 현황</strong></td><td>규모·매출: 약 36명 · 매출 49.8억 (씨젠 자회사) / 소재지: 경기도 의왕시 오전공업길 19, 대현테크노월드 (2공장 군포) · 2010 창업 / 자문 요청: 직원 실무역량 교육, 팀 간 소통, AI 활용 제품 영상·콘텐츠 제작</td><td class='mute'>공식 웹사이트·쇼핑몰, 기업정보 공시(NICE·사람인 등), 의왕시 참가 명단 기준(2026-12-07). 조직 규모와 채널 상태에 맞춰 실행 우선순위를 정한 근거</td></tr><tr><td><strong>디자인 8대 기준 진단</strong></td><td>실물 화면 캡처 7장 확보, 3개 독립 AI 평가 평균 <strong>26.3점 / 40점</strong> (우선 보완: 카피, 언어 사용)</td><td class='mute'>실제 PC·모바일·SNS 캡처(<code>04_디자인평가_증거/assets/06_단디메카/</code>)와 3모델 비교표(<code>10_AI평가/06_단디메카/99_비교/비교표.md</code>)를 대조해 화면에서 확인된 결함만 반영</td></tr><tr><td><strong>검색어·경쟁사 비교</strong></td><td>비교 대상(단디메카, 두산로보틱스, 뉴로메카) 자동완성 네이버 20건 · 구글 22건 직접 수집</td><td class='mute'>지니어스 검색 원장(<code>mns_3brand_edges.csv</code>, 2026-12-07). 실제 고객 질문과 타사 브랜드 혼선 구간을 확인해 추천 키워드와 콘텐츠 주제로 연결</td></tr><tr><td><strong>시장 근거 · 국내 로봇산업 매출</strong></td><td>2024년 6조 1,695억(+3.2%), 97.9%가 중소기업(100억+ 3.2%)</td><td class='mute'>출처: 로봇산업 실태조사(2025-12) (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · 한국 로봇 밀도</strong></td><td>근로자 1만 명당 1,012~1,066대 (세계 1위)</td><td class='mute'>출처: IFR World Robotics (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · 협동로봇·스마트제조</strong></td><td>글로벌 협동로봇 CAGR 11~13%, 국내 스마트제조 연 +8.6%</td><td class='mute'>출처: GMI·한국기계연구원 (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · 정부 정책</strong></td><td>2030년 로봇 100만 대(제조 70만·서비스 30만) 보급 목표</td><td class='mute'>출처: 산업부 제4차 기본계획 (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>포지셔닝·실행안</strong></td><td>경쟁 구도 좌표, 기회 공간 제안, 30·60·90일 실행 순서</td><td class='mute'><strong>[연구자 추론]</strong> 위 공개 통계·실물 화면·검색 관찰을 종합한 현장 논의용 가설. 실제 매출 비중·마진·내부 일정은 현장 인터뷰로 최종 확정 필요</td></tr></tbody>
+      </table>
+    </section>
+
+    <footer class="colophon">
+      <span>JINIIUS SYSTEM · DESIGN FOUNDATION 02</span>
+      <span>06. (주)단디메카 · UPDATED 2026-12-07</span>
+    </footer>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03. 케이비마켓 — 종합 분석 및 디자인 실행 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg-desk: #f0eee9;
+      --bg: #ffffff;
+      --fg: #000000;
+      --mute: #8a8a8a;
+      --mute-25: #bfbfbf;
+      --mute-10: #fafafa;
+      --line: #e6e6e6;
+      --line-soft: #f0f0f0;
+      --accent: #ffd900;
+      --ko: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+      --en: 'DM Sans', 'Pretendard Variable', system-ui, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; font-style: normal !important; }
+    html, body { margin: 0; padding: 0; background: var(--bg-desk); color: var(--fg); }
+    body {
+      font-family: var(--ko);
+      font-size: 17.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 24px 80px;
+    }
+
+    .desk-nav {
+      max-width: 1120px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .desk-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+    .desk-links a {
+      font-family: var(--ko);
+      font-size: 14.5px;
+      color: var(--mute);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .desk-links a:hover { color: var(--fg); }
+    .print-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 8px 15px;
+      border: 1px solid var(--fg);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .print-btn:hover { background: var(--fg); color: var(--bg); }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .running-head {
+      padding: 28px 72px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      text-transform: uppercase;
+    }
+
+    .rule { height: 1px; background: var(--line); margin: 0 72px; border: 0; }
+    .sec { padding: 68px 72px; }
+    .sec-masthead { padding: 84px 72px 68px; }
+
+    .sec-label {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .sec-label .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute); }
+    .sec-label .en { font-family: var(--en); font-size: 14px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg); }
+    .sec-label .ko { font-family: var(--ko); font-size: 14.5px; color: var(--mute); }
+
+    .mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--mute); text-transform: uppercase; }
+
+    .hl {
+      background-image: linear-gradient(transparent 56%, rgba(255, 217, 0, 0.72) 56%, rgba(255, 217, 0, 0.72) 92%, transparent 92%);
+      padding-inline: 0.06em;
+    }
+
+    .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute); margin-bottom: 22px; }
+    .title-display {
+      margin: 0;
+      font-family: var(--ko);
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--fg);
+    }
+    .title-en { font-family: var(--en); font-weight: 300; font-size: 21px; letter-spacing: -0.01em; color: var(--mute); margin-top: 10px; }
+    .channel-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .ch-link {
+      display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+      border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+      padding: 6px 12px; font-size: 14px; font-weight: 500; transition: border-color 0.15s, background 0.15s;
+    }
+    .ch-link:hover { border-color: var(--fg); background: var(--mute-10); }
+    .ch-link.ch-ppt { border-color: var(--fg); background: var(--mute-10); font-weight: 600; }
+    .ch-link.ch-ppt:hover { background: var(--fg); color: var(--bg); }
+    .ch-link.ch-ppt:hover .ch-type { color: var(--bg); border-right-color: #555; }
+    .ch-type {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em;
+      color: var(--mute); border-right: 1px solid var(--line); padding-right: 7px;
+    }
+    .ch-empty { font-size: 14px; color: var(--mute); border: 1px dashed var(--line); padding: 6px 12px; }
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 64px;
+      margin-top: 48px;
+      align-items: start;
+    }
+    .thesis {
+      font-size: 21.5px;
+      line-height: 1.62;
+      letter-spacing: -0.01em;
+      font-weight: 400;
+      color: var(--fg);
+      margin: 0;
+      max-width: 600px;
+    }
+    .meta-col {
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .meta-item .mk { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--mute); margin-bottom: 4px; }
+    .meta-item .mv { font-size: 15.5px; line-height: 1.52; color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .metric-val {
+      font-family: var(--en);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+      margin-top: 6px;
+    }
+    .metric-unit { font-size: 18px; color: var(--mute); }
+    .metric-sub { font-size: 14.5px; color: var(--mute); margin-top: 6px; line-height: 1.52; }
+
+    .lead { font-size: 17.5px; line-height: 1.72; color: var(--fg); max-width: 64ch; margin: 0 0 32px; }
+    .lead-mute { font-size: 16px; line-height: 1.7; color: var(--mute); max-width: 66ch; margin: 0 0 28px; }
+    .subhead { font-size: 15.5px; font-weight: 600; letter-spacing: -0.005em; color: var(--fg); margin: 44px 0 16px; }
+
+    .note-box {
+      padding: 22px 26px;
+      background: var(--mute-10);
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--fg);
+      max-width: 780px;
+      margin-bottom: 32px;
+    }
+    .note-box .mono { display: block; margin-bottom: 8px; }
+
+    table.ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15.5px;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+    }
+    table.ds-table thead th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      padding: 0 16px 12px 0;
+      border-bottom: 1px solid var(--fg);
+      text-transform: uppercase;
+    }
+    table.ds-table tbody td {
+      padding: 18px 16px 18px 0;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--fg);
+    }
+    table.ds-table tbody tr:first-child td { border-top: none; }
+    table.ds-table tbody tr:hover td { background: var(--mute-10); }
+    table.ds-table td.num-col { font-family: var(--en); font-weight: 500; text-align: right; padding-right: 20px; white-space: nowrap; }
+    table.ds-table td.mute { color: var(--mute); font-size: 14.5px; }
+
+    .status-dot { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot-black { background: var(--fg); }
+    .dot-mute { background: var(--mute-25); }
+    .dot-yellow { background: var(--accent); border: 1px solid var(--fg); }
+
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 16px; }
+    .t-card { border-top: 1px solid var(--fg); padding-top: 16px; }
+    .t-step { font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: 0.05em; margin-bottom: 10px; }
+    .t-body { font-size: 15px; line-height: 1.68; color: #1f1f1f; margin: 0; }
+
+    .case-list { display: flex; flex-direction: column; }
+    .case-item {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 40px;
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+    .case-item:first-child { border-top: 1px solid var(--fg); }
+    .case-media a {
+      display: block;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--mute-10);
+      transition: border-color 0.15s;
+    }
+    .case-media a:hover { border-color: var(--fg); }
+    .case-media img { width: 100%; height: 210px; object-fit: cover; object-position: top; display: block; }
+    .no-img { height: 150px; border: 1px solid var(--line); background: var(--mute-10); display: flex; align-items: center; justify-content: center; padding: 16px; font-size: 14px; color: var(--mute); text-align: center; }
+    .case-cap { font-family: var(--mono); font-size: 11px; color: var(--mute); margin-top: 8px; }
+    .case-title { font-size: 19px; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 14px; color: var(--fg); }
+    .case-row { display: grid; grid-template-columns: 88px 1fr; gap: 12px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.65; }
+    .case-row .ck { font-family: var(--mono); font-size: 11.5px; color: var(--mute); padding-top: 3px; }
+    .case-fix { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+    .strat-two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 16px 0 28px; padding-top: 20px; border-top: 1px solid var(--fg); }
+    .strat-col { font-size: 15px; line-height: 1.68; }
+    .clean-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+    @media (max-width: 860px) { .strat-two { grid-template-columns: 1fr; gap: 24px; } }
+
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag { padding: 6px 13px; border: 1px solid var(--fg); font-size: 14px; color: var(--fg); background: var(--bg); }
+
+    .map-wrap { margin: 32px 0 12px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .map-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .map-legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--mute); }
+
+    .colophon {
+      padding: 36px 72px 44px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+    }
+
+    code { font-family: var(--mono); font-size: 13px; background: var(--mute-10); padding: 1px 5px; border: 1px solid var(--line); }
+
+    @media (max-width: 860px) {
+      body { padding: 12px 12px 48px; }
+      .running-head, .sec, .sec-masthead, .colophon { padding-left: 24px; padding-right: 24px; }
+      .rule { margin: 0 24px; }
+      .title-display { font-size: 36px; }
+      .masthead-grid, .metric-strip, .timeline, .case-item { grid-template-columns: 1fr; gap: 24px; }
+      .meta-col { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 20px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .desk-nav { display: none; }
+      .page { border: none; max-width: 100%; }
+      .sec { padding: 40px 28px; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="desk-nav">
+    <div class="desk-links">
+      <a href="../index.html">← 포털 홈</a>
+      <a href="../dashboard.html">10개사 대시보드</a>
+      <a href="../gallery.html">실물 캡처 모음</a>
+      <a href="../cluster_report.html">인텐트 군집보고서</a>
+      <a href="../keyword_network.html">검색어 관계망</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:0;"><a class="print-btn" href="../ppt/03_케이비마켓_디자인진단.pptx" download style="text-decoration:none;margin-right:8px;">PPTX 다운로드 ↓</a><button class="print-btn" onclick="window.print()">PRINT / PDF</button></div>
+  </nav>
+
+  <main class="page">
+    <div class="running-head">
+      <span>JINIIUS — COMPANY DOSSIER</span>
+      <span>NO. 03 · 2026.12</span>
+      <span>UIWANG DESIGN TOUCHING DAY</span>
+    </div>
+
+    <header class="sec-masthead">
+      <div class="kicker">군집 B · 소비재 유통 · UIWANG-SI</div>
+      <h1 class="title-display">케이비마켓</h1>
+      <div class="title-en">KB Market — Strategy, Design Audit &amp; Execution Guide</div>
+      <div class="channel-bar"><a class="ch-link ch-ppt" href="../ppt/03_케이비마켓_디자인진단.pptx" download><span class="ch-type">PPTX</span>디자인 진단 발표자료 다운로드 ↓</a></div>
+
+      <div class="masthead-grid">
+        <p class="thesis">외부 검색에서 브랜드·스토어 실체가 전혀 포착되지 않는 상태이므로, 마케팅 집행보다 &#x27;단일 브랜드명·스토어 노출 정비&#x27;와 &#x27;모바일 85% 환경에 맞춘 5~10개 선물·월령 번들 큐레이션&#x27; 확정이 먼저입니다.</p>
+
+        <aside class="meta-col">
+          <div class="meta-item">
+            <div class="mk">SCALE &amp; REVENUE</div>
+            <div class="mv">1-9명 · 매출 미확인(미확인)</div>
+          </div>
+          <div class="meta-item">
+            <div class="mk">LOCATION</div>
+            <div class="mv">경기도 의왕시 (공개 주소 미확인 · 동명이사 주의)</div>
+          </div>
+          <div class="meta-item">
+            <div class="mk">ADVISORY REQUEST</div>
+            <div class="mv">온·오프라인 마켓 디자인, 온라인 브랜드 마케팅, AX(AI 전환)</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="metric-strip">
+        <div>
+          <div class="mono">DESIGN AUDIT SCORE</div>
+          <div class="metric-val">미판정 <span class="metric-unit">/ 40</span></div>
+          <div class="metric-sub">3개 독립 AI 평가 평균 · 화면 확보 후 평가</div>
+        </div>
+        <div>
+          <div class="mono">CAPTURED EVIDENCE</div>
+          <div class="metric-val">0 <span class="metric-unit">SCREENS</span></div>
+          <div class="metric-sub">실제 PC·모바일·상품·SNS 화면 직접 캡처 기반 점검</div>
+        </div>
+        <div>
+          <div class="mono">SEARCH EVIDENCE</div>
+          <div class="metric-val">0 <span class="metric-unit">EDGES</span></div>
+          <div class="metric-sub">자동완성 미검출 · 아래 추천 시드 키워드 우선 구축 필요</div>
+        </div>
+      </div>
+    </header>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">01</span>
+        <span class="en">Strategy &amp; Priorities</span>
+        <span class="ko">경영·마케팅 전략 방향</span>
+      </div>
+      <p class="lead">새로운 것을 무리하게 덧붙이기 전에, 지금 우리 회사를 먹여 살리는 강점을 먼저 지키고 시장 흐름에 맞는 순서대로 확장하는 것이 핵심입니다.</p>
+      <table class="ds-table">
+        <thead><tr><th style="width:200px;">Focus</th><th>Strategic Judgment</th></tr></thead>
+        <tbody>
+          <tr><td><strong>지켜야 할 핵심 강점</strong></td><td>1-9명 소규모 유통사의 빠른 상품 소싱·기획 기동성과 온·오프라인 마켓 디자인·AX 전환 의지.</td></tr>
+          <tr><td><strong>목표 시장 적합성</strong></td><td>출산율 2년 연속 반등(0.80명)과 온라인 유아용품 5.48조(모바일 80~85%)로 시장은 &#x27;적합&#x27;. 단 대형몰·상장사(아가방·꿈비)와 저가 다품목 사입 경쟁은 &#x27;부적합&#x27;하며, 텐포켓(조부모·이모) 대상 5~10만 원대 출산선물 번들이 생존 구간입니다.</td></tr>
+          <tr><td><strong>피해야 할 함정</strong></td><td><span class="hl">상호명과 스토어명이 분리된 상태에서의 유료 광고 집행, 대기업과 동일한 범용 사입품 최저가 경쟁</span></td></tr>
+        </tbody>
+      </table>
+      <div class="subhead">30 · 60 · 90일 실행 순서</div>
+      <div class="timeline">
+        <div class="t-card">
+          <div class="t-step">STEP 01 · 1~30일 · 실체 정비</div>
+          <p class="t-body">현장 인터뷰로 실제 운영 스토어명·오프라인 매장·PB 비중 특정 후 상호·스토어·인스타 명칭 일원화</p>
+        </div>
+        
+        <div class="t-card">
+          <div class="t-step">STEP 02 · 30~60일 · 상품 압축</div>
+          <p class="t-body">다품목 나열 대신 마진과 안전인증이 확실한 5~10개 품목을 &#x27;출산·월령별 번들&#x27;로 패키징</p>
+        </div>
+        
+        <div class="t-card">
+          <div class="t-step">STEP 03 · 60~90일 · 모바일 AX</div>
+          <p class="t-body">AI 도구로 모바일 15초 실사용 숏폼·안전인증 비교표 제작해 인스타·스마트스토어 유입 테스트</p>
+        </div>
+        </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">02</span>
+        <span class="en">Design Audit</span>
+        <span class="ko">디자인 8대 기준 진단</span>
+      </div>
+      <div class="note-box">
+        <span class="mono">GUIDE · 디자인을 처음 점검하는 팀을 위한 기준</span>
+        좋은 디자인은 단순히 예쁜 그림이 아닙니다. 처음 들어온 고객이 <strong>3초 안에 무엇을 파는 곳인지 이해하고, 경쟁사와 다른 이유를 느껴 안심하고 구매·문의하게 만드는 설계</strong>입니다. 아래 8가지 기준으로 점수를 보면 전면 개편이 필요한지, 문구와 연결 몇 군데만 고치면 되는지 분명하게 가를 수 있습니다.
+      </div>
+      <p class="lead">현재 공개된 공식 웹사이트나 온라인 스토어 화면이 확보되지 않아 점수를 매기지 않았습니다. 온라인 접점을 먼저 정비한 뒤 동일한 8가지 기준으로 점검하면 투자 대비 효과를 정확히 확인할 수 있습니다.</p>
+      <table class="ds-table">
+        <thead>
+          <tr>
+            <th style="width:165px;">Criterion</th>
+            <th>What We Check (실무 판단 질문)</th>
+            <th style="width:90px;text-align:right;padding-right:20px;">Score</th>
+            <th style="width:140px;">Status</th>
+          </tr>
+        </thead>
+        <tbody><tr><td><strong>1. 포지셔닝</strong></td><td>처음 들어온 고객이 3초 안에 누구에게 무엇을 파는 곳인지 바로 알 수 있는가</td><td class='num-col'>—</td><td><span class="status-dot"><span class="dot dot-mute"></span>자료 확보 후 판정</span></td></tr><tr><td><strong>2. 차별화</strong></td><td>경쟁사 이름만 바꿔 끼워도 똑같지 않고, 우리만의 기준 하나가 기억에 남는가</td><td class='num-col'>—</td><td><span class="status-dot"><span class="dot dot-mute"></span>자료 확보 후 판정</span></td></tr><tr><td><strong>3. 콘셉트 적합성</strong></td><td>브랜드 이름·슬로건·사진이 모두 같은 이야기를 하고 있는가</td><td class='num-col'>—</td><td><span class="status-dot"><span class="dot dot-mute"></span>자료 확보 후 판정</span></td></tr><tr><td><strong>4. 카피</strong></td><td>추상적인 미사여구 대신 숫자·상황·이점이 바로 읽히는가</td><td class='num-col'>—</td><td><span class="status-dot"><span class="dot dot-mute"></span>자료 확보 후 판정</span></td></tr><tr><td><strong>5. 언어 사용</strong></td><td>웹사이트·SNS·쇼핑몰에서 브랜드 표기와 해시태그가 하나로 통일되어 있는가</td><td class='num-col'>—</td><td><span class="status-dot"><span class="dot dot-mute"></span>자료 확보 후 판정</span></td></tr><tr><td><strong>6. 비주얼 방향</strong></td><td>색상·사진·패키지 분위기가 한 회사처럼 정돈되어 있는가</td><td class='num-col'>—</td><td><span class="status-dot"><span class="dot dot-mute"></span>자료 확보 후 판정</span></td></tr><tr><td><strong>7. 레이아웃</strong></td><td>PC와 모바일에서 시선이 자연스럽게 흐르고 글자나 버튼이 잘리지 않는가</td><td class='num-col'>—</td><td><span class="status-dot"><span class="dot dot-mute"></span>자료 확보 후 판정</span></td></tr><tr><td><strong>8. 일관성</strong></td><td>어느 채널로 들어와도 같은 브랜드로 느끼고 깨진 링크나 오류가 없는가</td><td class='num-col'>—</td><td><span class="status-dot"><span class="dot dot-mute"></span>자료 확보 후 판정</span></td></tr></tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">03</span>
+        <span class="en">Screen Cases</span>
+        <span class="ko">실제 화면 문제와 수정 방법</span>
+      </div>
+      <p class="lead-mute">추측이 아니라 실제 PC·모바일·상품·SNS 화면 캡처에서 확인한 핵심 지점입니다. 이미지를 클릭하면 원본 크기로 열립니다.</p>
+      <div class="note-box"><span class="mono">NOTICE · 공개 웹 화면 미확보</span>현재 공개 웹 화면이 없거나 접속이 중단된 상태입니다. 공식 홈페이지나 스토어가 열리면 첫 화면·모바일·상품 상세 3곳을 기준으로 위 8가지 항목을 바로 점검할 수 있습니다.</div>
+      
+      <div class="subhead">디자인 개선 방향과 전략 실행 (유지 · 전략 대비 공백 · 우선 개선)</div>
+      <div class="strat-two">
+        <div class="strat-col">
+          <div class="mono" style="margin-bottom:10px;">KEEP · 함부로 바꾸지 말고 유지할 자산</div>
+          <ul class="clean-ul"><li>현재 공개 화면 확보 후 유지 자산을 확정합니다.</li></ul>
+        </div>
+        <div class="strat-col">
+          <div class="mono" style="margin-bottom:10px;">STRATEGY–DESIGN GAP · 전략 대비 현재 화면의 공백</div>
+          <ul class="clean-ul"><li>전략 목표와 화면 간극은 접점 구축 후 대조합니다.</li></ul>
+        </div>
+      </div>
+      
+      <div class="subhead">디자인 개선 우선순위 및 검증 기준</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:60px;">Order</th><th>무엇을 어떻게 고칠 것인가</th><th style="width:22%;">적용 대상 자산</th><th style="width:26%;">개선 확인 지표</th></tr></thead>
+        <tbody><tr><td class='num-col' style='text-align:left;'><strong>1</strong></td><td><strong>실제 운영 브랜드명과 채널 URL을 확인</strong></td><td class='mute'>현장 인터뷰 (보고서 7절 확인 질문 1번)</td><td class='mute'>확인된 URL 수 (현재 0개)</td></tr><tr><td class='num-col' style='text-align:left;'><strong>2</strong></td><td><strong>확인된 채널의 첫 화면을 데스크톱과 모바일로 캡처</strong></td><td class='mute'>`04_디자인평가_증거/assets/03_케이비마켓/`</td><td class='mute'>캡처 파일 수와 extracted json 등록 건수</td></tr><tr><td class='num-col' style='text-align:left;'><strong>3</strong></td><td><strong>증거를 확보한 뒤 8관점으로 다시 채점</strong></td><td class='mute'>이 평가 문서</td><td class='mute'>「판정 불가」 관점 수 (현재 8개)</td></tr></tbody>
+      </table>
+      
+        
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">04</span>
+        <span class="en">Search Intent</span>
+        <span class="ko">고객 검색어 경쟁사 비교</span>
+      </div>
+      <div class="note-box"><span class="mono">NOTICE · 검색 자동완성 데이터 부족</span>현재 회사 이름이 일반어와 겹치거나 온라인 노출이 적어 자동완성 데이터가 충분하지 않습니다. 아래 추천 키워드를 블로그·SNS·홈페이지 제목에 꾸준히 반복 사용하면 고객 검색 유입을 만들 수 있습니다.</div>
+      <div class="subhead">상세페이지·블로그·SNS 추천 시드 키워드</div>
+      <div class="tag-wrap"><span class="tag">VIB 프리미엄 육아큐레이션</span><span class="tag">텐포켓 출산선물 번들</span><span class="tag">모바일 퍼스트 육아구독</span><span class="tag">안전인증 직관화 UX</span><span class="tag">소상공 유아용품 PB</span></div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">05</span>
+        <span class="en">Market &amp; Positioning</span>
+        <span class="ko">시장 변화와 기회 공간</span>
+      </div>
+      <p class="lead">최근 산업 통계와 경쟁사의 움직임을 대조해, 대형 브랜드와 정면 충돌하지 않고 우리 회사가 이길 수 있는 자리를 정리했습니다.</p>
+      <div class="subhead">최근 시장 변화 근거 (2024~2026)</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:190px;">Market Indicator</th><th>Verified Change &amp; Figures</th><th style="width:190px;">Source</th></tr></thead>
+        <tbody><tr><td><strong>합계출산율·출생아</strong></td><td>2024년 0.75(23.8만) → 2025년 0.80명(25.4만, +6.7%)</td><td class='mute'>국가통계(index.go.kr)</td></tr><tr><td><strong>온라인 유아용품</strong></td><td>2025년 약 5조 4,800억(역대 최대) / 2026 1Q 1.4조(+8%+)</td><td class='mute'>통계청 온라인쇼핑동향</td></tr><tr><td><strong>모바일 비중</strong></td><td>유아용품 온라인 거래 내 모바일 80~85%(최상위권)</td><td class='mute'>통계청·KDI</td></tr><tr><td><strong>VIB·텐포켓 소비</strong></td><td>백화점 유아동 매출 연 10~15% 성장</td><td class='mute'>유통 보도(mk.co.kr)</td></tr></tbody>
+      </table>
+      <div class="subhead">주요 경쟁사 및 참고 브랜드</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:150px;">Role</th><th style="width:200px;">Brand</th><th>Reference Point</th></tr></thead>
+        <tbody><tr><td><strong>선도기업 1</strong></td><td><strong>아가방앤컴퍼니 (2025년 1,891억)</strong></td><td>프리미엄 유아동 의류·용품 및 백화점·온라인 옴니채널</td></tr><tr><td><strong>선도기업 2</strong></td><td><strong>제로투세븐 (2025년 710억)</strong></td><td>궁중비책 중심 고마진 스킨케어·유아용품 흑자 구조</td></tr><tr><td><strong>선도기업 3</strong></td><td><strong>꿈비 (2025년 863억, +118%)</strong></td><td>M&amp;A·유아매트·리빙 큐레이션 급성장</td></tr></tbody>
+      </table>
+      
+    <div class="map-wrap">
+      <div class="map-top">
+        <span class="mono">POSITIONING MAP · 경쟁 구도와 기회 공간</span>
+        <div class="map-legend">
+          <span>● (검정) 우리 회사</span>
+          <span>● (회색) 경쟁·선도사</span>
+          <span>◌ (옐로우) 우선 공략 기회</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 680 310" style="width:100%;height:auto;display:block;background:#ffffff;">
+        <line x1="196.0" y1="52" x2="196.0" y2="258" stroke="#f0f0f0" stroke-width="1"/><line x1="52" y1="206.5" x2="628" y2="206.5" stroke="#f0f0f0" stroke-width="1"/><line x1="340.0" y1="52" x2="340.0" y2="258" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="3 3"/><line x1="52" y1="155.0" x2="628" y2="155.0" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="3 3"/><line x1="484.0" y1="52" x2="484.0" y2="258" stroke="#f0f0f0" stroke-width="1"/><line x1="52" y1="103.5" x2="628" y2="103.5" stroke="#f0f0f0" stroke-width="1"/>
+        <rect x="52" y="52" width="576" height="206" fill="none" stroke="#000000" stroke-width="1"/>
+        <text x="340.0" y="296" text-anchor="middle" font-size="11.5" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">상품 기획력 (0=범용 사입 ↔ 100=PB·프리미엄 큐레이션)</text>
+        <text x="18" y="155.0" text-anchor="middle" font-size="11.5" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif" transform="rotate(-90 18 155.0)">디지털 팬덤·콘텐츠력 (0=단순 노출 ↔ 100=모바일·SNS 장악)</text>
+        <circle cx="224.8" cy="212.7" r="8" fill="#000000"/><text x="224.8" y="232.7" text-anchor="middle" font-size="12" font-weight="700" fill="#000000" font-family="Pretendard Variable, sans-serif">케이비마켓</text><circle cx="466.7" cy="105.6" r="6" fill="#8a8a8a"/><text x="466.7" y="124.6" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">쁘띠엘린</text><circle cx="501.3" cy="89.1" r="6" fill="#8a8a8a"/><text x="501.3" y="108.1" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">꿈비</text><circle cx="524.3" cy="76.7" r="6" fill="#8a8a8a"/><text x="524.3" y="95.7" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">아가방앤컴퍼니</text><circle cx="455.2" cy="97.3" r="23" fill="rgba(255,217,0,0.28)" stroke="#000000" stroke-width="1" stroke-dasharray="3 3"/><text x="455.2" y="69.3" text-anchor="middle" font-size="11.5" font-weight="600" fill="#000000" font-family="Pretendard Variable, sans-serif">WS1: 텐포켓 출산선물 PB</text><circle cx="397.6" cy="89.1" r="23" fill="rgba(255,217,0,0.28)" stroke="#000000" stroke-width="1" stroke-dasharray="3 3"/><text x="397.6" y="61.1" text-anchor="middle" font-size="11.5" font-weight="600" fill="#000000" font-family="Pretendard Variable, sans-serif">WS2: 모바일 월령별 구독</text>
+      </svg>
+    </div>
+    
+      <div class="subhead">우리가 먼저 잡을 기회 제안</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:140px;">Axis</th><th style="width:38%;">Crowded Space (경쟁 밀집)</th><th>Opportunity &amp; Action (공략 제안)</th></tr></thead>
+        <tbody><tr><td><strong>제품·가격</strong></td><td class='mute'>대기업 의류 대 저가 범용 사입품 가격 경쟁</td><td>VIB·텐포켓 겨냥 5~10만 원대 출산·백일 선물 큐레이션 번들 PB</td></tr><tr><td><strong>키워드·해시태그</strong></td><td class='mute'>육아용품·아기옷 (레드오션)</td><td>출산선물큐레이션, 신생아필수템번들, 안전인증육아용품</td></tr><tr><td><strong>콘텐츠·채널</strong></td><td class='mute'>정적 사입 상세페이지</td><td>모바일(80~85%) 최적화 15초 실사용 숏폼 + 안전인증 직관화 UX(AX)</td></tr></tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">06</span>
+        <span class="en">Evidence &amp; Sources</span>
+        <span class="ko">적용 근거 및 출처 상세</span>
+      </div>
+      <p class="lead-mute">이 보고서의 진단과 실행 제안이 어떤 확인 자료에서 나왔는지 항목별로 연결했습니다. 확인된 사실·실물 캡처와 현장 논의용 제안을 구분해 표기합니다.</p>
+      <table class="ds-table">
+        <thead><tr><th style="width:175px;">Area</th><th style="width:37%;">Verified Facts &amp; Figures</th><th>Application Basis &amp; Source</th></tr></thead>
+        <tbody><tr><td><strong>기업 기본·매출 현황</strong></td><td>규모·매출: 1-9명 · 매출 미확인(미확인) / 소재지: 경기도 의왕시 (공개 주소 미확인 · 동명이사 주의) / 자문 요청: 온·오프라인 마켓 디자인, 온라인 브랜드 마케팅, AX(AI 전환)</td><td class='mute'>공식 웹사이트·쇼핑몰, 기업정보 공시(NICE·사람인 등), 의왕시 참가 명단 기준(2026-12-07). 조직 규모와 채널 상태에 맞춰 실행 우선순위를 정한 근거</td></tr><tr><td><strong>디자인 8대 기준 진단</strong></td><td>공개 공식 웹·스토어 화면 미확보(접속 불가 또는 미개설)</td><td class='mute'>없는 화면을 추정 채점하지 않고 미판정으로 보류. 온라인 접점 개설·복구 후 동일 8대 기준으로 점검하도록 안내</td></tr><tr><td><strong>검색어·경쟁사 비교</strong></td><td>네이버·구글 자동완성 수집 시 자사 브랜드 추천어 미검출 또는 일반어 중복</td><td class='mute'>지니어스 검색 원장(<code>노출연결.csv</code>, 2026-12-07). 브랜드 단독 검색량이 적어 업종·문제 해결형 추천 키워드 중심 전략을 도출</td></tr><tr><td><strong>시장 근거 · 합계출산율·출생아</strong></td><td>2024년 0.75(23.8만) → 2025년 0.80명(25.4만, +6.7%)</td><td class='mute'>출처: 국가통계(index.go.kr) (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · 온라인 유아용품</strong></td><td>2025년 약 5조 4,800억(역대 최대) / 2026 1Q 1.4조(+8%+)</td><td class='mute'>출처: 통계청 온라인쇼핑동향 (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · 모바일 비중</strong></td><td>유아용품 온라인 거래 내 모바일 80~85%(최상위권)</td><td class='mute'>출처: 통계청·KDI (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · VIB·텐포켓 소비</strong></td><td>백화점 유아동 매출 연 10~15% 성장</td><td class='mute'>출처: 유통 보도(mk.co.kr) (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>포지셔닝·실행안</strong></td><td>경쟁 구도 좌표, 기회 공간 제안, 30·60·90일 실행 순서</td><td class='mute'><strong>[연구자 추론]</strong> 위 공개 통계·실물 화면·검색 관찰을 종합한 현장 논의용 가설. 실제 매출 비중·마진·내부 일정은 현장 인터뷰로 최종 확정 필요</td></tr></tbody>
+      </table>
+    </section>
+
+    <footer class="colophon">
+      <span>JINIIUS SYSTEM · DESIGN FOUNDATION 02</span>
+      <span>03. 케이비마켓 · UPDATED 2026-12-07</span>
+    </footer>
+  </main>
+
+</body>
+</html>

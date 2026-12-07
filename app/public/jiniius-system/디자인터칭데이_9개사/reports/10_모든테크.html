@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10. (주)모든테크 — 종합 분석 및 디자인 실행 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg-desk: #f0eee9;
+      --bg: #ffffff;
+      --fg: #000000;
+      --mute: #8a8a8a;
+      --mute-25: #bfbfbf;
+      --mute-10: #fafafa;
+      --line: #e6e6e6;
+      --line-soft: #f0f0f0;
+      --accent: #ffd900;
+      --ko: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+      --en: 'DM Sans', 'Pretendard Variable', system-ui, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; font-style: normal !important; }
+    html, body { margin: 0; padding: 0; background: var(--bg-desk); color: var(--fg); }
+    body {
+      font-family: var(--ko);
+      font-size: 17.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 24px 80px;
+    }
+
+    .desk-nav {
+      max-width: 1120px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .desk-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+    .desk-links a {
+      font-family: var(--ko);
+      font-size: 14.5px;
+      color: var(--mute);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .desk-links a:hover { color: var(--fg); }
+    .print-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 8px 15px;
+      border: 1px solid var(--fg);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .print-btn:hover { background: var(--fg); color: var(--bg); }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .running-head {
+      padding: 28px 72px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      text-transform: uppercase;
+    }
+
+    .rule { height: 1px; background: var(--line); margin: 0 72px; border: 0; }
+    .sec { padding: 68px 72px; }
+    .sec-masthead { padding: 84px 72px 68px; }
+
+    .sec-label {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .sec-label .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute); }
+    .sec-label .en { font-family: var(--en); font-size: 14px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg); }
+    .sec-label .ko { font-family: var(--ko); font-size: 14.5px; color: var(--mute); }
+
+    .mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--mute); text-transform: uppercase; }
+
+    .hl {
+      background-image: linear-gradient(transparent 56%, rgba(255, 217, 0, 0.72) 56%, rgba(255, 217, 0, 0.72) 92%, transparent 92%);
+      padding-inline: 0.06em;
+    }
+
+    .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute); margin-bottom: 22px; }
+    .title-display {
+      margin: 0;
+      font-family: var(--ko);
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--fg);
+    }
+    .title-en { font-family: var(--en); font-weight: 300; font-size: 21px; letter-spacing: -0.01em; color: var(--mute); margin-top: 10px; }
+    .channel-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .ch-link {
+      display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+      border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+      padding: 6px 12px; font-size: 14px; font-weight: 500; transition: border-color 0.15s, background 0.15s;
+    }
+    .ch-link:hover { border-color: var(--fg); background: var(--mute-10); }
+    .ch-link.ch-ppt { border-color: var(--fg); background: var(--mute-10); font-weight: 600; }
+    .ch-link.ch-ppt:hover { background: var(--fg); color: var(--bg); }
+    .ch-link.ch-ppt:hover .ch-type { color: var(--bg); border-right-color: #555; }
+    .ch-type {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em;
+      color: var(--mute); border-right: 1px solid var(--line); padding-right: 7px;
+    }
+    .ch-empty { font-size: 14px; color: var(--mute); border: 1px dashed var(--line); padding: 6px 12px; }
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 64px;
+      margin-top: 48px;
+      align-items: start;
+    }
+    .thesis {
+      font-size: 21.5px;
+      line-height: 1.62;
+      letter-spacing: -0.01em;
+      font-weight: 400;
+      color: var(--fg);
+      margin: 0;
+      max-width: 600px;
+    }
+    .meta-col {
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .meta-item .mk { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--mute); margin-bottom: 4px; }
+    .meta-item .mv { font-size: 15.5px; line-height: 1.52; color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .metric-val {
+      font-family: var(--en);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+      margin-top: 6px;
+    }
+    .metric-unit { font-size: 18px; color: var(--mute); }
+    .metric-sub { font-size: 14.5px; color: var(--mute); margin-top: 6px; line-height: 1.52; }
+
+    .lead { font-size: 17.5px; line-height: 1.72; color: var(--fg); max-width: 64ch; margin: 0 0 32px; }
+    .lead-mute { font-size: 16px; line-height: 1.7; color: var(--mute); max-width: 66ch; margin: 0 0 28px; }
+    .subhead { font-size: 15.5px; font-weight: 600; letter-spacing: -0.005em; color: var(--fg); margin: 44px 0 16px; }
+
+    .note-box {
+      padding: 22px 26px;
+      background: var(--mute-10);
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--fg);
+      max-width: 780px;
+      margin-bottom: 32px;
+    }
+    .note-box .mono { display: block; margin-bottom: 8px; }
+
+    table.ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15.5px;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+    }
+    table.ds-table thead th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      padding: 0 16px 12px 0;
+      border-bottom: 1px solid var(--fg);
+      text-transform: uppercase;
+    }
+    table.ds-table tbody td {
+      padding: 18px 16px 18px 0;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--fg);
+    }
+    table.ds-table tbody tr:first-child td { border-top: none; }
+    table.ds-table tbody tr:hover td { background: var(--mute-10); }
+    table.ds-table td.num-col { font-family: var(--en); font-weight: 500; text-align: right; padding-right: 20px; white-space: nowrap; }
+    table.ds-table td.mute { color: var(--mute); font-size: 14.5px; }
+
+    .status-dot { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot-black { background: var(--fg); }
+    .dot-mute { background: var(--mute-25); }
+    .dot-yellow { background: var(--accent); border: 1px solid var(--fg); }
+
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 16px; }
+    .t-card { border-top: 1px solid var(--fg); padding-top: 16px; }
+    .t-step { font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: 0.05em; margin-bottom: 10px; }
+    .t-body { font-size: 15px; line-height: 1.68; color: #1f1f1f; margin: 0; }
+
+    .case-list { display: flex; flex-direction: column; }
+    .case-item {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 40px;
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+    .case-item:first-child { border-top: 1px solid var(--fg); }
+    .case-media a {
+      display: block;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--mute-10);
+      transition: border-color 0.15s;
+    }
+    .case-media a:hover { border-color: var(--fg); }
+    .case-media img { width: 100%; height: 210px; object-fit: cover; object-position: top; display: block; }
+    .no-img { height: 150px; border: 1px solid var(--line); background: var(--mute-10); display: flex; align-items: center; justify-content: center; padding: 16px; font-size: 14px; color: var(--mute); text-align: center; }
+    .case-cap { font-family: var(--mono); font-size: 11px; color: var(--mute); margin-top: 8px; }
+    .case-title { font-size: 19px; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 14px; color: var(--fg); }
+    .case-row { display: grid; grid-template-columns: 88px 1fr; gap: 12px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.65; }
+    .case-row .ck { font-family: var(--mono); font-size: 11.5px; color: var(--mute); padding-top: 3px; }
+    .case-fix { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+    .strat-two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 16px 0 28px; padding-top: 20px; border-top: 1px solid var(--fg); }
+    .strat-col { font-size: 15px; line-height: 1.68; }
+    .clean-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+    @media (max-width: 860px) { .strat-two { grid-template-columns: 1fr; gap: 24px; } }
+
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag { padding: 6px 13px; border: 1px solid var(--fg); font-size: 14px; color: var(--fg); background: var(--bg); }
+
+    .map-wrap { margin: 32px 0 12px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .map-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .map-legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--mute); }
+
+    .colophon {
+      padding: 36px 72px 44px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+    }
+
+    code { font-family: var(--mono); font-size: 13px; background: var(--mute-10); padding: 1px 5px; border: 1px solid var(--line); }
+
+    @media (max-width: 860px) {
+      body { padding: 12px 12px 48px; }
+      .running-head, .sec, .sec-masthead, .colophon { padding-left: 24px; padding-right: 24px; }
+      .rule { margin: 0 24px; }
+      .title-display { font-size: 36px; }
+      .masthead-grid, .metric-strip, .timeline, .case-item { grid-template-columns: 1fr; gap: 24px; }
+      .meta-col { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 20px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .desk-nav { display: none; }
+      .page { border: none; max-width: 100%; }
+      .sec { padding: 40px 28px; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="desk-nav">
+    <div class="desk-links">
+      <a href="../index.html">← 포털 홈</a>
+      <a href="../dashboard.html">10개사 대시보드</a>
+      <a href="../gallery.html">실물 캡처 모음</a>
+      <a href="../cluster_report.html">인텐트 군집보고서</a>
+      <a href="../keyword_network.html">검색어 관계망</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:0;"><a class="print-btn" href="../ppt/10_모든테크_디자인진단.pptx" download style="text-decoration:none;margin-right:8px;">PPTX 다운로드 ↓</a><button class="print-btn" onclick="window.print()">PRINT / PDF</button></div>
+  </nav>
+
+  <main class="page">
+    <div class="running-head">
+      <span>JINIIUS — COMPANY DOSSIER</span>
+      <span>NO. 10 · 2026.12</span>
+      <span>UIWANG DESIGN TOUCHING DAY</span>
+    </div>
+
+    <header class="sec-masthead">
+      <div class="kicker">군집 C · B2B 산업재·SW · UIWANG-SI</div>
+      <h1 class="title-display">(주)모든테크</h1>
+      <div class="title-en">Modern Tech — Strategy, Design Audit &amp; Execution Guide</div>
+      <div class="channel-bar"><a class="ch-link" href="https://modern-tech.co.kr/" target="_blank" rel="noopener noreferrer"><span class="ch-type">WEB</span>공식 홈페이지 (modern-tech.co.kr) ↗</a><a class="ch-link ch-ppt" href="../ppt/10_모든테크_디자인진단.pptx" download><span class="ch-type">PPTX</span>디자인 진단 발표자료 다운로드 ↓</a></div>
+
+      <div class="masthead-grid">
+        <p class="thesis">26년 업력과 LG디스플레이·LG전자 시제품 협력이라는 강력한 실체 자산을 보유하고도 홈페이지가 추상 지구본과 과거 BLU 인사말에 가려져 있으므로, &#x27;고정밀 디스플레이·CMF 디자인 목업 전문 파트너&#x27;로 디지털 간판과 포트폴리오를 즉시 재정렬해야 합니다.</p>
+
+        <aside class="meta-col">
+          <div class="meta-item">
+            <div class="mk">SCALE &amp; REVENUE</div>
+            <div class="mv">10-49명 · 매출 약 28억 원대</div>
+          </div>
+          <div class="meta-item">
+            <div class="mk">LOCATION</div>
+            <div class="mv">경기도 의왕시 한밭들길 26 (고천동) · 2000년 설립</div>
+          </div>
+          <div class="meta-item">
+            <div class="mk">ADVISORY REQUEST</div>
+            <div class="mv">제품 디자인·개발 (디자인 목업)</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="metric-strip">
+        <div>
+          <div class="mono">DESIGN AUDIT SCORE</div>
+          <div class="metric-val">14.3 <span class="metric-unit">/ 40</span></div>
+          <div class="metric-sub">3개 독립 AI 평가 평균 · 우선 보완: 포지셔닝, 차별화, 콘셉트 적합성, 카피, 언어 사용, 비주얼 방향, 일관성</div>
+        </div>
+        <div>
+          <div class="mono">CAPTURED EVIDENCE</div>
+          <div class="metric-val">6 <span class="metric-unit">SCREENS</span></div>
+          <div class="metric-sub">실제 PC·모바일·상품·SNS 화면 직접 캡처 기반 점검</div>
+        </div>
+        <div>
+          <div class="mono">SEARCH EVIDENCE</div>
+          <div class="metric-val">37 <span class="metric-unit">EDGES</span></div>
+          <div class="metric-sub">자사 및 경쟁사 네이버 15건 · 구글 22건 자동완성 대조</div>
+        </div>
+      </div>
+    </header>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">01</span>
+        <span class="en">Strategy &amp; Priorities</span>
+        <span class="ko">경영·마케팅 전략 방향</span>
+      </div>
+      <p class="lead">새로운 것을 무리하게 덧붙이기 전에, 지금 우리 회사를 먹여 살리는 강점을 먼저 지키고 시장 흐름에 맞는 순서대로 확장하는 것이 핵심입니다.</p>
+      <table class="ds-table">
+        <thead><tr><th style="width:200px;">Focus</th><th>Strategic Judgment</th></tr></thead>
+        <tbody>
+          <tr><td><strong>지켜야 할 핵심 강점</strong></td><td>대기업 디스플레이 R&amp;D 기준을 통과한 정밀 시제품·기구·핸드메이드 목업 기술력 + 기업부설연구소 + 플렉시블 디스플레이·CATL CS 확장 이력.</td></tr>
+          <tr><td><strong>목표 시장 적합성</strong></td><td>글로벌 래피드 프로토타이핑 CAGR 16.4%, 선도사 모델솔루션 2025년 영업이익 +92.8%로 &#x27;초정밀·CMF 목업&#x27; 수요는 &#x27;적합&#x27;. 단, 저가 범용 3D프린팅 단가 경쟁은 &#x27;비추천&#x27;입니다.</td></tr>
+          <tr><td><strong>피해야 할 함정</strong></td><td><span class="hl">대기업 NDA 검토 없이 고객사 개발품 사진 무단 게시, 저가 3D프린팅 단가 경쟁 진입, 공지사항 플레이스홀더 방치</span></td></tr>
+        </tbody>
+      </table>
+      <div class="subhead">30 · 60 · 90일 실행 순서</div>
+      <div class="timeline">
+        <div class="t-card">
+          <div class="t-step">STEP 01 · 1~30일 · 디지털 간판 교체</div>
+          <p class="t-body">modern-tech.co.kr 첫 화면 지구본·추상 슬로건을 &#x27;디스플레이 시제품·디자인 목업 26년&#x27;과 실물 가공 사진으로 교체하고 상단에 견적 문의 버튼 신설</p>
+        </div>
+        
+        <div class="t-card">
+          <div class="t-step">STEP 02 · 30~60일 · CMF 시편 쇼룸</div>
+          <p class="t-body">대기업 NDA를 침해하지 않는 자체 CMF·베젤·플렉시블 목업 시편 5~8종을 촬영해 &#x27;디자인 목업 vs 워킹 목업&#x27; 공정·공차 1장 쇼룸 구축</p>
+        </div>
+        
+        <div class="t-card">
+          <div class="t-step">STEP 03 · 60~90일 · 신규 B2B 확장</div>
+          <p class="t-body">부산 동명 기업과 분리되는 &#x27;의왕 디스플레이 시제품·디자인 목업&#x27; 키워드 콘텐츠 발행 및 제조혁신바우처·하드웨어 스타트업 수주 연계</p>
+        </div>
+        </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">02</span>
+        <span class="en">Design Audit</span>
+        <span class="ko">디자인 8대 기준 진단</span>
+      </div>
+      <div class="note-box">
+        <span class="mono">GUIDE · 디자인을 처음 점검하는 팀을 위한 기준</span>
+        좋은 디자인은 단순히 예쁜 그림이 아닙니다. 처음 들어온 고객이 <strong>3초 안에 무엇을 파는 곳인지 이해하고, 경쟁사와 다른 이유를 느껴 안심하고 구매·문의하게 만드는 설계</strong>입니다. 아래 8가지 기준으로 점수를 보면 전면 개편이 필요한지, 문구와 연결 몇 군데만 고치면 되는지 분명하게 가를 수 있습니다.
+      </div>
+      <p class="lead">3개 독립 AI 평가 기준을 종합하면 전반적으로 기본 수준을 유지하고 있으나, <span class='hl'>포지셔닝, 차별화, 콘셉트 적합성, 카피, 언어 사용, 비주얼 방향, 일관성</span> 영역에서 고객 신뢰와 전환 손실이 발생하므로 가장 먼저 보완해야 합니다.</p>
+      <table class="ds-table">
+        <thead>
+          <tr>
+            <th style="width:165px;">Criterion</th>
+            <th>What We Check (실무 판단 질문)</th>
+            <th style="width:90px;text-align:right;padding-right:20px;">Score</th>
+            <th style="width:140px;">Status</th>
+          </tr>
+        </thead>
+        <tbody><tr><td><strong>1. 포지셔닝</strong></td><td>처음 들어온 고객이 3초 안에 누구에게 무엇을 파는 곳인지 바로 알 수 있는가</td><td class='num-col'><strong>1.3</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr><tr><td><strong>2. 차별화</strong></td><td>경쟁사 이름만 바꿔 끼워도 똑같지 않고, 우리만의 기준 하나가 기억에 남는가</td><td class='num-col'><strong>1.3</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr><tr><td><strong>3. 콘셉트 적합성</strong></td><td>브랜드 이름·슬로건·사진이 모두 같은 이야기를 하고 있는가</td><td class='num-col'><strong>2.3</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr><tr><td><strong>4. 카피</strong></td><td>추상적인 미사여구 대신 숫자·상황·이점이 바로 읽히는가</td><td class='num-col'><strong>1.3</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr><tr><td><strong>5. 언어 사용</strong></td><td>웹사이트·SNS·쇼핑몰에서 브랜드 표기와 해시태그가 하나로 통일되어 있는가</td><td class='num-col'><strong>2.5</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr><tr><td><strong>6. 비주얼 방향</strong></td><td>색상·사진·패키지 분위기가 한 회사처럼 정돈되어 있는가</td><td class='num-col'><strong>2.7</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr><tr><td><strong>7. 레이아웃</strong></td><td>PC와 모바일에서 시선이 자연스럽게 흐르고 글자나 버튼이 잘리지 않는가</td><td class='num-col'>3.0</td><td><span class="status-dot"><span class="dot dot-mute"></span>보통 · 개선 여지</span></td></tr><tr><td><strong>8. 일관성</strong></td><td>어느 채널로 들어와도 같은 브랜드로 느끼고 깨진 링크나 오류가 없는가</td><td class='num-col'><strong>2.0</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr></tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">03</span>
+        <span class="en">Screen Cases</span>
+        <span class="ko">실제 화면 문제와 수정 방법</span>
+      </div>
+      <p class="lead-mute">추측이 아니라 실제 PC·모바일·상품·SNS 화면 캡처에서 확인한 핵심 지점입니다. 이미지를 클릭하면 원본 크기로 열립니다.</p>
+      <div class="case-list">
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/10_모든테크/modern_tech_desktop_fold.png" target="_blank">
+                    <img src="../assets/10_모든테크/modern_tech_desktop_fold.png" alt="첫 화면의 추상 지구본 스톡 이미지와 업종 불명 슬로건" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 01 · MODERN_TECH_DESKTOP_FOLD.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">첫 화면의 추상 지구본 스톡 이미지와 업종 불명 슬로건</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>PC 메인 히어로 영역(`https://modern-tech.co.kr/`) 및 상단 메뉴바</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>&quot;신뢰, 실천, 변화&quot;와 지구본 스톡 이미지는 어느 회사 이름만 바꿔 끼워도 똑같아, 디스플레이용 시제품·디자인 목업 전문사라는 핵심 정체성이 3초 안에 전달되지 않는다. 상단 메뉴에 `견적·문의` CTA도 빠져 있다.</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">히어로 이미지를 실제 정밀 디스플레이 목업·CNC 가공 실물 사진(보안 허용 범위)으로 교체하고, 헤드라인을 &quot;디스플레이 시제품·디자인 목업 26년 정밀 제작&quot;으로 명시하며 우측 상단에 `시제품 제작 문의` 버튼을 추가한다.</span></span></div>
+              </div>
+            </article>
+            
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/10_모든테크/modern_tech_mobile_fold.png" target="_blank">
+                    <img src="../assets/10_모든테크/modern_tech_mobile_fold.png" alt="모바일 첫 화면과 과거 BLU 중심 인사말" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 02 · MODERN_TECH_MOBILE_FOLD.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">모바일 첫 화면과 과거 BLU 중심 인사말</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>모바일 히어로 하단 `Greetings` 섹션</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>모바일 반응형 정렬은 안정적이나, 첫 인사말이 2000년 초기 사업인 TFT-LCD 램프 리플렉터에 머물러 있어 현재 주력인 디스플레이 목업·플렉시블 기구 설계·전기차 배터리 CS 역량이 가려진다.</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">인사말 첫 문장을 현재 핵심 역량(디스플레이 시제품·디자인 목업·정밀 기구·CATL CS)과 주요 협력 이력(26년 제조 노하우) 중심으로 재작성한다.</span></span></div>
+              </div>
+            </article>
+            
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/10_모든테크/modern_tech_desktop_full.png" target="_blank">
+                    <img src="../assets/10_모든테크/modern_tech_desktop_full.png" alt="사업부 구성의 목업 메뉴 누락과 공지사항 플레이스홀더 반복" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 03 · MODERN_TECH_DESKTOP_FULL.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">사업부 구성의 목업 메뉴 누락과 공지사항 플레이스홀더 반복</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>메인 중단 `About Business` (`생산 / CATL CS / 마스크`) 및 하단 `Notice` 영역</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>정작 신규 바이어가 찾는 `디스플레이 시제품 / 디자인 목업` 전용 안내가 없고, 하단 공지사항에 동일 기본 문구 3개가 반복 노출되어 사이트가 방치된 인상을 준다.</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">`About Business` 첫 카드를 `디스플레이 시제품·디자인 목업(CNC·CMF·워킹목업)`으로 전면 배치하고, 공지사항 플레이스홀더를 정리해 제작 공정·장비 보유 현황(공차·납기 기준) 1장 안내로 대체한다.</span></span></div>
+              </div>
+            </article>
+            </div>
+      
+      <div class="subhead">디자인 개선 방향과 전략 실행 (유지 · 전략 대비 공백 · 우선 개선)</div>
+      <div class="strat-two">
+        <div class="strat-col">
+          <div class="mono" style="margin-bottom:10px;">KEEP · 함부로 바꾸지 말고 유지할 자산</div>
+          <ul class="clean-ul"><li>빨간 「mt」 로고와 빨강 포인트 색 (관점 3·6, modern_tech_desktop_fold.png)</li><li>4개로 줄인 상단 메뉴 구조 (관점 7, modern_tech_desktop_fold.png)</li><li>모바일에서 깨지지 않는 중앙 정렬 배치 (관점 7, modern_tech_mobile_fold.png)</li></ul>
+        </div>
+        <div class="strat-col">
+          <div class="mono" style="margin-bottom:10px;">STRATEGY–DESIGN GAP · 전략 대비 현재 화면의 공백</div>
+          <ul class="clean-ul"><li>공백 1: 디스플레이·전장·웨어러블 특화 고정밀 디자인·워킹 목업 + CMF 마감 전문 파트너. 지금 디자인은 이 자리를 보여 주지 못합니다. 사업부 메뉴에 목업이나 시제품 항목이 없고, 작업물 사진도 보이지 않습니다.</li><li>공백 2: 부산 동명 기업과 분리된 의왕·수도권 대기업 검증 목업 문의 창구. 지금 디자인은 이 자리도 보여 주지 못합니다. 첫 화면에 지역과 실적이 없고, 문의 버튼도 없습니다. 주소는 하단 푸터에만 있습니다.</li></ul>
+        </div>
+      </div>
+      
+      <div class="subhead">디자인 개선 우선순위 및 검증 기준</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:60px;">Order</th><th>무엇을 어떻게 고칠 것인가</th><th style="width:22%;">적용 대상 자산</th><th style="width:26%;">개선 확인 지표</th></tr></thead>
+        <tbody><tr><td class='num-col' style='text-align:left;'><strong>1</strong></td><td><strong>헤드라인을 업종·대상이 드러나는 문장으로 교체</strong></td><td class='mute'>홈페이지 첫 화면 슬라이더</td><td class='mute'>처음 보는 사람 5명이 5초 안에 「시제품·목업 회사」라고 답하는 수</td></tr><tr><td class='num-col' style='text-align:left;'><strong>2</strong></td><td><strong>스톡 이미지를 실제 목업·시제품 사진으로 교체</strong></td><td class='mute'>첫 화면, About Business 구간</td><td class='mute'>첫 화면의 자사 작업물 사진 수 (현재 0장)</td></tr><tr><td class='num-col' style='text-align:left;'><strong>3</strong></td><td><strong>「견적·도면 문의」 버튼 추가</strong></td><td class='mute'>상단 메뉴, 모바일 첫 화면</td><td class='mute'>월 문의 건수 (현재 기준값 미확보)</td></tr></tbody>
+      </table>
+      
+        
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">04</span>
+        <span class="en">Search Intent</span>
+        <span class="ko">고객 검색어 경쟁사 비교</span>
+      </div>
+      
+          <p class="lead">고객이 네이버와 구글 검색창에 브랜드나 제품명을 입력할 때 자동으로 뜨는 추천어를 경쟁사와 나란히 대조했습니다. 구매 직전 고객이 궁금해하는 질문과 타사 브랜드에 가려지는 구간을 한눈에 볼 수 있습니다.</p>
+          <table class="ds-table">
+            <thead><tr><th style="width:95px;">Role</th><th style="width:155px;">Brand</th><th style="width:155px;">Collected</th><th>Primary Topics &amp; Autocomplete Queries</th></tr></thead>
+            <tbody><tr><td><span class="status-dot"><span class="dot dot-black"></span>자사</span></td><td><strong>모든테크</strong></td><td class='mute'>네이버 1 · 구글 2</td><td><strong>일반·탐색</strong> — 모든테크, (주)모든테크</td></tr><tr><td><span class="status-dot"><span class="dot dot-mute"></span>경쟁사</span></td><td><strong>모델솔루션</strong></td><td class='mute'>네이버 10 · 구글 10</td><td><strong>일반·탐색</strong> — 모델솔루션, 모델솔루션 로봇, 모델솔루션 면접, 모델솔루션 기업정보<br><strong>동명이어·기업정보</strong> — 모델 솔루션 주가, 모델솔루션 주식, 모델솔루션 채용, 모델솔루션 연봉</td></tr><tr><td><span class="status-dot"><span class="dot dot-mute"></span>경쟁사</span></td><td><strong>크렐로</strong></td><td class='mute'>네이버 4 · 구글 10</td><td><strong>일반·탐색</strong> — 크렐로, 크렐로 매출, 크렐로 후기, 크렐로 아틀라스<br><strong>가격·견적</strong> — 크렐로 가격<br><strong>동명이어·기업정보</strong> — 크렐로 채용</td></tr></tbody>
+          </table>
+        
+      <div class="subhead">상세페이지·블로그·SNS 추천 시드 키워드</div>
+      <div class="tag-wrap"><span class="tag">디스플레이 시제품 제작</span><span class="tag">디자인 목업 제작</span><span class="tag">워킹 목업 CNC</span><span class="tag">CMF 후가공 목업</span><span class="tag">플렉시블 디스플레이 기구</span><span class="tag">제조혁신바우처 시제품</span></div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">05</span>
+        <span class="en">Market &amp; Positioning</span>
+        <span class="ko">시장 변화와 기회 공간</span>
+      </div>
+      <p class="lead">최근 산업 통계와 경쟁사의 움직임을 대조해, 대형 브랜드와 정면 충돌하지 않고 우리 회사가 이길 수 있는 자리를 정리했습니다.</p>
+      <div class="subhead">최근 시장 변화 근거 (2024~2026)</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:190px;">Market Indicator</th><th>Verified Change &amp; Figures</th><th style="width:190px;">Source</th></tr></thead>
+        <tbody><tr><td><strong>래피드 프로토타이핑 시장</strong></td><td>2025년 28.8억 달러 → 2034년 113억 달러 전망 (CAGR 16.4%)</td><td class='mute'>Straits Research</td></tr><tr><td><strong>선도사 모델솔루션 실적</strong></td><td>2025년 매출 765억(+12.4%), 영업이익 80.7억(+92.8%, CMF·TSB 효과)</td><td class='mute'>모델솔루션 공시·디지털투데이</td></tr><tr><td><strong>공정·수요 트렌드</strong></td><td>디지털 트윈 가상 품평 + CNC·3D프린팅 하이브리드 + 제조혁신바우처 수요 확대</td><td class='mute'>한국디자인진흥원·크렐로</td></tr></tbody>
+      </table>
+      <div class="subhead">주요 경쟁사 및 참고 브랜드</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:150px;">Role</th><th style="width:200px;">Brand</th><th>Reference Point</th></tr></thead>
+        <tbody><tr><td><strong>분야 선도기업</strong></td><td><strong>모델솔루션 (model-solution.com)</strong></td><td>2025년 매출 765억(+12.4%)·영업이익 80.7억(+92.8%). CMF Lab·초정밀 프로토타이핑·소량양산 원스톱(TSB)</td></tr><tr><td><strong>온라인 플랫폼 경쟁사</strong></td><td><strong>크렐로 (creallo.com)</strong></td><td>3D프린팅·CNC 온라인 즉시 견적과 공정별 가이드 콘텐츠로 스타트업·중소기업 유입 장악</td></tr><tr><td><strong>직접 경쟁자</strong></td><td><strong>수도권 정밀 CNC·RP 목업 전문사군</strong></td><td>제조혁신바우처·디자인-온라인제조플랫폼 연계 수주</td></tr></tbody>
+      </table>
+      
+    <div class="map-wrap">
+      <div class="map-top">
+        <span class="mono">POSITIONING MAP · 경쟁 구도와 기회 공간</span>
+        <div class="map-legend">
+          <span>● (검정) 우리 회사</span>
+          <span>● (회색) 경쟁·선도사</span>
+          <span>◌ (옐로우) 우선 공략 기회</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 680 310" style="width:100%;height:auto;display:block;background:#ffffff;">
+        <line x1="196.0" y1="52" x2="196.0" y2="258" stroke="#f0f0f0" stroke-width="1"/><line x1="52" y1="206.5" x2="628" y2="206.5" stroke="#f0f0f0" stroke-width="1"/><line x1="340.0" y1="52" x2="340.0" y2="258" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="3 3"/><line x1="52" y1="155.0" x2="628" y2="155.0" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="3 3"/><line x1="484.0" y1="52" x2="484.0" y2="258" stroke="#f0f0f0" stroke-width="1"/><line x1="52" y1="103.5" x2="628" y2="103.5" stroke="#f0f0f0" stroke-width="1"/>
+        <rect x="52" y="52" width="576" height="206" fill="none" stroke="#000000" stroke-width="1"/>
+        <text x="340.0" y="296" text-anchor="middle" font-size="11.5" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">정밀도·대기업 검증 역량 (0=범용 3D출력 ↔ 100=초정밀 디스플레이·CMF)</text>
+        <text x="18" y="155.0" text-anchor="middle" font-size="11.5" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif" transform="rotate(-90 18 155.0)">디지털 포트폴리오·신규 수주 성숙도 (0=소개·하청 중심 ↔ 100=솔루션·플랫폼화)</text>
+        <circle cx="501.3" cy="208.6" r="8" fill="#000000"/><text x="501.3" y="228.6" text-anchor="middle" font-size="12" font-weight="700" fill="#000000" font-family="Pretendard Variable, sans-serif">(주)모든테크</text><circle cx="270.9" cy="138.5" r="6" fill="#8a8a8a"/><text x="270.9" y="157.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">범용 3D프린팅 목업사</text><circle cx="581.9" cy="72.6" r="6" fill="#8a8a8a"/><text x="581.9" y="91.6" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">모델솔루션</text><circle cx="524.3" cy="105.6" r="23" fill="rgba(255,217,0,0.28)" stroke="#000000" stroke-width="1" stroke-dasharray="3 3"/><text x="524.3" y="77.6" text-anchor="middle" font-size="11.5" font-weight="600" fill="#000000" font-family="Pretendard Variable, sans-serif">WS1: 디스플레이·전장 CMF 목업 파트너</text>
+      </svg>
+    </div>
+    
+      <div class="subhead">우리가 먼저 잡을 기회 제안</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:140px;">Axis</th><th style="width:38%;">Crowded Space (경쟁 밀집)</th><th>Opportunity &amp; Action (공략 제안)</th></tr></thead>
+        <tbody><tr><td><strong>웹·포트폴리오</strong></td><td class='mute'>추상 스톡 이미지·과거 연혁 중심의 구형 제조사 사이트</td><td>자체 제작 CMF 시편·공정(디자인 vs 워킹 목업)·공차 기준 1장 쇼룸 + 즉시 견적 버튼</td></tr><tr><td><strong>검색·브랜드</strong></td><td class='mute'>부산 동명 기업(자동차 설비)과 혼선·극저노출(네이버 1건)</td><td>&#x27;의왕·수도권 디스플레이 시제품·디자인 목업&#x27; 공정·지역 결합 검색어 선점</td></tr><tr><td><strong>신규 수주</strong></td><td class='mute'>단순 저가 3D출력 단가 경쟁</td><td>대기업 R&amp;D 통과 정밀도를 앞세운 전장·웨어러블·하드웨어 스타트업 바우처 수주</td></tr></tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">06</span>
+        <span class="en">Evidence &amp; Sources</span>
+        <span class="ko">적용 근거 및 출처 상세</span>
+      </div>
+      <p class="lead-mute">이 보고서의 진단과 실행 제안이 어떤 확인 자료에서 나왔는지 항목별로 연결했습니다. 확인된 사실·실물 캡처와 현장 논의용 제안을 구분해 표기합니다.</p>
+      <table class="ds-table">
+        <thead><tr><th style="width:175px;">Area</th><th style="width:37%;">Verified Facts &amp; Figures</th><th>Application Basis &amp; Source</th></tr></thead>
+        <tbody><tr><td><strong>기업 기본·매출 현황</strong></td><td>규모·매출: 10-49명 · 매출 약 28억 원대 / 소재지: 경기도 의왕시 한밭들길 26 (고천동) · 2000년 설립 / 자문 요청: 제품 디자인·개발 (디자인 목업)</td><td class='mute'>공식 웹사이트·쇼핑몰, 기업정보 공시(NICE·사람인 등), 의왕시 참가 명단 기준(2026-12-07). 조직 규모와 채널 상태에 맞춰 실행 우선순위를 정한 근거</td></tr><tr><td><strong>디자인 8대 기준 진단</strong></td><td>실물 화면 캡처 6장 확보, 3개 독립 AI 평가 평균 <strong>14.3점 / 40점</strong> (우선 보완: 포지셔닝, 차별화, 콘셉트 적합성, 카피, 언어 사용, 비주얼 방향, 일관성)</td><td class='mute'>실제 PC·모바일·SNS 캡처(<code>04_디자인평가_증거/assets/10_모든테크/</code>)와 3모델 비교표(<code>10_AI평가/10_모든테크/99_비교/비교표.md</code>)를 대조해 화면에서 확인된 결함만 반영</td></tr><tr><td><strong>검색어·경쟁사 비교</strong></td><td>비교 대상(모든테크, 모델솔루션, 크렐로) 자동완성 네이버 15건 · 구글 22건 직접 수집</td><td class='mute'>지니어스 검색 원장(<code>mns_3brand_edges.csv</code>, 2026-12-07). 실제 고객 질문과 타사 브랜드 혼선 구간을 확인해 추천 키워드와 콘텐츠 주제로 연결</td></tr><tr><td><strong>시장 근거 · 래피드 프로토타이핑 시장</strong></td><td>2025년 28.8억 달러 → 2034년 113억 달러 전망 (CAGR 16.4%)</td><td class='mute'>출처: Straits Research (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · 선도사 모델솔루션 실적</strong></td><td>2025년 매출 765억(+12.4%), 영업이익 80.7억(+92.8%, CMF·TSB 효과)</td><td class='mute'>출처: 모델솔루션 공시·디지털투데이 (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · 공정·수요 트렌드</strong></td><td>디지털 트윈 가상 품평 + CNC·3D프린팅 하이브리드 + 제조혁신바우처 수요 확대</td><td class='mute'>출처: 한국디자인진흥원·크렐로 (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>포지셔닝·실행안</strong></td><td>경쟁 구도 좌표, 기회 공간 제안, 30·60·90일 실행 순서</td><td class='mute'><strong>[연구자 추론]</strong> 위 공개 통계·실물 화면·검색 관찰을 종합한 현장 논의용 가설. 실제 매출 비중·마진·내부 일정은 현장 인터뷰로 최종 확정 필요</td></tr></tbody>
+      </table>
+    </section>
+
+    <footer class="colophon">
+      <span>JINIIUS SYSTEM · DESIGN FOUNDATION 02</span>
+      <span>10. (주)모든테크 · UPDATED 2026-12-07</span>
+    </footer>
+  </main>
+
+</body>
+</html>

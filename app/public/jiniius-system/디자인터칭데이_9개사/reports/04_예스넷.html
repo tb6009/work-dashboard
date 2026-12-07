@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04. 예스넷(주) — 종합 분석 및 디자인 실행 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg-desk: #f0eee9;
+      --bg: #ffffff;
+      --fg: #000000;
+      --mute: #8a8a8a;
+      --mute-25: #bfbfbf;
+      --mute-10: #fafafa;
+      --line: #e6e6e6;
+      --line-soft: #f0f0f0;
+      --accent: #ffd900;
+      --ko: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+      --en: 'DM Sans', 'Pretendard Variable', system-ui, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; font-style: normal !important; }
+    html, body { margin: 0; padding: 0; background: var(--bg-desk); color: var(--fg); }
+    body {
+      font-family: var(--ko);
+      font-size: 17.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 24px 80px;
+    }
+
+    .desk-nav {
+      max-width: 1120px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .desk-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+    .desk-links a {
+      font-family: var(--ko);
+      font-size: 14.5px;
+      color: var(--mute);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .desk-links a:hover { color: var(--fg); }
+    .print-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 8px 15px;
+      border: 1px solid var(--fg);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .print-btn:hover { background: var(--fg); color: var(--bg); }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .running-head {
+      padding: 28px 72px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      text-transform: uppercase;
+    }
+
+    .rule { height: 1px; background: var(--line); margin: 0 72px; border: 0; }
+    .sec { padding: 68px 72px; }
+    .sec-masthead { padding: 84px 72px 68px; }
+
+    .sec-label {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .sec-label .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute); }
+    .sec-label .en { font-family: var(--en); font-size: 14px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg); }
+    .sec-label .ko { font-family: var(--ko); font-size: 14.5px; color: var(--mute); }
+
+    .mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--mute); text-transform: uppercase; }
+
+    .hl {
+      background-image: linear-gradient(transparent 56%, rgba(255, 217, 0, 0.72) 56%, rgba(255, 217, 0, 0.72) 92%, transparent 92%);
+      padding-inline: 0.06em;
+    }
+
+    .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute); margin-bottom: 22px; }
+    .title-display {
+      margin: 0;
+      font-family: var(--ko);
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--fg);
+    }
+    .title-en { font-family: var(--en); font-weight: 300; font-size: 21px; letter-spacing: -0.01em; color: var(--mute); margin-top: 10px; }
+    .channel-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .ch-link {
+      display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+      border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+      padding: 6px 12px; font-size: 14px; font-weight: 500; transition: border-color 0.15s, background 0.15s;
+    }
+    .ch-link:hover { border-color: var(--fg); background: var(--mute-10); }
+    .ch-link.ch-ppt { border-color: var(--fg); background: var(--mute-10); font-weight: 600; }
+    .ch-link.ch-ppt:hover { background: var(--fg); color: var(--bg); }
+    .ch-link.ch-ppt:hover .ch-type { color: var(--bg); border-right-color: #555; }
+    .ch-type {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em;
+      color: var(--mute); border-right: 1px solid var(--line); padding-right: 7px;
+    }
+    .ch-empty { font-size: 14px; color: var(--mute); border: 1px dashed var(--line); padding: 6px 12px; }
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 64px;
+      margin-top: 48px;
+      align-items: start;
+    }
+    .thesis {
+      font-size: 21.5px;
+      line-height: 1.62;
+      letter-spacing: -0.01em;
+      font-weight: 400;
+      color: var(--fg);
+      margin: 0;
+      max-width: 600px;
+    }
+    .meta-col {
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .meta-item .mk { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--mute); margin-bottom: 4px; }
+    .meta-item .mv { font-size: 15.5px; line-height: 1.52; color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .metric-val {
+      font-family: var(--en);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+      margin-top: 6px;
+    }
+    .metric-unit { font-size: 18px; color: var(--mute); }
+    .metric-sub { font-size: 14.5px; color: var(--mute); margin-top: 6px; line-height: 1.52; }
+
+    .lead { font-size: 17.5px; line-height: 1.72; color: var(--fg); max-width: 64ch; margin: 0 0 32px; }
+    .lead-mute { font-size: 16px; line-height: 1.7; color: var(--mute); max-width: 66ch; margin: 0 0 28px; }
+    .subhead { font-size: 15.5px; font-weight: 600; letter-spacing: -0.005em; color: var(--fg); margin: 44px 0 16px; }
+
+    .note-box {
+      padding: 22px 26px;
+      background: var(--mute-10);
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--fg);
+      max-width: 780px;
+      margin-bottom: 32px;
+    }
+    .note-box .mono { display: block; margin-bottom: 8px; }
+
+    table.ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15.5px;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+    }
+    table.ds-table thead th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      padding: 0 16px 12px 0;
+      border-bottom: 1px solid var(--fg);
+      text-transform: uppercase;
+    }
+    table.ds-table tbody td {
+      padding: 18px 16px 18px 0;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--fg);
+    }
+    table.ds-table tbody tr:first-child td { border-top: none; }
+    table.ds-table tbody tr:hover td { background: var(--mute-10); }
+    table.ds-table td.num-col { font-family: var(--en); font-weight: 500; text-align: right; padding-right: 20px; white-space: nowrap; }
+    table.ds-table td.mute { color: var(--mute); font-size: 14.5px; }
+
+    .status-dot { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot-black { background: var(--fg); }
+    .dot-mute { background: var(--mute-25); }
+    .dot-yellow { background: var(--accent); border: 1px solid var(--fg); }
+
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 16px; }
+    .t-card { border-top: 1px solid var(--fg); padding-top: 16px; }
+    .t-step { font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: 0.05em; margin-bottom: 10px; }
+    .t-body { font-size: 15px; line-height: 1.68; color: #1f1f1f; margin: 0; }
+
+    .case-list { display: flex; flex-direction: column; }
+    .case-item {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 40px;
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+    .case-item:first-child { border-top: 1px solid var(--fg); }
+    .case-media a {
+      display: block;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--mute-10);
+      transition: border-color 0.15s;
+    }
+    .case-media a:hover { border-color: var(--fg); }
+    .case-media img { width: 100%; height: 210px; object-fit: cover; object-position: top; display: block; }
+    .no-img { height: 150px; border: 1px solid var(--line); background: var(--mute-10); display: flex; align-items: center; justify-content: center; padding: 16px; font-size: 14px; color: var(--mute); text-align: center; }
+    .case-cap { font-family: var(--mono); font-size: 11px; color: var(--mute); margin-top: 8px; }
+    .case-title { font-size: 19px; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 14px; color: var(--fg); }
+    .case-row { display: grid; grid-template-columns: 88px 1fr; gap: 12px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.65; }
+    .case-row .ck { font-family: var(--mono); font-size: 11.5px; color: var(--mute); padding-top: 3px; }
+    .case-fix { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+    .strat-two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 16px 0 28px; padding-top: 20px; border-top: 1px solid var(--fg); }
+    .strat-col { font-size: 15px; line-height: 1.68; }
+    .clean-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+    @media (max-width: 860px) { .strat-two { grid-template-columns: 1fr; gap: 24px; } }
+
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag { padding: 6px 13px; border: 1px solid var(--fg); font-size: 14px; color: var(--fg); background: var(--bg); }
+
+    .map-wrap { margin: 32px 0 12px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .map-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .map-legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--mute); }
+
+    .colophon {
+      padding: 36px 72px 44px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+    }
+
+    code { font-family: var(--mono); font-size: 13px; background: var(--mute-10); padding: 1px 5px; border: 1px solid var(--line); }
+
+    @media (max-width: 860px) {
+      body { padding: 12px 12px 48px; }
+      .running-head, .sec, .sec-masthead, .colophon { padding-left: 24px; padding-right: 24px; }
+      .rule { margin: 0 24px; }
+      .title-display { font-size: 36px; }
+      .masthead-grid, .metric-strip, .timeline, .case-item { grid-template-columns: 1fr; gap: 24px; }
+      .meta-col { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 20px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .desk-nav { display: none; }
+      .page { border: none; max-width: 100%; }
+      .sec { padding: 40px 28px; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="desk-nav">
+    <div class="desk-links">
+      <a href="../index.html">← 포털 홈</a>
+      <a href="../dashboard.html">10개사 대시보드</a>
+      <a href="../gallery.html">실물 캡처 모음</a>
+      <a href="../cluster_report.html">인텐트 군집보고서</a>
+      <a href="../keyword_network.html">검색어 관계망</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:0;"><a class="print-btn" href="../ppt/04_예스넷_디자인진단.pptx" download style="text-decoration:none;margin-right:8px;">PPTX 다운로드 ↓</a><button class="print-btn" onclick="window.print()">PRINT / PDF</button></div>
+  </nav>
+
+  <main class="page">
+    <div class="running-head">
+      <span>JINIIUS — COMPANY DOSSIER</span>
+      <span>NO. 04 · 2026.12</span>
+      <span>UIWANG DESIGN TOUCHING DAY</span>
+    </div>
+
+    <header class="sec-masthead">
+      <div class="kicker">군집 C · B2B 산업재·SW · UIWANG-SI</div>
+      <h1 class="title-display">예스넷(주)</h1>
+      <div class="title-en">YESNET — Strategy, Design Audit &amp; Execution Guide</div>
+      <div class="channel-bar"><a class="ch-link" href="https://yesneterp.com" target="_blank" rel="noopener noreferrer"><span class="ch-type">WEB</span>메인 ERP (yesneterp.com) ↗</a><a class="ch-link" href="https://yesnet.kr" target="_blank" rel="noopener noreferrer"><span class="ch-type">WEB</span>AI MCP (yesnet.kr) ↗</a><a class="ch-link" href="https://qnector.kr" target="_blank" rel="noopener noreferrer"><span class="ch-type">WEB</span>큐넥터 (qnector.kr) ↗</a><a class="ch-link" href="https://aicodai.com" target="_blank" rel="noopener noreferrer"><span class="ch-type">WEB</span>코다이 (aicodai.com) ↗</a><a class="ch-link" href="https://blog.naver.com/yesneterp" target="_blank" rel="noopener noreferrer"><span class="ch-type">BLOG</span>네이버 블로그 ↗</a><a class="ch-link" href="https://www.youtube.com/@ERP" target="_blank" rel="noopener noreferrer"><span class="ch-type">YT</span>유튜브 (@ERP) ↗</a><a class="ch-link ch-ppt" href="../ppt/04_예스넷_디자인진단.pptx" download><span class="ch-type">PPTX</span>디자인 진단 발표자료 다운로드 ↓</a></div>
+
+      <div class="masthead-grid">
+        <p class="thesis">2개월간 블로그 50건 발행·매출 27.1% 성장·특허·정부 바우처라는 강력한 엔진을 이미 갖췄으므로, 개발자 언어와 4개 분산 도메인을 &#x27;사장님 언어 + 바우처 80% 단일 마스터 랜딩&#x27;으로 묶는 순간 전환율이 폭발합니다.</p>
+
+        <aside class="meta-col">
+          <div class="meta-item">
+            <div class="mk">SCALE &amp; REVENUE</div>
+            <div class="mv">6~9명 · 매출 3.85억(+27.1%)</div>
+          </div>
+          <div class="meta-item">
+            <div class="mk">LOCATION</div>
+            <div class="mv">경기도 의왕시 안양판교로 82 (포일동) · 2022 창업/2024 법인</div>
+          </div>
+          <div class="meta-item">
+            <div class="mk">ADVISORY REQUEST</div>
+            <div class="mv">랜딩페이지 브랜드 표현, 고객이 쉽게 이해하는 디자인, 프로그램 내 UI/UX 접근성 개선</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="metric-strip">
+        <div>
+          <div class="mono">DESIGN AUDIT SCORE</div>
+          <div class="metric-val">20.0 <span class="metric-unit">/ 40</span></div>
+          <div class="metric-sub">3개 독립 AI 평가 평균 · 우선 보완: 포지셔닝, 차별화, 콘셉트 적합성, 언어 사용, 비주얼 방향, 레이아웃, 일관성</div>
+        </div>
+        <div>
+          <div class="mono">CAPTURED EVIDENCE</div>
+          <div class="metric-val">18 <span class="metric-unit">SCREENS</span></div>
+          <div class="metric-sub">실제 PC·모바일·상품·SNS 화면 직접 캡처 기반 점검</div>
+        </div>
+        <div>
+          <div class="mono">SEARCH EVIDENCE</div>
+          <div class="metric-val">47 <span class="metric-unit">EDGES</span></div>
+          <div class="metric-sub">자사 및 경쟁사 네이버 20건 · 구글 27건 자동완성 대조</div>
+        </div>
+      </div>
+    </header>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">01</span>
+        <span class="en">Strategy &amp; Priorities</span>
+        <span class="ko">경영·마케팅 전략 방향</span>
+      </div>
+      <p class="lead">새로운 것을 무리하게 덧붙이기 전에, 지금 우리 회사를 먹여 살리는 강점을 먼저 지키고 시장 흐름에 맞는 순서대로 확장하는 것이 핵심입니다.</p>
+      <table class="ds-table">
+        <thead><tr><th style="width:200px;">Focus</th><th>Strategic Judgment</th></tr></thead>
+        <tbody>
+          <tr><td><strong>지켜야 할 핵심 강점</strong></td><td>실제 컨설팅 사례(15건)·업종별 수발주 문제 제기 블로그(거의 매일 발행) + 데이터 변환 특허 + 데이터·클라우드바우처(75~80% 지원) 공급 자격.</td></tr>
+          <tr><td><strong>목표 시장 적합성</strong></td><td>클라우드 9.26조(+25.2%)·중소기업 기초 ERP 정체(75.5%)로 시장은 &#x27;최적합&#x27;. 특히 구글 검색 인텐트에서 &#x27;사방넷·카페24·플레이오토·엑셀 + 이카운트 연동&#x27; 수요가 폭발하므로 B2B 검색 유입과 100% 맞물립니다.</td></tr>
+          <tr><td><strong>피해야 할 함정</strong></td><td><span class="hl">MCP·API·코드변환 같은 기술 용어 전면 배치, 4개 도메인별 별도 마케팅으로 인한 소규모 팀(6~9명) 리소스 분산</span></td></tr>
+        </tbody>
+      </table>
+      <div class="subhead">30 · 60 · 90일 실행 순서</div>
+      <div class="timeline">
+        <div class="t-card">
+          <div class="t-step">STEP 01 · 1~30일 · 랜딩 번역</div>
+          <p class="t-body">yesneterp.com·aicodai.com에 qnector.kr 수준의 문제 제기 카피(&#x27;카톡 주문 1초 ERP 입력·정부지원 80%&#x27;)와 시맨틱 H1~H3 전면 적용</p>
+        </div>
+        
+        <div class="t-card">
+          <div class="t-step">STEP 02 · 30~60일 · 퍼널 연결</div>
+          <p class="t-body">매일 발행하는 업종별(식자재·자동차부품·쇼핑몰) 블로그 하단에 &#x27;월 수발주 절감시간 + 바우처 자부담 계산기&#x27; 직결</p>
+        </div>
+        
+        <div class="t-card">
+          <div class="t-step">STEP 03 · 60~90일 · 셀프 온보딩</div>
+          <p class="t-body">채널톡·토스식 3분 체험 데모 허브 구축으로 컨설팅 인력 의존도를 줄이고 SaaS 구독(MRR) 비중 확대</p>
+        </div>
+        </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">02</span>
+        <span class="en">Design Audit</span>
+        <span class="ko">디자인 8대 기준 진단</span>
+      </div>
+      <div class="note-box">
+        <span class="mono">GUIDE · 디자인을 처음 점검하는 팀을 위한 기준</span>
+        좋은 디자인은 단순히 예쁜 그림이 아닙니다. 처음 들어온 고객이 <strong>3초 안에 무엇을 파는 곳인지 이해하고, 경쟁사와 다른 이유를 느껴 안심하고 구매·문의하게 만드는 설계</strong>입니다. 아래 8가지 기준으로 점수를 보면 전면 개편이 필요한지, 문구와 연결 몇 군데만 고치면 되는지 분명하게 가를 수 있습니다.
+      </div>
+      <p class="lead">3개 독립 AI 평가 기준을 종합하면 전반적으로 기본 수준을 유지하고 있으나, <span class='hl'>포지셔닝, 차별화, 콘셉트 적합성, 언어 사용, 비주얼 방향, 레이아웃, 일관성</span> 영역에서 고객 신뢰와 전환 손실이 발생하므로 가장 먼저 보완해야 합니다.</p>
+      <table class="ds-table">
+        <thead>
+          <tr>
+            <th style="width:165px;">Criterion</th>
+            <th>What We Check (실무 판단 질문)</th>
+            <th style="width:90px;text-align:right;padding-right:20px;">Score</th>
+            <th style="width:140px;">Status</th>
+          </tr>
+        </thead>
+        <tbody><tr><td><strong>1. 포지셔닝</strong></td><td>처음 들어온 고객이 3초 안에 누구에게 무엇을 파는 곳인지 바로 알 수 있는가</td><td class='num-col'><strong>2.3</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr><tr><td><strong>2. 차별화</strong></td><td>경쟁사 이름만 바꿔 끼워도 똑같지 않고, 우리만의 기준 하나가 기억에 남는가</td><td class='num-col'><strong>2.7</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr><tr><td><strong>3. 콘셉트 적합성</strong></td><td>브랜드 이름·슬로건·사진이 모두 같은 이야기를 하고 있는가</td><td class='num-col'><strong>2.3</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr><tr><td><strong>4. 카피</strong></td><td>추상적인 미사여구 대신 숫자·상황·이점이 바로 읽히는가</td><td class='num-col'>3.0</td><td><span class="status-dot"><span class="dot dot-mute"></span>보통 · 개선 여지</span></td></tr><tr><td><strong>5. 언어 사용</strong></td><td>웹사이트·SNS·쇼핑몰에서 브랜드 표기와 해시태그가 하나로 통일되어 있는가</td><td class='num-col'><strong>2.3</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr><tr><td><strong>6. 비주얼 방향</strong></td><td>색상·사진·패키지 분위기가 한 회사처럼 정돈되어 있는가</td><td class='num-col'><strong>2.7</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr><tr><td><strong>7. 레이아웃</strong></td><td>PC와 모바일에서 시선이 자연스럽게 흐르고 글자나 버튼이 잘리지 않는가</td><td class='num-col'><strong>2.3</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr><tr><td><strong>8. 일관성</strong></td><td>어느 채널로 들어와도 같은 브랜드로 느끼고 깨진 링크나 오류가 없는가</td><td class='num-col'><strong>2.3</strong></td><td><span class="status-dot"><span class="dot dot-yellow"></span><strong>우선 보완</strong></span></td></tr></tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">03</span>
+        <span class="en">Screen Cases</span>
+        <span class="ko">실제 화면 문제와 수정 방법</span>
+      </div>
+      <p class="lead-mute">추측이 아니라 실제 PC·모바일·상품·SNS 화면 캡처에서 확인한 핵심 지점입니다. 이미지를 클릭하면 원본 크기로 열립니다.</p>
+      <div class="case-list">
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/04_예스넷/yesneterp_desktop_fold.png" target="_blank">
+                    <img src="../assets/04_예스넷/yesneterp_desktop_fold.png" alt="본사 대표 사이트 첫 화면의 텍스트·설명 부재" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 01 · YESNETERP_DESKTOP_FOLD.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">본사 대표 사이트 첫 화면의 텍스트·설명 부재</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>첫 화면(Hero) 중앙 및 좌측 하단</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>첫 화면에서 이 기업이 이카운트 ERP 컨설팅·연동 SaaS 회사인지 전혀 알 수 없고 행동 유도 버튼(CTA)도 없음 (관점 1, 3, 4, 7)</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">유리 원판 배경 위에 한국어 핵심 헤드라인(`이카운트 ERP 연동·수발주 자동화, 예스넷`), 1줄 편익, `도입 진단하기` CTA 버튼을 배치한다.</span></span></div>
+              </div>
+            </article>
+            
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/04_예스넷/yesneterp_mobile_fold.png" target="_blank">
+                    <img src="../assets/04_예스넷/yesneterp_mobile_fold.png" alt="모바일 첫 화면 하단 공백과 저대비 로고 텍스트" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 02 · YESNETERP_MOBILE_FOLD.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">모바일 첫 화면 하단 공백과 저대비 로고 텍스트</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>모바일 첫 화면 중·하단(그래픽 아래 흰색 영역)</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>모바일 첫 화면에서 핵심 메시지 없이 스크롤 전 빈 공간이 노출되고 배경색과 글자색 대비가 무너짐 (관점 1, 7)</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">모바일 히어로 영역을 세로형 카피·CTA 카드 구조로 재구성하고 흰 배경 위 흰 글씨 장식 요소를 제거한다.</span></span></div>
+              </div>
+            </article>
+            
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/04_예스넷/qnector_desktop_fold.png" target="_blank">
+                    <img src="../assets/04_예스넷/qnector_desktop_fold.png" alt="B2B 주문관리 플랫폼 큐넥터의 명확한 제품 중심 첫 화면" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 03 · QNECTOR_DESKTOP_FOLD.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">B2B 주문관리 플랫폼 큐넥터의 명확한 제품 중심 첫 화면</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>첫 화면 상단 중앙 헤드라인과 하단 제품 UI 목업</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>대상(`거래처`), 제품 범주(`B2B 주문관리 플랫폼`), 연동 대상(`이카운트·구글시트`), 실제 사용 화면이 한눈에 읽히는 본사 내 최고 완성도 화면 (관점 1, 4, 7)</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">현재 레이아웃과 카피 위계를 유지하되 상단 또는 푸터 인접 영역에 `by Yesnet` 브랜드 연결 표식을 보강해 본사 신뢰를 결합한다.</span></span></div>
+              </div>
+            </article>
+            
+            <article class="case-item">
+              
+                <div class="case-media">
+                  <a href="../assets/04_예스넷/aicodai_desktop_fold.png" target="_blank">
+                    <img src="../assets/04_예스넷/aicodai_desktop_fold.png" alt="코다이 히어로 텍스트 미노출 및 전면 프로모션 팝업 가림" loading="lazy">
+                  </a>
+                  <div class="case-cap">FIG 04 · AICODAI_DESKTOP_FOLD.PNG</div>
+                </div>
+                
+              <div>
+                <h3 class="case-title">코다이 히어로 텍스트 미노출 및 전면 프로모션 팝업 가림</h3>
+                <div class="case-row"><span class="ck">LOCATION</span><span>첫 화면 좌측 히어로 영역 및 우측 상단 모달 팝업</span></div>
+                <div class="case-row"><span class="ck">ISSUE</span><span>히어로 문구 렌더링 오류(또는 흰 배경 위 흰 글씨/애니메이션 미동작)로 제품 정체성이 가려지고, 팝업 색감이 다른 자사 채널과 크게 어긋남 (관점 1, 6, 7)</span></div>
+                <div class="case-row case-fix"><span class="ck">FIX</span><span><span class="hl">히어로 헤드라인 가시성 오류를 즉시 수정하고, 전면 팝업을 상단 띠배너나 하단 토스트로 축소하며 브랜드 블루·다크톤으로 색상을 통일한다.</span></span></div>
+              </div>
+            </article>
+            </div>
+      
+      <div class="subhead">디자인 개선 방향과 전략 실행 (유지 · 전략 대비 공백 · 우선 개선)</div>
+      <div class="strat-two">
+        <div class="strat-col">
+          <div class="mono" style="margin-bottom:10px;">KEEP · 함부로 바꾸지 말고 유지할 자산</div>
+          <ul class="clean-ul"><li>큐넥터 첫 화면 구성(대상+제품 한 문장, 버튼 2개, 실제 제품 화면): 관점 1, 4, 7 근거는 qnector_desktop_fold.png와 qnector_mobile_fold.png입니다.</li><li>예스넷 로고 심볼(청록과 남색 블록): 홈페이지, 블로그, 유튜브에서 같습니다. 관점 8 근거는 sns_youtube_erp.png와 sns_blog_yesneterp.png입니다.</li><li>유튜브 채널명 「예스넷 | ERP·AI·업무자동화」: 사업 범위를 한 줄로 밝힙니다. 관점 1, 5 근거는 sns_youtube_erp.png입니다.</li><li>블로그의 업종별 문제 제기 제목: 관점 4 근거는 SNS 분석 보고서의 「자동차 부품 거래처 주문관리, 아직도 전화와 카카오톡으로 주문받고 계신가요?」입니다.</li></ul>
+        </div>
+        <div class="strat-col">
+          <div class="mono" style="margin-bottom:10px;">STRATEGY–DESIGN GAP · 전략 대비 현재 화면의 공백</div>
+          <ul class="clean-ul"><li>공백 1, 이카운트+코다이+큐넥터+MCP를 묶는 통합 브랜드와 셀프 온보딩: 보여 주지 못합니다. 네 사이트가 로고, 메뉴, 톤이 각각입니다. 대표 도메인에는 진단이나 셀프 가입 진입점이 없습니다. 큐넥터와 코다이에만 「무료로 시작하기」가 있습니다.</li><li>공백 2, 「무입력 수발주·대화하는 ERP」 결과 중심 키워드: 일부만 보여 줍니다. 큐넥터의 「재입력을 줄이세요」와 h3 「카톡 주문도 빠르게 등록하세요.」(추출 텍스트)가 가깝습니다. 예스넷 본 사이트는 「MCP」를 기술 용어 그대로 씁니다.</li><li>공백 3, 3분 ROI·MCP 체험 데모와 바우처 계산기: 보여 주지 못합니다. 열람한 화면과 추출 텍스트에 계산기나 데모가 없습니다. 큐넥터 h3 「주문 입력 시간 감소」는 수치 없이 제목만 확인했습니다.</li></ul>
+        </div>
+      </div>
+      
+      <div class="subhead">디자인 개선 우선순위 및 검증 기준</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:60px;">Order</th><th>무엇을 어떻게 고칠 것인가</th><th style="width:22%;">적용 대상 자산</th><th style="width:26%;">개선 확인 지표</th></tr></thead>
+        <tbody><tr><td class='num-col' style='text-align:left;'><strong>1</strong></td><td><strong>첫 화면에 한 줄 정의, 상담 버튼, 업종 문제 문장 넣기 (모바일 포함)</strong></td><td class='mute'>yesneterp.com 히어로</td><td class='mute'>3초 테스트에서 「무엇을 하는 회사인가」 정답률, 첫 화면 버튼 클릭률</td></tr><tr><td class='num-col' style='text-align:left;'><strong>2</strong></td><td><strong>슬로건 하나와 영문·한글 표기 규칙 정하기 (예스넷/코다이/큐넥터)</strong></td><td class='mute'>4개 사이트 제목·헤더, 블로그, 유튜브</td><td class='mute'>채널별 표기 불일치 건수</td></tr><tr><td class='num-col' style='text-align:left;'><strong>3</strong></td><td><strong>4개 제품을 「업종별 3단계 진단」으로 안내하는 허브 화면 만들기</strong></td><td class='mute'>yesneterp.com 비즈니스 메뉴</td><td class='mute'>허브에서 제품 사이트로 넘어간 비율, 문의 전환 수</td></tr></tbody>
+      </table>
+      
+        
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">04</span>
+        <span class="en">Search Intent</span>
+        <span class="ko">고객 검색어 경쟁사 비교</span>
+      </div>
+      
+          <p class="lead">고객이 네이버와 구글 검색창에 브랜드나 제품명을 입력할 때 자동으로 뜨는 추천어를 경쟁사와 나란히 대조했습니다. 구매 직전 고객이 궁금해하는 질문과 타사 브랜드에 가려지는 구간을 한눈에 볼 수 있습니다.</p>
+          <table class="ds-table">
+            <thead><tr><th style="width:95px;">Role</th><th style="width:155px;">Brand</th><th style="width:155px;">Collected</th><th>Primary Topics &amp; Autocomplete Queries</th></tr></thead>
+            <tbody><tr><td><span class="status-dot"><span class="dot dot-black"></span>자사</span></td><td><strong>예스넷</strong></td><td class='mute'>네이버 2 · 구글 9</td><td><strong>B2B·기술</strong> — 이카운트 api 연동, 엑셀 이카운트 연동, 사방넷 이카운트 연동, 카페24 이카운트 연동<br><strong>이슈·신뢰</strong> — 큐넥터뜻<br><strong>가격·구매</strong> — 큐넥터 가격</td></tr><tr><td><span class="status-dot"><span class="dot dot-mute"></span>경쟁사</span></td><td><strong>이카운트</strong></td><td class='mute'>네이버 9 · 구글 9</td><td><strong>미분류</strong> — 이카운트 웹메일, 이카운트 사용법, 이카운트메일, 이카운트다운<br><strong>B2B·기술</strong> — 이카운트 로그인, 이카운트 erp, 이카운트 erp 로그인, 이카운트 채용</td></tr><tr><td><span class="status-dot"><span class="dot dot-mute"></span>경쟁사</span></td><td><strong>더존 위하고</strong></td><td class='mute'>네이버 9 · 구글 9</td><td><strong>미분류</strong> — 더존 위하고, 위하고t, 위하고티, 위하고 ai<br><strong>B2B·기술</strong> — 위하고 고객센터, 위하고 로그인, 위하고 고객센터 전화번호</td></tr></tbody>
+          </table>
+        
+      <div class="subhead">상세페이지·블로그·SNS 추천 시드 키워드</div>
+      <div class="tag-wrap"><span class="tag">무입력 수발주</span><span class="tag">대화하는 ERP(MCP)</span><span class="tag">원클릭 ERP 온보딩</span><span class="tag">제로엑셀 도소매</span><span class="tag">AI 경리·물류 비서</span></div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">05</span>
+        <span class="en">Market &amp; Positioning</span>
+        <span class="ko">시장 변화와 기회 공간</span>
+      </div>
+      <p class="lead">최근 산업 통계와 경쟁사의 움직임을 대조해, 대형 브랜드와 정면 충돌하지 않고 우리 회사가 이길 수 있는 자리를 정리했습니다.</p>
+      <div class="subhead">최근 시장 변화 근거 (2024~2026)</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:190px;">Market Indicator</th><th>Verified Change &amp; Figures</th><th style="width:190px;">Source</th></tr></thead>
+        <tbody><tr><td><strong>국내 클라우드·SaaS</strong></td><td>2024년 9조 2,609억(+25.2%) / SaaS 3조 2,169억(34.7%)</td><td class='mute'>과기정통부·KDI(2026-03)</td></tr><tr><td><strong>중소 제조 ERP 현황</strong></td><td>도입 기술 1위(76.3%), 단 75.5%가 기초 수준 정체</td><td class='mute'>스마트제조혁신 실태조사</td></tr><tr><td><strong>정부 바우처 지원</strong></td><td>NIPA 클라우드·AI 통합 바우처 최대 75~80% 지원</td><td class='mute'>NIPA(nipa.kr)</td></tr><tr><td><strong>선도사 AI 수익화</strong></td><td>더존비즈온 ONE AI로 2025 영업이익 1,277억(+45%)</td><td class='mute'>실적 공시(wowtale.net)</td></tr></tbody>
+      </table>
+      <div class="subhead">주요 경쟁사 및 참고 브랜드</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:150px;">Role</th><th style="width:200px;">Brand</th><th>Reference Point</th></tr></thead>
+        <tbody><tr><td><strong>선도기업 1</strong></td><td><strong>더존비즈온 (2025년 4,463억)</strong></td><td>WEHAGO·Amaranth 10 + ONE AI 내재화(영업이익 1,277억)</td></tr><tr><td><strong>선도기업 2</strong></td><td><strong>이카운트 (2025년 442억)</strong></td><td>정액제 표준 웹 ERP 소기업 락인 생태계</td></tr><tr><td><strong>UX 대표 샘플</strong></td><td><strong>채널톡 / 토스페이먼츠</strong></td><td>3분 내 첫 가치 체감 셀프서브 PLG 온보딩 및 쉬운 단계별 카피</td></tr></tbody>
+      </table>
+      
+    <div class="map-wrap">
+      <div class="map-top">
+        <span class="mono">POSITIONING MAP · 경쟁 구도와 기회 공간</span>
+        <div class="map-legend">
+          <span>● (검정) 우리 회사</span>
+          <span>● (회색) 경쟁·선도사</span>
+          <span>◌ (옐로우) 우선 공략 기회</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 680 310" style="width:100%;height:auto;display:block;background:#ffffff;">
+        <line x1="196.0" y1="52" x2="196.0" y2="258" stroke="#f0f0f0" stroke-width="1"/><line x1="52" y1="206.5" x2="628" y2="206.5" stroke="#f0f0f0" stroke-width="1"/><line x1="340.0" y1="52" x2="340.0" y2="258" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="3 3"/><line x1="52" y1="155.0" x2="628" y2="155.0" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="3 3"/><line x1="484.0" y1="52" x2="484.0" y2="258" stroke="#f0f0f0" stroke-width="1"/><line x1="52" y1="103.5" x2="628" y2="103.5" stroke="#f0f0f0" stroke-width="1"/>
+        <rect x="52" y="52" width="576" height="206" fill="none" stroke="#000000" stroke-width="1"/>
+        <text x="340.0" y="296" text-anchor="middle" font-size="11.5" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">도입·사용 쉬움 (0=전문가·무거움 ↔ 100=셀프 온보딩·직관적)</text>
+        <text x="18" y="155.0" text-anchor="middle" font-size="11.5" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif" transform="rotate(-90 18 155.0)">AI·자동화 확장성 (0=기초 ERP ↔ 100=AI 내재화·PLG 완성)</text>
+        <circle cx="311.2" cy="109.7" r="8" fill="#000000"/><text x="311.2" y="129.7" text-anchor="middle" font-size="12" font-weight="700" fill="#000000" font-family="Pretendard Variable, sans-serif">예스넷</text><circle cx="426.4" cy="138.5" r="6" fill="#8a8a8a"/><text x="426.4" y="157.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">이카운트</text><circle cx="293.9" cy="72.6" r="6" fill="#8a8a8a"/><text x="293.9" y="91.6" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">더존비즈온</text><circle cx="570.4" cy="68.5" r="6" fill="#8a8a8a"/><text x="570.4" y="87.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#8a8a8a" font-family="Pretendard Variable, sans-serif">채널톡 UX 기준</text><circle cx="524.3" cy="82.9" r="23" fill="rgba(255,217,0,0.28)" stroke="#000000" stroke-width="1" stroke-dasharray="3 3"/><text x="524.3" y="54.9" text-anchor="middle" font-size="11.5" font-weight="600" fill="#000000" font-family="Pretendard Variable, sans-serif">WS1: AI ERP 셀프 온보딩 허브</text><circle cx="489.8" cy="93.2" r="23" fill="rgba(255,217,0,0.28)" stroke="#000000" stroke-width="1" stroke-dasharray="3 3"/><text x="489.8" y="65.2" text-anchor="middle" font-size="11.5" font-weight="600" fill="#000000" font-family="Pretendard Variable, sans-serif">WS2: 바우처 3분 ROI·MCP 데모</text>
+      </svg>
+    </div>
+    
+      <div class="subhead">우리가 먼저 잡을 기회 제안</div>
+      <table class="ds-table">
+        <thead><tr><th style="width:140px;">Axis</th><th style="width:38%;">Crowded Space (경쟁 밀집)</th><th>Opportunity &amp; Action (공략 제안)</th></tr></thead>
+        <tbody><tr><td><strong>제품·UX</strong></td><td class='mute'>대형 올인원 ERP 대 수작업 엑셀·단순 이카운트</td><td>4개 도메인 기능을 단일 마스터 랜딩+셀프 온보딩으로 통합</td></tr><tr><td><strong>키워드·해시태그</strong></td><td class='mute'>ERP추천·이카운트 (경쟁 과열)</td><td>무입력 수발주, 대화하는 ERP(MCP), 제로엑셀 도소매</td></tr><tr><td><strong>콘텐츠·퍼널</strong></td><td class='mute'>기능 설명 블로그·단방향 영상</td><td>월 수발주 입력 시 절감시간+바우처 80% 자부담액 즉시 계산 데모 허브</td></tr></tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">06</span>
+        <span class="en">Evidence &amp; Sources</span>
+        <span class="ko">적용 근거 및 출처 상세</span>
+      </div>
+      <p class="lead-mute">이 보고서의 진단과 실행 제안이 어떤 확인 자료에서 나왔는지 항목별로 연결했습니다. 확인된 사실·실물 캡처와 현장 논의용 제안을 구분해 표기합니다.</p>
+      <table class="ds-table">
+        <thead><tr><th style="width:175px;">Area</th><th style="width:37%;">Verified Facts &amp; Figures</th><th>Application Basis &amp; Source</th></tr></thead>
+        <tbody><tr><td><strong>기업 기본·매출 현황</strong></td><td>규모·매출: 6~9명 · 매출 3.85억(+27.1%) / 소재지: 경기도 의왕시 안양판교로 82 (포일동) · 2022 창업/2024 법인 / 자문 요청: 랜딩페이지 브랜드 표현, 고객이 쉽게 이해하는 디자인, 프로그램 내 UI/UX 접근성 개선</td><td class='mute'>공식 웹사이트·쇼핑몰, 기업정보 공시(NICE·사람인 등), 의왕시 참가 명단 기준(2026-12-07). 조직 규모와 채널 상태에 맞춰 실행 우선순위를 정한 근거</td></tr><tr><td><strong>디자인 8대 기준 진단</strong></td><td>실물 화면 캡처 18장 확보, 3개 독립 AI 평가 평균 <strong>20.0점 / 40점</strong> (우선 보완: 포지셔닝, 차별화, 콘셉트 적합성, 언어 사용, 비주얼 방향, 레이아웃, 일관성)</td><td class='mute'>실제 PC·모바일·SNS 캡처(<code>04_디자인평가_증거/assets/04_예스넷/</code>)와 3모델 비교표(<code>10_AI평가/04_예스넷/99_비교/비교표.md</code>)를 대조해 화면에서 확인된 결함만 반영</td></tr><tr><td><strong>검색어·경쟁사 비교</strong></td><td>비교 대상(예스넷, 이카운트, 더존 위하고) 자동완성 네이버 20건 · 구글 27건 직접 수집</td><td class='mute'>지니어스 검색 원장(<code>mns_3brand_edges.csv</code>, 2026-12-07). 실제 고객 질문과 타사 브랜드 혼선 구간을 확인해 추천 키워드와 콘텐츠 주제로 연결</td></tr><tr><td><strong>시장 근거 · 국내 클라우드·SaaS</strong></td><td>2024년 9조 2,609억(+25.2%) / SaaS 3조 2,169억(34.7%)</td><td class='mute'>출처: 과기정통부·KDI(2026-03) (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · 중소 제조 ERP 현황</strong></td><td>도입 기술 1위(76.3%), 단 75.5%가 기초 수준 정체</td><td class='mute'>출처: 스마트제조혁신 실태조사 (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · 정부 바우처 지원</strong></td><td>NIPA 클라우드·AI 통합 바우처 최대 75~80% 지원</td><td class='mute'>출처: NIPA(nipa.kr) (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>시장 근거 · 선도사 AI 수익화</strong></td><td>더존비즈온 ONE AI로 2025 영업이익 1,277억(+45%)</td><td class='mute'>출처: 실적 공시(wowtale.net) (2026-12-07 확인). 기업 자문 요청의 시장 적합성 판정과 30·60·90일 확장 방향 설정에 직접 적용</td></tr><tr><td><strong>포지셔닝·실행안</strong></td><td>경쟁 구도 좌표, 기회 공간 제안, 30·60·90일 실행 순서</td><td class='mute'><strong>[연구자 추론]</strong> 위 공개 통계·실물 화면·검색 관찰을 종합한 현장 논의용 가설. 실제 매출 비중·마진·내부 일정은 현장 인터뷰로 최종 확정 필요</td></tr></tbody>
+      </table>
+    </section>
+
+    <footer class="colophon">
+      <span>JINIIUS SYSTEM · DESIGN FOUNDATION 02</span>
+      <span>04. 예스넷(주) · UPDATED 2026-12-07</span>
+    </footer>
+  </main>
+
+</body>
+</html>

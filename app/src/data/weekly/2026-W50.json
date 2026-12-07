@@ -1,0 +1,314 @@
+{
+  "week": "2026-W50",
+  "range": {
+    "from": "2026-12-07",
+    "to": "2026-12-13"
+  },
+  "status": "current",
+  "summary": "이번 주가 막 시작돼 아직 기록이 없다.",
+  "kpis": {
+    "activeProjects": 6,
+    "sessions": 0,
+    "newProjects": 3,
+    "filesChanged": 262
+  },
+  "daily": [
+    {
+      "date": "2026-12-07",
+      "weekday": "월",
+      "filesChanged": 262,
+      "topProjectIds": [
+        "0310",
+        "16",
+        "039",
+        "063",
+        "02",
+        "01",
+        "00"
+      ],
+      "entries": [
+        {
+          "projectId": "039",
+          "did": "[fs scan] 00_다음세션_인수인계_20261207.md · 01_조사프레임워크.md · 02_기업보고서_템플릿.md · 03_지니어스_UI_구성안.md · 00_의왕시_9개사_1차_종합분석리포트_v1.0.md 외 101건"
+        },
+        {
+          "projectId": "063",
+          "did": "[fs scan] 2026-W50.status.json · usage-project-paths.json",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 38,
+                "out": 10721,
+                "cache_read": 3014069,
+                "cache_write": 15683,
+                "messages": 16,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 38,
+              "out": 10721,
+              "cache_read": 3014069,
+              "cache_write": 15683,
+              "messages": 16
+            },
+            "costUSD": 0
+          }
+        },
+        {
+          "projectId": "16",
+          "did": "[fs scan] 01_인텐트_분석요약.md · 02_인텐트_군집분석_및_인사이트_보고서.md · build_cluster_visual_report.py · build_intent_network.py · collect_mns_style_bench.py 외 149건",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 10,
+                "out": 1466,
+                "cache_read": 1291115,
+                "cache_write": 11499,
+                "messages": 5,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 10,
+              "out": 1466,
+              "cache_read": 1291115,
+              "cache_write": 11499,
+              "messages": 5
+            },
+            "costUSD": 0
+          }
+        },
+        {
+          "projectId": "02",
+          "did": "[ai] (no file changes)",
+          "tokens": {
+            "byModel": {
+              "claude-sonnet-5-5": {
+                "in": 6,
+                "out": 5667,
+                "cache_read": 145558,
+                "cache_write": 92259,
+                "messages": 3,
+                "costUSD": 0
+              },
+              "claude-opus-5-5": {
+                "in": 718,
+                "out": 317619,
+                "cache_read": 57246100,
+                "cache_write": 2325973,
+                "messages": 318,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 724,
+              "out": 323286,
+              "cache_read": 57391658,
+              "cache_write": 2418232,
+              "messages": 321
+            },
+            "costUSD": 0
+          }
+        },
+        {
+          "projectId": "01",
+          "did": "[ai] (no file changes)",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 22,
+                "out": 7226,
+                "cache_read": 1955594,
+                "cache_write": 32664,
+                "messages": 9,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 22,
+              "out": 7226,
+              "cache_read": 1955594,
+              "cache_write": 32664,
+              "messages": 9
+            },
+            "costUSD": 0
+          }
+        },
+        {
+          "projectId": "00",
+          "did": "[ai] (no file changes)",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 72,
+                "out": 21799,
+                "cache_read": 3156725,
+                "cache_write": 561886,
+                "messages": 29,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 72,
+              "out": 21799,
+              "cache_read": 3156725,
+              "cache_write": 561886,
+              "messages": 29
+            },
+            "costUSD": 0
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "weekday": "화",
+      "filesChanged": 0,
+      "topProjectIds": []
+    },
+    {
+      "date": "2026-12-09",
+      "weekday": "수",
+      "filesChanged": 0,
+      "topProjectIds": []
+    },
+    {
+      "date": "2026-12-10",
+      "weekday": "목",
+      "filesChanged": 0,
+      "topProjectIds": []
+    },
+    {
+      "date": "2026-12-11",
+      "weekday": "금",
+      "filesChanged": 0,
+      "topProjectIds": []
+    },
+    {
+      "date": "2026-12-12",
+      "weekday": "토",
+      "filesChanged": 0,
+      "topProjectIds": []
+    },
+    {
+      "date": "2026-12-13",
+      "weekday": "일",
+      "filesChanged": 0,
+      "topProjectIds": []
+    }
+  ],
+  "projects": [
+    {
+      "id": "0310",
+      "pct": 0,
+      "filesChanged": 0,
+      "imp": 0,
+      "nextAction": "TODO"
+    },
+    {
+      "id": "039",
+      "pct": 0,
+      "filesChanged": 0,
+      "imp": 0,
+      "nextAction": "TODO"
+    },
+    {
+      "id": "16",
+      "pct": 0,
+      "filesChanged": 0,
+      "imp": 0,
+      "nextAction": "TODO"
+    },
+    {
+      "id": "04",
+      "pct": 0,
+      "filesChanged": 0,
+      "imp": 0,
+      "nextAction": "TODO"
+    },
+    {
+      "id": "15",
+      "pct": 0,
+      "filesChanged": 0,
+      "imp": 0,
+      "nextAction": "TODO"
+    },
+    {
+      "id": "11",
+      "pct": 0,
+      "filesChanged": 0,
+      "imp": 0,
+      "nextAction": "TODO"
+    },
+    {
+      "id": "03",
+      "pct": 0,
+      "filesChanged": 0,
+      "imp": 0,
+      "nextAction": "TODO"
+    }
+  ],
+  "decisions": [],
+  "newProjects": [
+    "0310",
+    "039",
+    "03"
+  ],
+  "labelChanges": [],
+  "buildAt": "2026-12-07T09:29:36.829Z",
+  "_meta": {
+    "extractedBy": "extract-week.mjs",
+    "extractedAt": "2026-12-07T09:24:03.094Z",
+    "todoFields": [
+      "summary",
+      "projects[].imp",
+      "projects[].nextAction",
+      "decisions[].description",
+      "labelChanges"
+    ]
+  },
+  "tokens": {
+    "total": {
+      "in": 866,
+      "out": 364498,
+      "cache_read": 66809161,
+      "cache_write": 3039964
+    },
+    "costUSD": 0,
+    "costKRW": 0
+  },
+  "usageCoverage": {
+    "claude": {
+      "collectedAt": "2026-12-07T09:29:39.816Z",
+      "period": {
+        "from": "2026-12-07",
+        "to": "2026-12-13"
+      },
+      "method": "message-id-max-usage",
+      "assignedMessages": 380,
+      "unassignedMessages": 74,
+      "duplicateSnapshots": 574,
+      "missingMessageIds": 0,
+      "excludedPrivate": 0,
+      "unassignedByDay": {
+        "2026-12-07": {
+          "messages": 74,
+          "in": 174,
+          "out": 45482,
+          "cache_read": 15479294,
+          "cache_write": 616500
+        }
+      },
+      "unpricedModels": [
+        "claude-sonnet-5-5",
+        "claude-opus-5-5"
+      ],
+      "costStatus": "partial-historical-prices-not-invoice",
+      "actualCostUSD": null,
+      "apiCostEstimateUSD": null,
+      "sourceStatus": "observed-partial",
+      "source": "local-claude-transcripts"
+    }
+  }
+}

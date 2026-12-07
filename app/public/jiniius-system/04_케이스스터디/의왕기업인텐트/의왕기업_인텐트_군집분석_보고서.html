@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>의왕시 디자인터칭데이 — 검색 인텐트·군집분석 시각화 보고서</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg-desk: #f0eee9; --bg: #ffffff; --fg: #000000;
+      --mute: #8a8a8a; --mute-25: #bfbfbf; --mute-10: #fafafa;
+      --line: #e6e6e6; --line-soft: #f0f0f0; --accent: #ffd900;
+      --ko: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+      --en: 'DM Sans', 'Pretendard Variable', system-ui, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+    * { box-sizing: border-box; font-style: normal !important; }
+    html, body { margin: 0; padding: 0; background: var(--bg-desk); color: var(--fg); }
+    body { font-family: var(--ko); font-size: 17px; line-height: 1.68; -webkit-font-smoothing: antialiased; padding: 28px 24px 80px; }
+
+    .desk-nav { max-width: 1140px; margin: 0 auto 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .desk-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+    .desk-links a { font-size: 14.5px; color: var(--mute); text-decoration: none; }
+    .desk-links a:hover { color: var(--fg); }
+    .print-btn { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; padding: 8px 15px; border: 1px solid var(--fg); background: var(--bg); color: var(--fg); cursor: pointer; }
+    .print-btn:hover { background: var(--fg); color: var(--bg); }
+
+    .page { max-width: 1140px; margin: 0 auto; background: var(--bg); border: 1px solid var(--line); }
+    .running-head { padding: 28px 68px 0; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--mute); text-transform: uppercase; }
+    .masthead { padding: 68px 68px 52px; }
+    h1 { margin: 0 0 12px; font-size: 44px; font-weight: 400; letter-spacing: -0.025em; line-height: 1.15; }
+    .sub { margin: 0; font-size: 18px; color: var(--fg); max-width: 64ch; }
+    .hl { background-image: linear-gradient(transparent 56%, rgba(255,217,0,0.72) 56%, rgba(255,217,0,0.72) 92%, transparent 92%); padding-inline: 0.06em; }
+    .rule { height: 1px; background: var(--line); margin: 0 68px; border: 0; }
+    .sec { padding: 60px 68px; }
+    .sec-label { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+    .sec-label .num { font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: 0.08em; }
+    .sec-label .en { font-family: var(--en); font-size: 14px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+    .sec-label .ko { font-size: 15px; color: var(--mute); }
+    .mono { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--mute); text-transform: uppercase; }
+    .lead-mute { font-size: 15.5px; color: var(--mute); margin: 0 0 28px; max-width: 68ch; }
+    a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--line); }
+    a:hover { border-bottom-color: var(--fg); }
+
+    /* KPI row */
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding-bottom: 28px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
+    .kpi-v { font-family: var(--en); font-size: 38px; font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 6px; }
+    .kpi-v span { font-size: 16px; color: var(--mute); }
+    .kpi-s { font-size: 14.5px; color: var(--mute); margin-top: 6px; line-height: 1.48; }
+
+    /* Stacked composition bar */
+    .stack-bar { display: flex; height: 24px; width: 100%; border: 1px solid var(--fg); overflow: hidden; margin: 10px 0 14px; }
+    .stack-legend { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14.5px; margin-bottom: 36px; }
+    .leg-item { display: inline-flex; align-items: center; gap: 7px; }
+    .leg-sw { width: 10px; height: 10px; border: 1px solid var(--fg); display: inline-block; }
+
+    /* Diagram 1: 7-cluster horizontal bars */
+    .bar-chart { display: flex; flex-direction: column; gap: 14px; }
+    .bar-row { display: grid; grid-template-columns: 48px 255px 1fr 124px 86px; gap: 14px; align-items: center; padding: 6px 0; }
+    .bar-code { font-family: var(--mono); font-size: 12.5px; font-weight: 600; }
+    .bar-name { font-size: 15.5px; }
+    .bar-track { height: 18px; background: #f2f2f2; width: 100%; }
+    .bar-fill { height: 100%; background: var(--fg); }
+    .bar-fill.is-top { background: var(--accent); border: 1px solid var(--fg); }
+    .bar-fill.is-mid { background: #333333; }
+    .bar-fill.is-low { background: #8a8a8a; }
+    .bar-fill.is-null { background: #bfbfbf; }
+    .bar-num { font-family: var(--en); font-size: 15px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .bar-eng { font-family: var(--mono); font-size: 11px; color: var(--mute); text-align: right; }
+    .bar-eng.kr-only { color: var(--fg); font-weight: 700; }
+
+    /* Diagram 2: Diverging NAVER vs Google KR chart */
+    .eng-head { display: grid; grid-template-columns: 205px 1fr 125px 1fr; gap: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--fg); margin-bottom: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--mute); }
+    .eng-row { display: grid; grid-template-columns: 205px 1fr 125px 1fr; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+    .eng-name { font-size: 15px; }
+    .eng-left { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+    .eng-right { display: flex; align-items: center; justify-content: flex-start; gap: 10px; }
+    .eng-track-l { flex: 1; height: 16px; background: #f4f4f4; display: flex; justify-content: flex-end; }
+    .eng-track-r { flex: 1; height: 16px; background: #f4f4f4; display: flex; justify-content: flex-start; }
+    .eng-fill-nv { height: 100%; background: #000000; }
+    .eng-fill-kr { height: 100%; background: #8a8a8a; }
+    .eng-val { font-family: var(--en); font-size: 14px; font-weight: 600; width: 24px; text-align: center; font-variant-numeric: tabular-nums; }
+    .eng-mid { font-size: 13px; color: var(--mute); text-align: center; white-space: nowrap; }
+
+    /* Diagram 3: Heatmap Matrix */
+    table.hm { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+    table.hm th { font-family: var(--mono); font-size: 11.5px; color: var(--mute); padding: 0 8px 12px; border-bottom: 1px solid var(--fg); text-align: center; }
+    table.hm th:first-child { text-align: left; padding-left: 0; }
+    table.hm td { padding: 13px 8px; border-bottom: 1px solid var(--line); text-align: center; }
+    table.hm td.hm-corp { text-align: left; padding-left: 0; font-size: 15px; width: 215px; }
+    .hm-0 { color: #d0d0d0; background: #ffffff; }
+    .hm-lo { background: #f2f2f2; color: #000000; font-weight: 500; }
+    .hm-mid { background: #555555; color: #ffffff; font-weight: 600; }
+    .hm-hi { background: #000000; color: #ffffff; font-weight: 700; }
+    .hm-warn { background: var(--accent); color: #000000; font-weight: 700; border: 1px solid #000000 !important; }
+
+    /* Diagram 4: 4 Visual Insight Diagram Cards */
+    .ins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .ins-card { border: 1px solid var(--line); padding: 24px 26px; background: var(--bg); display: flex; flex-direction: column; gap: 14px; }
+    .ins-card.is-warn { border-color: var(--fg); }
+    .ins-num { font-family: var(--mono); font-size: 11.5px; color: var(--mute); }
+    .ins-title { font-size: 18.5px; font-weight: 600; margin: 0; line-height: 1.38; }
+    .ins-chain { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 12px 14px; background: var(--mute-10); border: 1px solid var(--line); font-size: 14px; }
+    .ins-node { padding: 3px 9px; border: 1px solid var(--fg); background: var(--bg); font-weight: 500; }
+    .ins-node.hl-node { background: var(--accent); }
+    .ins-body { font-size: 15px; line-height: 1.65; color: #2b2b2b; margin: 0; }
+    .ins-q { font-size: 13.5px; color: var(--mute); border-top: 1px solid var(--line-soft); padding-top: 10px; }
+
+    /* Diagram 5: MNS 3-Brand Visual Cards */
+    .mns-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .mns-card { border: 1px solid var(--line); padding: 22px 24px; background: var(--bg); }
+    .mns-card-top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--fg); padding-bottom: 10px; margin-bottom: 16px; }
+    .mns-card-top h3 { margin: 0; font-size: 18px; font-weight: 600; }
+    .mns-link { font-family: var(--mono); font-size: 12px; color: var(--fg); }
+    .mns-brand { padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+    .mns-brand:last-child { border-bottom: none; padding-bottom: 0; }
+    .mns-brand.is-self-row { background: var(--mute-10); margin: 0 -10px; padding: 10px; border-left: 2px solid var(--fg); }
+    .mns-bhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14.5px; margin-bottom: 6px; }
+    .mns-cnt { font-size: 13.5px; color: var(--mute); font-variant-numeric: tabular-nums; }
+    .mns-tag { font-family: var(--mono); font-size: 10.5px; padding: 1px 6px; border: 1px solid var(--line); color: var(--mute); margin-right: 4px; }
+    .mns-tag.mns-self { border-color: var(--fg); color: var(--fg); background: var(--accent); font-weight: 600; }
+    .mns-bar-track { height: 12px; background: #f0f0f0; display: flex; width: 100%; margin-bottom: 8px; }
+    .mns-bar-nv { height: 100%; background: #000000; }
+    .mns-bar-kr { height: 100%; background: #999999; }
+    .mns-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .kw-chip { font-size: 12.5px; color: #3a3a3a; background: #ffffff; border: 1px solid var(--line); padding: 2px 8px; }
+
+    /* Diagram 6: Flow Diagram */
+    .flow-list { display: flex; flex-direction: column; gap: 14px; }
+    .flow-row { display: grid; grid-template-columns: 165px 1fr 22px 1fr 22px 1.15fr; gap: 10px; align-items: stretch; }
+    .flow-corp { display: flex; align-items: center; font-size: 15px; }
+    .flow-box { border: 1px solid var(--line); padding: 12px 14px; font-size: 14.5px; line-height: 1.52; background: var(--bg); }
+    .flow-box.flow-act { border-color: var(--fg); background: var(--mute-10); }
+    .flow-k { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--mute); margin-bottom: 4px; }
+    .flow-arrow { display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 16px; color: var(--mute); }
+
+    .colophon { padding: 32px 68px 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--mute); }
+
+    @media (max-width: 900px) {
+      .running-head, .masthead, .sec, .colophon { padding-left: 24px; padding-right: 24px; }
+      .rule { margin: 0 24px; }
+      h1 { font-size: 30px; }
+      .kpi-row, .ins-grid, .mns-grid { grid-template-columns: 1fr; }
+      .eng-head, .eng-row { grid-template-columns: 1fr; gap: 6px; }
+      .bar-row { grid-template-columns: 44px 1fr 100px; }
+      .bar-track, .bar-eng { grid-column: 2 / -1; }
+      .flow-row { grid-template-columns: 1fr; }
+      .flow-arrow { transform: rotate(90deg); height: 18px; }
+    }
+    @media print { body { background:#fff; padding:0; } .desk-nav { display:none; } .page { border:none; } }
+  </style>
+</head>
+<body>
+  <nav class="desk-nav">
+    <div class="desk-links">
+      <a href="../../../index.html">← 지니어스 홈</a>
+      <a href="../../../02_기업리서치/01_디자인터칭데이_9개사/index.html">10개사 대시보드</a>
+      <a href="의왕기업_키워드_관계망.html">키워드 관계망 (인터랙티브)</a>
+      <a href="../../../02_기업리서치/01_디자인터칭데이_9개사/04_디자인평가_증거/gallery.html">실물 캡처 모음</a>
+    </div>
+    <button class="print-btn" onclick="window.print()">PRINT / PDF</button>
+  </nav>
+
+  <main class="page">
+    <div class="running-head">
+      <span>JINIIUS — VISUAL INTENT &amp; CLUSTER REPORT</span>
+      <span>CASE 08 · 2026.12</span>
+      <span>DESIGN FOUNDATION 02</span>
+    </div>
+
+    <header class="masthead">
+      <h1>의왕시 디자인터칭데이 검색 인텐트 시각화 보고서</h1>
+      <p class="sub">텍스트 표 대신 <span class="hl">7대 군집 차트 · 엔진 분리 · 기업×군집 히트맵 · MNS 3브랜드 비교 · 수정 플로우</span> 다이어그램으로 한눈에 파악하도록 재구성하였다.</p>
+    </header>
+
+    <hr class="rule">
+
+    <!-- 01. 7대 군집 구조 -->
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">01</span>
+        <span class="en">Cluster Overview</span>
+        <span class="ko">7대 인텐트 군집 구조 (N = 159 연결)</span>
+      </div>
+
+      <div class="kpi-row">
+        <div>
+          <div class="mono">TOTAL OBSERVED EDGES</div>
+          <div class="kpi-v">159 <span>건</span></div>
+          <div class="kpi-s">고유 키워드 127개 · 네이버 97건(61.0%) · 구글 62건(39.0%)</div>
+        </div>
+        <div>
+          <div class="mono">LARGEST CLUSTER · C06</div>
+          <div class="kpi-v"><span class="hl" style="color:#000;font-size:38px;">23.9%</span> <span>(38건)</span></div>
+          <div class="kpi-s">동명이어·타사 브랜드 오염이 단일 최대 비중</div>
+        </div>
+        <div>
+          <div class="mono">GOOGLE-ONLY CLUSTER · C03</div>
+          <div class="kpi-v">100% <span>(11건)</span></div>
+          <div class="kpi-s">B2B 연동·기술 통합 의도는 구글(KR)에서만 관측</div>
+        </div>
+      </div>
+
+      <div class="mono">INTENT COMPOSITION · 159개 검색 연결의 3대 성격 비중</div>
+      <div class="stack-bar">
+        <div style="width:39.0%;background:#000000;"></div>
+        <div style="width:35.8%;background:#8a8a8a;"></div>
+        <div style="width:23.9%;background:#ffd900;"></div>
+        <div style="width:1.3%;background:#e5e5e5;"></div>
+      </div>
+      <div class="stack-legend">
+        <span class="leg-item"><span class="leg-sw" style="background:#000000;"></span><strong>제품·실사용·구매</strong> 62건 (39.0%)</span>
+        <span class="leg-item"><span class="leg-sw" style="background:#8a8a8a;"></span><strong>공간·실체·B2B도입</strong> 57건 (35.8%)</span>
+        <span class="leg-item"><span class="leg-sw" style="background:#ffd900;"></span><strong>타사·동명이어 오염</strong> 38건 (23.9%)</span>
+        <span class="leg-item"><span class="leg-sw" style="background:#e5e5e5;"></span>미분류 2건 (1.3%)</span>
+      </div>
+
+      <div class="bar-chart">
+        <div class="bar-row"><div class="bar-code">C06</div><div class="bar-name"><strong>동명이어·타사 브랜드 오염</strong></div><div class="bar-track"><div class="bar-fill is-top" style="width:100.0%;"></div></div><div class="bar-num"><strong>38건</strong> · 23.9%</div><div class="bar-eng">NAVER·KR</div></div>
+        <div class="bar-row"><div class="bar-code">C07</div><div class="bar-name">제품 라인업·품목 탐색</div><div class="bar-track"><div class="bar-fill" style="width:81.6%;"></div></div><div class="bar-num"><strong>31건</strong> · 19.5%</div><div class="bar-eng">NAVER·KR</div></div>
+        <div class="bar-row"><div class="bar-code">C04</div><div class="bar-name">오프라인 방문·공간·편의</div><div class="bar-track"><div class="bar-fill is-mid" style="width:73.7%;"></div></div><div class="bar-num"><strong>28건</strong> · 17.6%</div><div class="bar-eng">NAVER·KR</div></div>
+        <div class="bar-row"><div class="bar-code">C01</div><div class="bar-name">섭취·사용·레시피 (실사용)</div><div class="bar-track"><div class="bar-fill is-mid" style="width:47.4%;"></div></div><div class="bar-num"><strong>18건</strong> · 11.3%</div><div class="bar-eng">NAVER·KR</div></div>
+        <div class="bar-row"><div class="bar-code">C05</div><div class="bar-name">브랜드·기업 실체·이슈</div><div class="bar-track"><div class="bar-fill is-mid" style="width:47.4%;"></div></div><div class="bar-num"><strong>18건</strong> · 11.3%</div><div class="bar-eng">NAVER·KR</div></div>
+        <div class="bar-row"><div class="bar-code">C02</div><div class="bar-name">가격·중량·구매 조건</div><div class="bar-track"><div class="bar-fill is-low" style="width:34.2%;"></div></div><div class="bar-num"><strong>13건</strong> · 8.2%</div><div class="bar-eng">NAVER·KR</div></div>
+        <div class="bar-row"><div class="bar-code">C03</div><div class="bar-name">B2B 연동·기술 통합</div><div class="bar-track"><div class="bar-fill is-low" style="width:28.9%;"></div></div><div class="bar-num"><strong>11건</strong> · 6.9%</div><div class="bar-eng kr-only">KR ONLY</div></div>
+        <div class="bar-row"><div class="bar-code">C99</div><div class="bar-name" style="color:var(--mute);">미분류 (추정 금지 보존)</div><div class="bar-track"><div class="bar-fill is-null" style="width:5.3%;"></div></div><div class="bar-num" style="color:var(--mute);">2건 · 1.3%</div><div class="bar-eng">KR</div></div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 02. 엔진 분리 다이어그램 -->
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">02</span>
+        <span class="en">Engine Split Diagram</span>
+        <span class="ko">네이버 vs 구글 기업별 검색 편중 비교</span>
+      </div>
+      <p class="lead-mute">왼쪽(검정)은 네이버 자동완성, 오른쪽(회색)은 구글(KR) 자동완성 수집 건수다. B2C 식품·음료는 네이버 비중이 높고, B2B 소프트웨어·장비는 구글 비중이 높게 갈라졌다.</p>
+      <div class="eng-head">
+        <div>COMPANY</div>
+        <div style="text-align:right;">← NAVER (B2C 실사용·구매)</div>
+        <div style="text-align:center;">PATTERN</div>
+        <div>GOOGLE KR (B2B·이슈·오염) →</div>
+      </div>
+      
+      <div class="eng-row">
+        <div class="eng-name"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/01_경신바이오_통합브리핑.html"><strong>01. (주)경신바이오</strong></a></div>
+        <div class="eng-left">
+          <span class="eng-val">25</span>
+          <div class="eng-track-l"><div class="eng-fill-nv" style="width:86.2%;"></div></div>
+        </div>
+        <div class="eng-mid">B2C 네이버 집중</div>
+        <div class="eng-right">
+          <div class="eng-track-r"><div class="eng-fill-kr" style="width:27.6%;"></div></div>
+          <span class="eng-val">8</span>
+        </div>
+      </div>
+    
+      <div class="eng-row">
+        <div class="eng-name"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/02_지비오_통합브리핑.html"><strong>02. (주)지비오 (차미돈)</strong></a></div>
+        <div class="eng-left">
+          <span class="eng-val">29</span>
+          <div class="eng-track-l"><div class="eng-fill-nv" style="width:100.0%;"></div></div>
+        </div>
+        <div class="eng-mid">B2C 네이버 집중</div>
+        <div class="eng-right">
+          <div class="eng-track-r"><div class="eng-fill-kr" style="width:37.9%;"></div></div>
+          <span class="eng-val">11</span>
+        </div>
+      </div>
+    
+      <div class="eng-row">
+        <div class="eng-name"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/04_예스넷_통합브리핑.html"><strong>04. (주)예스넷</strong></a></div>
+        <div class="eng-left">
+          <span class="eng-val">2</span>
+          <div class="eng-track-l"><div class="eng-fill-nv" style="width:6.9%;"></div></div>
+        </div>
+        <div class="eng-mid">B2B 구글 집중</div>
+        <div class="eng-right">
+          <div class="eng-track-r"><div class="eng-fill-kr" style="width:37.9%;"></div></div>
+          <span class="eng-val">11</span>
+        </div>
+      </div>
+    
+      <div class="eng-row">
+        <div class="eng-name"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/05_에버티_통합브리핑.html"><strong>05. 에버티</strong></a></div>
+        <div class="eng-left">
+          <span class="eng-val">21</span>
+          <div class="eng-track-l"><div class="eng-fill-nv" style="width:72.4%;"></div></div>
+        </div>
+        <div class="eng-mid">양대 엔진 균형</div>
+        <div class="eng-right">
+          <div class="eng-track-r"><div class="eng-fill-kr" style="width:58.6%;"></div></div>
+          <span class="eng-val">17</span>
+        </div>
+      </div>
+    
+      <div class="eng-row">
+        <div class="eng-name"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/06_단디메카_통합브리핑.html"><strong>06. (주)단디메카</strong></a></div>
+        <div class="eng-left">
+          <span class="eng-val">2</span>
+          <div class="eng-track-l"><div class="eng-fill-nv" style="width:6.9%;"></div></div>
+        </div>
+        <div class="eng-mid">양대 엔진 균형</div>
+        <div class="eng-right">
+          <div class="eng-track-r"><div class="eng-fill-kr" style="width:13.8%;"></div></div>
+          <span class="eng-val">4</span>
+        </div>
+      </div>
+    
+      <div class="eng-row">
+        <div class="eng-name"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/08_하나푸드_통합브리핑.html"><strong>08. (주)하나푸드 (르디투어)</strong></a></div>
+        <div class="eng-left">
+          <span class="eng-val">18</span>
+          <div class="eng-track-l"><div class="eng-fill-nv" style="width:62.1%;"></div></div>
+        </div>
+        <div class="eng-mid">양대 엔진 균형</div>
+        <div class="eng-right">
+          <div class="eng-track-r"><div class="eng-fill-kr" style="width:37.9%;"></div></div>
+          <span class="eng-val">11</span>
+        </div>
+      </div>
+    
+      <div class="eng-row">
+        <div class="eng-name"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/10_모든테크_통합브리핑.html"><strong>10. (주)모든테크</strong></a></div>
+        <div class="eng-left">
+          <span class="eng-val">1</span>
+          <div class="eng-track-l"><div class="eng-fill-nv" style="width:3.4%;"></div></div>
+        </div>
+        <div class="eng-mid">양대 엔진 균형</div>
+        <div class="eng-right">
+          <div class="eng-track-r"><div class="eng-fill-kr" style="width:6.9%;"></div></div>
+          <span class="eng-val">2</span>
+        </div>
+      </div>
+    
+    </section>
+
+    <hr class="rule">
+
+    <!-- 03. 기업 x 군집 히트맵 매트릭스 -->
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">03</span>
+        <span class="en">Company × Cluster Matrix</span>
+        <span class="ko">기업별 7대 인텐트 분포 히트맵</span>
+      </div>
+      <p class="lead-mute">각 기업에 어떤 검색 의도가 몰려 있고 어디가 비어 있는지 한눈에 보는 매트릭스다. 노란 칸은 동명이어·타사 오염(C06) 방어가 필요한 지점이며, 점(·)은 미관측 구간이다.</p>
+      <table class="hm">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>C06<br>오염·간섭</th><th>C07<br>품목·제품</th><th>C04<br>공간·방문</th><th>C01<br>실사용·효능</th><th>C05<br>실체·이슈</th><th>C02<br>가격·중량</th><th>C03<br>B2B 연동</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="hm-corp"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/01_경신바이오_통합브리핑.html"><strong>01. (주)경신바이오</strong></a></td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-hi">15</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-hi">14</td><td class="hm-cell hm-mid">3</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td></tr><tr><td class="hm-corp"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/02_지비오_통합브리핑.html"><strong>02. (주)지비오 (차미돈)</strong></a></td><td class="hm-cell hm-warn">20</td><td class="hm-cell hm-mid">7</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-lo">2</td><td class="hm-cell hm-hi">11</td><td class="hm-cell hm-0">·</td></tr><tr><td class="hm-corp"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/04_예스넷_통합브리핑.html"><strong>04. (주)예스넷</strong></a></td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-lo">1</td><td class="hm-cell hm-lo">1</td><td class="hm-cell hm-hi">11</td></tr><tr><td class="hm-corp"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/05_에버티_통합브리핑.html"><strong>05. 에버티</strong></a></td><td class="hm-cell hm-warn">18</td><td class="hm-cell hm-hi">11</td><td class="hm-cell hm-lo">2</td><td class="hm-cell hm-mid">3</td><td class="hm-cell hm-lo">1</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td></tr><tr><td class="hm-corp"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/06_단디메카_통합브리핑.html"><strong>06. (주)단디메카</strong></a></td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-mid">5</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td></tr><tr><td class="hm-corp"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/08_하나푸드_통합브리핑.html"><strong>08. (주)하나푸드 (르디투어)</strong></a></td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-hi">26</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-lo">2</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td></tr><tr><td class="hm-corp"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/10_모든테크_통합브리핑.html"><strong>10. (주)모든테크</strong></a></td><td class="hm-cell hm-warn">1</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td><td class="hm-cell hm-0">·</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 04. 4대 핵심 인사이트 시각 다이어그램 -->
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">04</span>
+        <span class="en">Key Insight Diagrams</span>
+        <span class="ko">관찰된 핵심 패턴 4가지 시각화</span>
+      </div>
+      <div class="ins-grid">
+        <article class="ins-card is-warn">
+          <div class="ins-num">PATTERN 01 · BRAND INTERFERENCE (23.9%)</div>
+          <h3 class="ins-title">단독 상호 검색이 타사·동명이어에 가려짐</h3>
+          <div class="ins-chain">
+            <span class="ins-node">에버티</span> → <span class="ins-node hl-node">에버티스 임플란트</span>
+            <span class="ins-node">보성녹돈</span> → <span class="ins-node hl-node">울산 식당·버거</span>
+            <span class="ins-node">모든테크</span> → <span class="ins-node hl-node">부산 자동차설비</span>
+          </div>
+          <p class="ins-body">단독 상호로만 SEO를 운영하면 타사 트래픽과 섞인다. <strong>에버티 밀크티</strong>, <strong>차미돈 한돈 소분</strong>, <strong>의왕 모든테크 디스플레이 목업</strong>처럼 품목·지역 결합어로 방어선을 세울 필요가 있다.</p>
+          <div class="ins-q">현장 확인: GA4·서치어드바이저에서 오염 키워드 유입·이탈 비중 점검</div>
+        </article>
+
+        <article class="ins-card">
+          <div class="ins-num">PATTERN 02 · B2C PRACTICAL INTENT (19.5%)</div>
+          <h3 class="ins-title">소비자는 먹는 법·안전·중량·가격을 먼저 묻는다</h3>
+          <div class="ins-chain">
+            <span class="ins-node">꽃송이버섯</span> → <span class="ins-node">식후·부작용·간</span>
+            <span class="ins-node">밀크티</span> → <span class="ins-node">냉침·카페인</span>
+            <span class="ins-node">한돈선물</span> → <span class="ins-node">1~3kg·10만원</span>
+          </div>
+          <p class="ins-body">결제 직전 검색창에는 철학 대신 실용 조건이 뜬다. 상세페이지 상단에 <strong>섭취·조리법, 안전 기준, 중량별 가격표</strong> 3줄 요약을 먼저 배치할 여지가 있다.</p>
+          <div class="ins-q">현장 확인: 상단 요약 모듈 배치 전후 상세→장바구니 전환율 비교</div>
+        </article>
+
+        <article class="ins-card">
+          <div class="ins-num">PATTERN 03 · B2B GOOGLE-ONLY (100%)</div>
+          <h3 class="ins-title">B2B 기술 연동 수요는 구글(KR)에서만 관측됨</h3>
+          <div class="ins-chain">
+            <span class="ins-node">이카운트 연동</span> → <span class="ins-node">네이버 0건</span> / <span class="ins-node hl-node">구글 11건 (API·사방넷·카페24)</span>
+          </div>
+          <p class="ins-body">실무자는 연동 오류나 엑셀 자동화 해법을 구글에서 툴 조합명으로 찾는다. 네이버 블로그 편중에서 벗어나 구글 SEO용 단일 연동 랜딩 페이지로 연결할 필요가 있다.</p>
+          <div class="ins-q">현장 확인: 유료 고객 최초 유입 채널(네이버 vs 구글 vs 유튜브) 비중</div>
+        </article>
+
+        <article class="ins-card">
+          <div class="ins-num">PATTERN 04 · HIDDEN B2B LEVERAGE</div>
+          <h3 class="ins-title">오프라인 공간과 기업 이슈가 B2B 신뢰 지렛대</h3>
+          <div class="ins-chain">
+            <span class="ins-node">하나푸드 B2B 0건</span> → <span class="ins-node hl-node">르디투어 29건</span>
+            <span class="ins-node">단디메카</span> → <span class="ins-node">씨젠·매출 즉시 노출</span>
+          </div>
+          <p class="ins-body">시장이 이미 자발적으로 검색하는 자산이다. NDA 허용 범위 안에서 직영 카페 검증력과 씨젠 편입 이력을 B2B 홈페이지·제안서 첫 화면에 연결할 수 있다.</p>
+          <div class="ins-q">현장 확인: 하나푸드·단디메카 대외 공개 가능 범위(NDA) 확정</div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 05. MNS 3-Brand Visual Comparison -->
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">05</span>
+        <span class="en">MNS 3-Brand Visual Comparison</span>
+        <span class="ko">자사 vs 경쟁사(3브랜드) 자동완성 시각 비교</span>
+      </div>
+      <p class="lead-mute">각 기업별로 자사(노랑 태그)와 경쟁사 2곳의 자동완성 수집량(검정=네이버, 회색=구글)과 핵심 검색어 주제를 나란히 비교하였다.</p>
+      <div class="mns-grid">
+        
+      <article class="mns-card">
+        <div class="mns-card-top">
+          <h3>01. (주)경신바이오</h3>
+          <a class="mns-link" href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/01_경신바이오_통합브리핑.html">종합 보고서 ↗</a>
+        </div>
+        
+          <div class="mns-brand is-self-row">
+            <div class="mns-bhead">
+              <div><span class="mns-tag mns-self">자사</span> <strong>경신바이오</strong></div>
+              <div class="mns-cnt">총 <strong>16건</strong> (네이버 12 · 구글 4)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:66.7%;" title="NAVER 12건"></div>
+              <div class="mns-bar-kr" style="width:22.2%;" title="Google KR 4건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>품목·제품</strong> 경신바이오 효소, 경신바이오 꽃송이 버섯</span><span class="kw-chip"><strong>사용·효능</strong> 발효꽃송이버섯 먹는법, 발효 꽃송이버섯 효소 식후</span></div>
+          </div>
+        
+          <div class="mns-brand ">
+            <div class="mns-bhead">
+              <div><span class="mns-tag">경쟁사</span> <strong>정관장 에브리타임</strong></div>
+              <div class="mns-cnt">총 <strong>18건</strong> (네이버 9 · 구글 9)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:50.0%;" title="NAVER 9건"></div>
+              <div class="mns-bar-kr" style="width:50.0%;" title="Google KR 9건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>미분류</strong> 정관장 에브리타임 샷, 정관장 에브리타임 오리지널</span><span class="kw-chip"><strong>가격·구매</strong> 정관장 에브리타임 30포 가격, 정관장 에브리타임 가격</span></div>
+          </div>
+        
+          <div class="mns-brand ">
+            <div class="mns-bhead">
+              <div><span class="mns-tag">경쟁사</span> <strong>카무트 효소</strong></div>
+              <div class="mns-cnt">총 <strong>18건</strong> (네이버 9 · 구글 9)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:50.0%;" title="NAVER 9건"></div>
+              <div class="mns-bar-kr" style="width:50.0%;" title="Google KR 9건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>품목·제품</strong> 카무트 효소 효과, 골드 카무트 효소</span><span class="kw-chip"><strong>사용·효능</strong> 카무트 효소 효능, 카무트 효소 부작용</span></div>
+          </div>
+        
+      </article>
+    
+      <article class="mns-card">
+        <div class="mns-card-top">
+          <h3>02. (주)지비오 (차미돈)</h3>
+          <a class="mns-link" href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/02_지비오_통합브리핑.html">종합 보고서 ↗</a>
+        </div>
+        
+          <div class="mns-brand is-self-row">
+            <div class="mns-bhead">
+              <div><span class="mns-tag mns-self">자사</span> <strong>차미돈</strong></div>
+              <div class="mns-cnt">총 <strong>3건</strong> (네이버 3 · 구글 0)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:16.7%;" title="NAVER 3건"></div>
+              <div class="mns-bar-kr" style="width:0.0%;" title="Google KR 0건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>이슈·신뢰</strong> 차미돈 뜻, 차미돈 매출액</span><span class="kw-chip"><strong>가격·구매</strong> 차미돈삽겹살가격</span></div>
+          </div>
+        
+          <div class="mns-brand is-self-row">
+            <div class="mns-bhead">
+              <div><span class="mns-tag mns-self">자사</span> <strong>차미돈(보성녹돈)</strong></div>
+              <div class="mns-cnt">총 <strong>18건</strong> (네이버 9 · 구글 9)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:50.0%;" title="NAVER 9건"></div>
+              <div class="mns-bar-kr" style="width:50.0%;" title="Google KR 9건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>오염</strong> 울산 보성녹돈, 무거동 보성녹돈</span><span class="kw-chip"><strong>미분류</strong> 보성녹돈참숯구이, 보성녹돈 오겹살</span></div>
+          </div>
+        
+          <div class="mns-brand ">
+            <div class="mns-bhead">
+              <div><span class="mns-tag">경쟁사</span> <strong>정육각</strong></div>
+              <div class="mns-cnt">총 <strong>18건</strong> (네이버 9 · 구글 9)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:50.0%;" title="NAVER 9건"></div>
+              <div class="mns-bar-kr" style="width:50.0%;" title="Google KR 9건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>미분류</strong> 정육각형 넓이, 정육각형</span><span class="kw-chip"><strong>이슈·신뢰</strong> 정육각 파산</span></div>
+          </div>
+        
+          <div class="mns-brand ">
+            <div class="mns-bhead">
+              <div><span class="mns-tag">경쟁사</span> <strong>설로인</strong></div>
+              <div class="mns-cnt">총 <strong>18건</strong> (네이버 9 · 구글 9)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:50.0%;" title="NAVER 9건"></div>
+              <div class="mns-bar-kr" style="width:50.0%;" title="Google KR 9건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>미분류</strong> 설로인 부위, 설로인 불고기</span><span class="kw-chip"><strong>이슈·신뢰</strong> 설로인 뜻, 설로인 디시</span></div>
+          </div>
+        
+      </article>
+    
+      <article class="mns-card">
+        <div class="mns-card-top">
+          <h3>04. (주)예스넷</h3>
+          <a class="mns-link" href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/04_예스넷_통합브리핑.html">종합 보고서 ↗</a>
+        </div>
+        
+          <div class="mns-brand is-self-row">
+            <div class="mns-bhead">
+              <div><span class="mns-tag mns-self">자사</span> <strong>예스넷</strong></div>
+              <div class="mns-cnt">총 <strong>11건</strong> (네이버 2 · 구글 9)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:11.1%;" title="NAVER 2건"></div>
+              <div class="mns-bar-kr" style="width:50.0%;" title="Google KR 9건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>B2B·기술</strong> 이카운트 api 연동, 엑셀 이카운트 연동</span><span class="kw-chip"><strong>이슈·신뢰</strong> 큐넥터뜻</span></div>
+          </div>
+        
+          <div class="mns-brand ">
+            <div class="mns-bhead">
+              <div><span class="mns-tag">경쟁사</span> <strong>이카운트</strong></div>
+              <div class="mns-cnt">총 <strong>18건</strong> (네이버 9 · 구글 9)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:50.0%;" title="NAVER 9건"></div>
+              <div class="mns-bar-kr" style="width:50.0%;" title="Google KR 9건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>미분류</strong> 이카운트 웹메일, 이카운트 사용법</span><span class="kw-chip"><strong>B2B·기술</strong> 이카운트 로그인, 이카운트 erp</span></div>
+          </div>
+        
+          <div class="mns-brand ">
+            <div class="mns-bhead">
+              <div><span class="mns-tag">경쟁사</span> <strong>더존 위하고</strong></div>
+              <div class="mns-cnt">총 <strong>18건</strong> (네이버 9 · 구글 9)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:50.0%;" title="NAVER 9건"></div>
+              <div class="mns-bar-kr" style="width:50.0%;" title="Google KR 9건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>미분류</strong> 더존 위하고, 위하고t</span><span class="kw-chip"><strong>B2B·기술</strong> 위하고 고객센터, 위하고 로그인</span></div>
+          </div>
+        
+      </article>
+    
+      <article class="mns-card">
+        <div class="mns-card-top">
+          <h3>05. 에버티</h3>
+          <a class="mns-link" href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/05_에버티_통합브리핑.html">종합 보고서 ↗</a>
+        </div>
+        
+          <div class="mns-brand is-self-row">
+            <div class="mns-bhead">
+              <div><span class="mns-tag mns-self">자사</span> <strong>에버티</strong></div>
+              <div class="mns-cnt">총 <strong>22건</strong> (네이버 11 · 구글 11)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:50.0%;" title="NAVER 11건"></div>
+              <div class="mns-bar-kr" style="width:50.0%;" title="Google KR 11건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>오염</strong> 에버티스, 에버틴</span><span class="kw-chip"><strong>품목·제품</strong> 에버티 밀크티, 에버티 홍차</span></div>
+          </div>
+        
+          <div class="mns-brand ">
+            <div class="mns-bhead">
+              <div><span class="mns-tag">경쟁사</span> <strong>오설록</strong></div>
+              <div class="mns-cnt">총 <strong>18건</strong> (네이버 9 · 구글 9)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:40.9%;" title="NAVER 9건"></div>
+              <div class="mns-bar-kr" style="width:40.9%;" title="Google KR 9건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>미분류</strong> 오설록 티, 오설록 달빛걷기</span><span class="kw-chip"><strong>매장·방문</strong> 오설록 티뮤지엄, 오설록 제주</span></div>
+          </div>
+        
+          <div class="mns-brand ">
+            <div class="mns-bhead">
+              <div><span class="mns-tag">경쟁사</span> <strong>알디프</strong></div>
+              <div class="mns-cnt">총 <strong>18건</strong> (네이버 9 · 구글 9)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:40.9%;" title="NAVER 9건"></div>
+              <div class="mns-bar-kr" style="width:40.9%;" title="Google KR 9건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>미분류</strong> 알디프 티, 알디플러스</span><span class="kw-chip"><strong>매장·방문</strong> 알디프 매장</span></div>
+          </div>
+        
+      </article>
+    
+      <article class="mns-card">
+        <div class="mns-card-top">
+          <h3>06. (주)단디메카</h3>
+          <a class="mns-link" href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/06_단디메카_통합브리핑.html">종합 보고서 ↗</a>
+        </div>
+        
+          <div class="mns-brand is-self-row">
+            <div class="mns-bhead">
+              <div><span class="mns-tag mns-self">자사</span> <strong>단디메카</strong></div>
+              <div class="mns-cnt">총 <strong>6건</strong> (네이버 2 · 구글 4)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:11.1%;" title="NAVER 2건"></div>
+              <div class="mns-bar-kr" style="width:22.2%;" title="Google KR 4건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>이슈·신뢰</strong> 단디메카 매출, 단디메카 이건희</span><span class="kw-chip"><strong>미분류</strong> 단디메카 창립기념일, (주)단디메카</span></div>
+          </div>
+        
+          <div class="mns-brand ">
+            <div class="mns-bhead">
+              <div><span class="mns-tag">경쟁사</span> <strong>두산로보틱스</strong></div>
+              <div class="mns-cnt">총 <strong>18건</strong> (네이버 9 · 구글 9)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:50.0%;" title="NAVER 9건"></div>
+              <div class="mns-bar-kr" style="width:50.0%;" title="Google KR 9건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>미분류</strong> 두산로보틱스 배당, 두산로보틱스부트캠프</span><span class="kw-chip"><strong>B2B·기술</strong> 두산로보틱스 주가, 두산로보틱스 주가전망</span></div>
+          </div>
+        
+          <div class="mns-brand ">
+            <div class="mns-bhead">
+              <div><span class="mns-tag">경쟁사</span> <strong>뉴로메카</strong></div>
+              <div class="mns-cnt">총 <strong>18건</strong> (네이버 9 · 구글 9)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:50.0%;" title="NAVER 9건"></div>
+              <div class="mns-bar-kr" style="width:50.0%;" title="Google KR 9건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>미분류</strong> 뉴로메카 삼성, 뉴로메카 주식</span><span class="kw-chip"><strong>B2B·기술</strong> 뉴로메카 주가, 뉴로메카 주가 전망</span></div>
+          </div>
+        
+      </article>
+    
+      <article class="mns-card">
+        <div class="mns-card-top">
+          <h3>08. (주)하나푸드 (르디투어)</h3>
+          <a class="mns-link" href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/08_하나푸드_통합브리핑.html">종합 보고서 ↗</a>
+        </div>
+        
+          <div class="mns-brand is-self-row">
+            <div class="mns-bhead">
+              <div><span class="mns-tag mns-self">자사</span> <strong>르디투어(하나푸드)</strong></div>
+              <div class="mns-cnt">총 <strong>19건</strong> (네이버 9 · 구글 10)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:47.4%;" title="NAVER 9건"></div>
+              <div class="mns-bar-kr" style="width:52.6%;" title="Google KR 10건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>매장·방문</strong> 르디투어 광교, 르디투어 고척</span><span class="kw-chip"><strong>이슈·신뢰</strong> 르디투어 뜻</span></div>
+          </div>
+        
+          <div class="mns-brand ">
+            <div class="mns-bhead">
+              <div><span class="mns-tag">경쟁사</span> <strong>서브큐</strong></div>
+              <div class="mns-cnt">총 <strong>2건</strong> (네이버 1 · 구글 1)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:5.3%;" title="NAVER 1건"></div>
+              <div class="mns-bar-kr" style="width:5.3%;" title="Google KR 1건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>미분류</strong> 삼양서브큐</span><span class="kw-chip"><strong>가격·구매</strong> 삼양 서브큐몰</span></div>
+          </div>
+        
+          <div class="mns-brand ">
+            <div class="mns-bhead">
+              <div><span class="mns-tag">경쟁사</span> <strong>SPC삼립 레디비</strong></div>
+              <div class="mns-cnt">총 <strong>11건</strong> (네이버 6 · 구글 5)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:31.6%;" title="NAVER 6건"></div>
+              <div class="mns-bar-kr" style="width:26.3%;" title="Google KR 5건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>미분류</strong> 레디빗노래, 레디비부른가수</span><span class="kw-chip"><strong>이슈·신뢰</strong> 레디빗뜻, 레디빗노래뜻</span></div>
+          </div>
+        
+      </article>
+    
+      <article class="mns-card">
+        <div class="mns-card-top">
+          <h3>10. (주)모든테크</h3>
+          <a class="mns-link" href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/10_모든테크_통합브리핑.html">종합 보고서 ↗</a>
+        </div>
+        
+          <div class="mns-brand is-self-row">
+            <div class="mns-bhead">
+              <div><span class="mns-tag mns-self">자사</span> <strong>모든테크</strong></div>
+              <div class="mns-cnt">총 <strong>3건</strong> (네이버 1 · 구글 2)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:5.0%;" title="NAVER 1건"></div>
+              <div class="mns-bar-kr" style="width:10.0%;" title="Google KR 2건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>일반·탐색</strong> 모든테크, (주)모든테크</span></div>
+          </div>
+        
+          <div class="mns-brand ">
+            <div class="mns-bhead">
+              <div><span class="mns-tag">경쟁사</span> <strong>모델솔루션</strong></div>
+              <div class="mns-cnt">총 <strong>20건</strong> (네이버 10 · 구글 10)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:50.0%;" title="NAVER 10건"></div>
+              <div class="mns-bar-kr" style="width:50.0%;" title="Google KR 10건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>일반·탐색</strong> 모델솔루션, 모델솔루션 로봇</span><span class="kw-chip"><strong>동명이어·기업정보</strong> 모델 솔루션 주가, 모델솔루션 주식</span></div>
+          </div>
+        
+          <div class="mns-brand ">
+            <div class="mns-bhead">
+              <div><span class="mns-tag">경쟁사</span> <strong>크렐로</strong></div>
+              <div class="mns-cnt">총 <strong>14건</strong> (네이버 4 · 구글 10)</div>
+            </div>
+            <div class="mns-bar-track">
+              <div class="mns-bar-nv" style="width:20.0%;" title="NAVER 4건"></div>
+              <div class="mns-bar-kr" style="width:50.0%;" title="Google KR 10건"></div>
+            </div>
+            <div class="mns-chips"><span class="kw-chip"><strong>일반·탐색</strong> 크렐로, 크렐로 매출</span><span class="kw-chip"><strong>가격·견적</strong> 크렐로 가격</span></div>
+          </div>
+        
+      </article>
+    
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 06. Search -> Gap -> Fix Flow -->
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">06</span>
+        <span class="en">Action Flow Diagram</span>
+        <span class="ko">검색 신호 → 화면 공백 → 우선 수정 연결도</span>
+      </div>
+      <p class="lead-mute">검색창에서 잡힌 고객 질문이 실제 웹사이트·스토어의 어떤 수정으로 이어지는지 3단계 흐름으로 연결하였다. 기업명을 누르면 해당 회사의 종합 보고서로 이동한다.</p>
+      <div class="flow-list">
+        
+      <div class="flow-row">
+        <div class="flow-corp"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/01_경신바이오_통합브리핑.html"><strong>01. (주)경신바이오</strong> ↗</a></div>
+        <div class="flow-box"><span class="flow-k">SEARCH SIGNAL</span>C01 식후·먹는법·부작용·간 / C05 한가인</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box"><span class="flow-k">SCREEN GAP</span>상세 첫 화면 LIKE 0 노출, 섭취법·임상 분산</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box flow-act"><span class="flow-k">PRIORITY FIX</span>두 자사몰 역할 통합, 상단 섭취법 FAQ·4대 신뢰 증거 고정</div>
+      </div>
+    
+      <div class="flow-row">
+        <div class="flow-corp"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/02_지비오_통합브리핑.html"><strong>02. (주)지비오</strong> ↗</a></div>
+        <div class="flow-box"><span class="flow-k">SEARCH SIGNAL</span>C06 울산 보성녹돈 오염 / C02 한돈 1~3kg</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box"><span class="flow-k">SCREEN GAP</span>배너 좌측 문구 잘림, 중량·예산별 선물표 부재</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box flow-act"><span class="flow-k">PRIORITY FIX</span>차미돈 한돈 소분 결합 키워드 정착, 1~3kg 선물표 배치</div>
+      </div>
+    
+      <div class="flow-row">
+        <div class="flow-corp"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/04_예스넷_통합브리핑.html"><strong>04. (주)예스넷</strong> ↗</a></div>
+        <div class="flow-box"><span class="flow-k">SEARCH SIGNAL</span>C03 이카운트+사방넷·카페24 구글 100%</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box"><span class="flow-k">SCREEN GAP</span>4개 도메인 분산, 네이버 블로그 편중</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box flow-act"><span class="flow-k">PRIORITY FIX</span>구글 SEO용 단일 연동 랜딩 통합, 툴 조합별 도입 사례 정리</div>
+      </div>
+    
+      <div class="flow-row">
+        <div class="flow-corp"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/05_에버티_통합브리핑.html"><strong>05. 에버티</strong> ↗</a></div>
+        <div class="flow-box"><span class="flow-k">SEARCH SIGNAL</span>C06 에버티스 임플란트 / C01 냉침·카페인</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box"><span class="flow-k">SCREEN GAP</span>모바일 로고 가림, 7개월 멈춘 블로그</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box flow-act"><span class="flow-k">PRIORITY FIX</span>에버티 밀크티 결합 SEO 방어, 냉침·카페인 카드 제작</div>
+      </div>
+    
+      <div class="flow-row">
+        <div class="flow-corp"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/06_단디메카_통합브리핑.html"><strong>06. (주)단디메카</strong> ↗</a></div>
+        <div class="flow-box"><span class="flow-k">SEARCH SIGNAL</span>C05 씨젠·이건희·매출 검색 집중</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box"><span class="flow-k">SCREEN GAP</span>유튜브(바이오)와 인스타(일반 설비) 톤 이원화</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box flow-act"><span class="flow-k">PRIORITY FIX</span>NDA 범위 확정 후 기존 시연 영상을 15초 PoC 쇼룸으로 통합</div>
+      </div>
+    
+      <div class="flow-row">
+        <div class="flow-corp"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/08_하나푸드_통합브리핑.html"><strong>08. (주)하나푸드</strong> ↗</a></div>
+        <div class="flow-box"><span class="flow-k">SEARCH SIGNAL</span>C04 르디투어 광교·고척 29건 집중</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box"><span class="flow-k">SCREEN GAP</span>연 149억 규모에도 B2B 공식 홈페이지 부재</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box flow-act"><span class="flow-k">PRIORITY FIX</span>HACCP·연 100종 R&amp;D B2B 원페이지 신설, 르디투어 연계</div>
+      </div>
+    
+      <div class="flow-row">
+        <div class="flow-corp"><a href="../../../02_기업리서치/01_디자인터칭데이_9개사/06_통합브리핑/10_모든테크_통합브리핑.html"><strong>10. (주)모든테크</strong> ↗</a></div>
+        <div class="flow-box"><span class="flow-k">SEARCH SIGNAL</span>C06 부산 동명 기업 혼선, 자사 노출 3건</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box"><span class="flow-k">SCREEN GAP</span>추상 지구본 히어로, 목업 메뉴·견적 버튼 부재</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box flow-act"><span class="flow-k">PRIORITY FIX</span>디스플레이 시제품·CMF 시편으로 첫 화면 교체, 견적 버튼 신설</div>
+      </div>
+    
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span>JINIIUS SYSTEM · VISUAL INTENT REPORT · DESIGN FOUNDATION 02</span>
+      <span>SOURCE: 노출연결.CSV (159) · MNS_CLUSTER_COMPARISON.JSON (7 CORPS) · 2026-12-07</span>
+    </footer>
+  </main>
+</body>
+</html>

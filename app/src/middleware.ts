@@ -27,6 +27,10 @@ export default auth((req) => {
 });
 
 export const config = {
-  // exclude Next internals + auth API + static assets
-  matcher: ['/((?!_next|api/auth|favicon.ico|.*\\..*).*)'],
+  // 로그인이 필요한 대시보드 주소에서만 실행한다.
+  // public 폴더의 포트폴리오 페이지·홈·봇 요청에서는 서버 함수가 돌지 않게 한다 (CPU 절약).
+  matcher: [
+    '/daily/:path*', '/weekly/:path*', '/monthly/:path*',
+    '/yearly/:path*', '/projects/:path*', '/v/:path*',
+  ],
 };

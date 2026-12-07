@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jiniius · 08 의왕시 디자인터칭데이 기업 검색 인텐트 전체 관계망</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg: #f0eee9;
+      --surface: #ffffff;
+      --ink: #000000;
+      --muted: #8a8a8a;
+      --accent: #000000;
+      --accent-soft: #fafafa;
+      --border: #e6e6e6;
+      --in-color: #000000;
+      --out-color: #666666;
+      --sel-color: #ffd900;
+    }
+    * { box-sizing: border-box; font-style: normal !important; }
+    html, body { margin: 0; padding: 0; height: 100%; font: 15px/1.55 'Pretendard Variable', Pretendard, 'DM Sans', system-ui, sans-serif; color: var(--ink); background: var(--bg); overflow: hidden; -webkit-font-smoothing: antialiased; }
+    .app { display: flex; flex-direction: column; height: 100vh; }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 10;
+    }
+    .title-group h1 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
+    .title-group .meta { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    select, button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 12px;
+      font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    select:hover, button:hover { border-color: var(--ink); }
+    button.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .main { flex: 1; display: flex; min-height: 0; position: relative; }
+    .stage { flex: 1; position: relative; overflow: hidden; background: #ffffff; cursor: grab; }
+    .stage:active { cursor: grabbing; }
+    svg { width: 100%; height: 100%; display: block; }
+    .panel {
+      width: 360px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 14.5px;
+      transition: width 0.2s;
+    }
+    .panel.collapsed { width: 0; padding: 0; border-left: none; overflow: hidden; }
+    .panel h2 { margin: 0 0 10px; font-size: 17px; font-weight: 600; color: var(--ink); }
+    .kpi-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .kpi { background: var(--accent-soft); border: 1px solid var(--border); padding: 5px 10px; font-size: 13px; }
+    .kpi strong { color: var(--ink); font-weight: 600; }
+    .list-box { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
+    .list-box h3 { margin: 0 0 6px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 11.5px; color: var(--muted); }
+    .list-box ul { margin: 0; padding-left: 16px; }
+    .list-box li { margin-bottom: 4px; }
+    .badge { display: inline-block; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 11.5px; font-weight: 500; padding: 2px 8px; border: 1px solid var(--border); }
+    .b-in { background: #ffffff; color: #000000; border-color: #000000; }
+    .b-out { background: rgba(255,217,0,0.3); color: #000000; border-color: #000000; }
+    .b-null { background: #fafafa; color: #8a8a8a; }
+    .legend {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="title-group">
+      <h1>jiniius · 08 의왕시 디자인터칭데이 기업 검색 인텐트 전체 관계망</h1>
+      <div class="meta" id="scopeMeta">수집일: 2026-12-07 · 표준 A안(NAVER·Google KR 자동완성, 깊이 0~3단계) · 검색량/전환 미확보(null)</div>
+    </div>
+    <div class="controls">
+      <select id="corpFilter">
+        <option value="ALL">전체 기업 (6개사)</option>
+      </select>
+      <select id="engineFilter">
+        <option value="ALL">전체 엔진 (NAVER + Google KR)</option>
+        <option value="NAVER">NAVER</option>
+        <option value="KR">Google KR</option>
+      </select>
+      <button onclick="zoomBy(1/0.9)">확대 +</button>
+      <button onclick="zoomBy(0.9)">축소 -</button>
+      <button onclick="fitAll()">전체 맞춤</button>
+      <button onclick="clearSelection()">선택 해제</button>
+      <button id="togglePanelBtn" onclick="togglePanel()">근거 패널 접기</button>
+      <a href="../../../index.html" style="text-decoration:none;"><button type="button">지니어스 홈</button></a>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="stage" id="stage">
+      <svg id="svg">
+        <defs>
+          <marker id="arr-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#9fb0a6"/>
+          </marker>
+          <marker id="arr-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d64b8"/>
+          </marker>
+          <marker id="arr-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#d96b00"/>
+          </marker>
+        </defs>
+        <g id="viewport"></g>
+      </svg>
+      <div class="legend">
+        <span><span class="dot" style="background:#000000"></span>0단계 출발어</span>
+        <span><span class="dot" style="background:#3e7b63"></span>1~3단계 관찰 추천어 (원 크기=연결수)</span>
+        <span><span class="dot" style="background:#1d64b8"></span>들어오는 직접 추천</span>
+        <span><span class="dot" style="background:#d96b00"></span>이어지는 직접 추천</span>
+        <span>드래그: 이동 · 휠: 줌 · 클릭: 고정 강조 · Esc: 해제</span>
+      </div>
+    </div>
+
+    <aside class="panel" id="panel">
+      <h2>관찰 범위 및 근거 상세</h2>
+      <div class="kpi-bar" id="kpiBar"></div>
+      <div id="detailBody">
+        <p style="color:#5c6d63;margin-top:4px;">노드(키워드)를 클릭하면 들어오는 추천 경로, 이어지는 추천 경로, 관찰 엔진과 수집 시각(UTC)을 표시합니다.</p>
+        <div class="list-box">
+          <h3>지니어스 UI 검증 원칙</h3>
+          <ul>
+            <li>첫 화면에 필터 없이 전체 관찰 연결을 모두 표시합니다.</li>
+            <li>원 크기는 관찰 연결 수 기준이며 절대 검색량이 아닙니다.</li>
+            <li>검색량·PC/모바일·유입·전환 지표는 미확보(null) 상태입니다.</li>
+            <li>DAUM 자동완성은 URLError로 0건 수집되어 제외되었습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const RAW_EDGES = [{"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "경신바이오", "child": "경신바이오 효소", "utc": "2026-12-07T02:10:30.574559+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "경신바이오", "child": "경신바이오 꽃송이 버섯", "utc": "2026-12-07T02:10:30.574559+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "경신바이오", "child": "경신바이오 꽃송이", "utc": "2026-12-07T02:10:30.574559+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "경신바이오", "child": "경신바이오 꽃송이 효소", "utc": "2026-12-07T02:10:30.574559+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "경신바이오", "child": "경신바이오 매출", "utc": "2026-12-07T02:10:30.574559+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "경신바이오", "child": "경신바이오 2026 매출", "utc": "2026-12-07T02:10:30.574559+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 2, "parent": "경신바이오 꽃송이 버섯", "child": "경신바이오 꽃송이버섯 효소", "utc": "2026-12-07T02:10:31.174620+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "발효꽃송이버섯", "child": "발효 꽃송이버섯", "utc": "2026-12-07T02:10:31.659353+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "발효꽃송이버섯", "child": "발효 꽃송이버섯 효소", "utc": "2026-12-07T02:10:31.659353+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "발효꽃송이버섯", "child": "발효 꽃송이버섯 가루", "utc": "2026-12-07T02:10:31.659353+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "발효꽃송이버섯", "child": "발효꽃송이버섯 먹는법", "utc": "2026-12-07T02:10:31.659353+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "발효꽃송이버섯", "child": "발효 꽃송이버섯 효소 식후", "utc": "2026-12-07T02:10:31.659353+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "발효꽃송이버섯", "child": "발효 꽃송이버섯 효소 효능", "utc": "2026-12-07T02:10:31.659353+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 2, "parent": "발효 꽃송이버섯", "child": "발효 꽃송이버섯 효소", "utc": "2026-12-07T02:10:31.888064+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 2, "parent": "발효 꽃송이버섯", "child": "발효 꽃송이버섯 가루", "utc": "2026-12-07T02:10:31.888064+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 2, "parent": "발효 꽃송이버섯", "child": "발효 꽃송이버섯 효소 효능", "utc": "2026-12-07T02:10:31.888064+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 2, "parent": "발효 꽃송이버섯", "child": "발효 꽃송이버섯 효소 식후", "utc": "2026-12-07T02:10:31.888064+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 2, "parent": "발효 꽃송이버섯", "child": "발효꽃송이버섯 먹는법", "utc": "2026-12-07T02:10:31.888064+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 2, "parent": "발효 꽃송이버섯 효소", "child": "발효 꽃송이버섯 효소 효능", "utc": "2026-12-07T02:10:32.125144+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 2, "parent": "발효 꽃송이버섯 효소", "child": "발효 꽃송이버섯 효소 식후", "utc": "2026-12-07T02:10:32.125144+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "꽃송이버섯 효소", "child": "꽃송이버섯 효소 효능", "utc": "2026-12-07T02:10:33.138401+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "꽃송이버섯 효소", "child": "꽃송이버섯 효소 부작용", "utc": "2026-12-07T02:10:33.138401+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "꽃송이버섯 효소", "child": "꽃송이버섯효소 섭취방법", "utc": "2026-12-07T02:10:33.138401+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "꽃송이버섯 효소", "child": "꽃송이버섯효소 간", "utc": "2026-12-07T02:10:33.138401+00:00"}, {"corp": "01_경신바이오", "engine": "NAVER", "depth": 1, "parent": "꽃송이버섯 효소", "child": "꽃송이버섯효소만드는방법", "utc": "2026-12-07T02:10:33.138401+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "차미돈", "child": "차미돈 뜻", "utc": "2026-12-07T02:10:33.959148+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "차미돈", "child": "차미돈삽겹살가격", "utc": "2026-12-07T02:10:33.959148+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "차미돈", "child": "차미돈 매출액", "utc": "2026-12-07T02:10:33.959148+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "보성녹돈", "child": "울산 보성녹돈", "utc": "2026-12-07T02:10:34.735805+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "보성녹돈", "child": "무거동 보성녹돈", "utc": "2026-12-07T02:10:34.735805+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "보성녹돈", "child": "보성 녹돈 삼겹살", "utc": "2026-12-07T02:10:34.735805+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "보성녹돈", "child": "울산 무거동 보성녹돈", "utc": "2026-12-07T02:10:34.735805+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "보성녹돈", "child": "울산 동구 보성녹돈", "utc": "2026-12-07T02:10:34.735805+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "보성녹돈", "child": "일원동 보성녹돈", "utc": "2026-12-07T02:10:34.735805+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "보성녹돈", "child": "보성녹돈참숯구이", "utc": "2026-12-07T02:10:34.735805+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "보성녹돈", "child": "통영 보성녹돈", "utc": "2026-12-07T02:10:34.735805+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 2, "parent": "울산 보성녹돈", "child": "울산 보성녹돈 한우", "utc": "2026-12-07T02:10:34.992317+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 2, "parent": "울산 보성녹돈", "child": "울산 보성녹돈 삼겹살", "utc": "2026-12-07T02:10:34.992317+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 2, "parent": "울산 보성녹돈", "child": "울산 보성녹돈 주차장", "utc": "2026-12-07T02:10:34.992317+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 2, "parent": "울산 보성녹돈", "child": "울산 보성녹돈 점심특선", "utc": "2026-12-07T02:10:34.992317+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 2, "parent": "울산 보성녹돈", "child": "울산 보성녹돈 메뉴", "utc": "2026-12-07T02:10:34.992317+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 2, "parent": "무거동 보성녹돈", "child": "울산 무거동 보성녹돈", "utc": "2026-12-07T02:10:35.243294+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 2, "parent": "무거동 보성녹돈", "child": "무거동 보성녹돈 주차장", "utc": "2026-12-07T02:10:35.243294+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 2, "parent": "무거동 보성녹돈", "child": "무거동 보성녹돈 돼지갈비", "utc": "2026-12-07T02:10:35.243294+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 2, "parent": "무거동 보성녹돈", "child": "무거동 보성녹돈 한우 가격", "utc": "2026-12-07T02:10:35.243294+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 3, "parent": "울산 무거동 보성녹돈", "child": "울산 무거동 보성녹돈수육", "utc": "2026-12-07T02:10:36.059256+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "한돈 선물세트", "child": "한돈 선물세트 2kg", "utc": "2026-12-07T02:10:36.805348+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "한돈 선물세트", "child": "한돈 선물세트 3kg", "utc": "2026-12-07T02:10:36.805348+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "한돈 선물세트", "child": "한돈 선물세트 가격", "utc": "2026-12-07T02:10:36.805348+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "한돈 선물세트", "child": "한돈 선물세트 1.5kg", "utc": "2026-12-07T02:10:36.805348+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "한돈 선물세트", "child": "한돈 선물세트 10만원", "utc": "2026-12-07T02:10:36.805348+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "한돈 선물세트", "child": "한돈 선물세트 추천", "utc": "2026-12-07T02:10:36.805348+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "한돈 선물세트", "child": "한돈 선물세트 1kg", "utc": "2026-12-07T02:10:36.805348+00:00"}, {"corp": "02_지비오", "engine": "NAVER", "depth": 1, "parent": "한돈 선물세트", "child": "한돈 선물세트 1.2kg", "utc": "2026-12-07T02:10:36.805348+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 1, "parent": "에버티", "child": "에버티 밀크티", "utc": "2026-12-07T02:10:37.618579+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 1, "parent": "에버티", "child": "에버티스", "utc": "2026-12-07T02:10:37.618579+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 1, "parent": "에버티", "child": "에버티 히비스커스", "utc": "2026-12-07T02:10:37.618579+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 1, "parent": "에버티", "child": "에버티 웰니스", "utc": "2026-12-07T02:10:37.618579+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 1, "parent": "에버티", "child": "에버티 루이보스", "utc": "2026-12-07T02:10:37.618579+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 1, "parent": "에버티", "child": "에버티 홍차", "utc": "2026-12-07T02:10:37.618579+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 1, "parent": "에버티", "child": "에버티 티백", "utc": "2026-12-07T02:10:37.618579+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 1, "parent": "에버티", "child": "에버티 매장", "utc": "2026-12-07T02:10:37.618579+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 2, "parent": "에버티 밀크티", "child": "에버티 밀크티백", "utc": "2026-12-07T02:10:37.852039+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 2, "parent": "에버티 밀크티", "child": "에버티 밀크티 냉침", "utc": "2026-12-07T02:10:37.852039+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 2, "parent": "에버티 밀크티", "child": "에버티 밀크티 카페인함량", "utc": "2026-12-07T02:10:37.852039+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 2, "parent": "에버티 밀크티", "child": "에버티 밀크티 티백", "utc": "2026-12-07T02:10:37.852039+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 2, "parent": "에버티 밀크티", "child": "에버티 밀크티 레시피", "utc": "2026-12-07T02:10:37.852039+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 1, "parent": "밀크티백", "child": "밀크티 배경화면", "utc": "2026-12-07T02:10:39.204808+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 1, "parent": "밀크티백", "child": "밀크티백 타는법", "utc": "2026-12-07T02:10:39.204808+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 1, "parent": "티에스프레소", "child": "차지 티에스프레소", "utc": "2026-12-07T02:10:39.958909+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 1, "parent": "티에스프레소", "child": "티 에스프레소 뜻", "utc": "2026-12-07T02:10:39.958909+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 1, "parent": "티에스프레소", "child": "티에스프레소 밀크티 차이", "utc": "2026-12-07T02:10:39.958909+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 2, "parent": "차지 티에스프레소", "child": "차지 티에스프레소 라떼 차이", "utc": "2026-12-07T02:10:40.233402+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 2, "parent": "차지 티에스프레소", "child": "차지 티에스프레소퓨어 뜻", "utc": "2026-12-07T02:10:40.233402+00:00"}, {"corp": "05_에버티", "engine": "NAVER", "depth": 2, "parent": "차지 티에스프레소", "child": "차지 티에스프레소라떼 맛비교", "utc": "2026-12-07T02:10:40.233402+00:00"}, {"corp": "04_예스넷", "engine": "NAVER", "depth": 1, "parent": "큐넥터", "child": "큐넥터뜻", "utc": "2026-12-07T02:10:41.992692+00:00"}, {"corp": "04_예스넷", "engine": "NAVER", "depth": 1, "parent": "큐넥터", "child": "큐넥터 가격", "utc": "2026-12-07T02:10:41.992692+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 1, "parent": "르디투어", "child": "르디투어 광교", "utc": "2026-12-07T02:10:43.112297+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 1, "parent": "르디투어", "child": "르디투어 고척", "utc": "2026-12-07T02:10:43.112297+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 1, "parent": "르디투어", "child": "광교 르디투어", "utc": "2026-12-07T02:10:43.112297+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 1, "parent": "르디투어", "child": "르디투어 광교 주차", "utc": "2026-12-07T02:10:43.112297+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 1, "parent": "르디투어", "child": "르디투어 카페", "utc": "2026-12-07T02:10:43.112297+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 1, "parent": "르디투어", "child": "르디투어 주차", "utc": "2026-12-07T02:10:43.112297+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 1, "parent": "르디투어", "child": "르디투어 주차장", "utc": "2026-12-07T02:10:43.112297+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 1, "parent": "르디투어", "child": "르디투어 뜻", "utc": "2026-12-07T02:10:43.112297+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 2, "parent": "르디투어 광교", "child": "르디투어 광교 주차", "utc": "2026-12-07T02:10:43.378430+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 2, "parent": "르디투어 광교", "child": "르디투어 광교 수유", "utc": "2026-12-07T02:10:43.378430+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 2, "parent": "르디투어 광교", "child": "르디투어 광교 건축가", "utc": "2026-12-07T02:10:43.378430+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 2, "parent": "르디투어 광교", "child": "르디투어 광교 주차요금", "utc": "2026-12-07T02:10:43.378430+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 2, "parent": "르디투어 광교", "child": "르디투어 광교 주차 무료", "utc": "2026-12-07T02:10:43.378430+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 2, "parent": "르디투어 고척", "child": "르디투어 고척 주차", "utc": "2026-12-07T02:10:43.623022+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 2, "parent": "르디투어 고척", "child": "르디투어 고척 브런치", "utc": "2026-12-07T02:10:43.623022+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 2, "parent": "르디투어 고척", "child": "르디투어 고척 와이파이", "utc": "2026-12-07T02:10:43.623022+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 3, "parent": "르디투어 광교 주차", "child": "르디투어 광교 주차 무료", "utc": "2026-12-07T02:10:43.923569+00:00"}, {"corp": "08_하나푸드", "engine": "NAVER", "depth": 3, "parent": "르디투어 광교 주차", "child": "르디투어 광교 주차요금", "utc": "2026-12-07T02:10:43.923569+00:00"}, {"corp": "06_단디메카", "engine": "NAVER", "depth": 1, "parent": "단디메카", "child": "단디메카 매출", "utc": "2026-12-07T02:10:45.477923+00:00"}, {"corp": "06_단디메카", "engine": "NAVER", "depth": 1, "parent": "단디메카", "child": "단디메카 창립기념일", "utc": "2026-12-07T02:10:45.477923+00:00"}, {"corp": "01_경신바이오", "engine": "KR", "depth": 1, "parent": "경신바이오", "child": "경신바이오 발효 꽃송이버섯", "utc": "2026-12-07T02:10:46.274317+00:00"}, {"corp": "01_경신바이오", "engine": "KR", "depth": 1, "parent": "경신바이오", "child": "경신바이오 꽃송이버섯", "utc": "2026-12-07T02:10:46.274317+00:00"}, {"corp": "01_경신바이오", "engine": "KR", "depth": 1, "parent": "경신바이오", "child": "(주)경신바이오", "utc": "2026-12-07T02:10:46.274317+00:00"}, {"corp": "01_경신바이오", "engine": "KR", "depth": 2, "parent": "경신바이오 꽃송이버섯", "child": "경신바이오 발효 꽃송이버섯", "utc": "2026-12-07T02:10:47.146800+00:00"}, {"corp": "01_경신바이오", "engine": "KR", "depth": 1, "parent": "발효꽃송이버섯", "child": "발효꽃송이버섯 효소", "utc": "2026-12-07T02:10:47.552316+00:00"}, {"corp": "01_경신바이오", "engine": "KR", "depth": 1, "parent": "꽃송이버섯 효소", "child": "꽃송이버섯 효소 효능", "utc": "2026-12-07T02:10:48.308001+00:00"}, {"corp": "01_경신바이오", "engine": "KR", "depth": 1, "parent": "꽃송이버섯 효소", "child": "꽃송이버섯 효소 한가인", "utc": "2026-12-07T02:10:48.308001+00:00"}, {"corp": "01_경신바이오", "engine": "KR", "depth": 1, "parent": "꽃송이버섯 효소", "child": "발효 꽃송이버섯 효소", "utc": "2026-12-07T02:10:48.308001+00:00"}, {"corp": "02_지비오", "engine": "KR", "depth": 1, "parent": "보성녹돈", "child": "보성녹돈 삼겹살", "utc": "2026-12-07T02:10:50.441410+00:00"}, {"corp": "02_지비오", "engine": "KR", "depth": 1, "parent": "보성녹돈", "child": "보성녹돈버거", "utc": "2026-12-07T02:10:50.441410+00:00"}, {"corp": "02_지비오", "engine": "KR", "depth": 1, "parent": "보성녹돈", "child": "보성녹돈몰", "utc": "2026-12-07T02:10:50.441410+00:00"}, {"corp": "02_지비오", "engine": "KR", "depth": 1, "parent": "보성녹돈", "child": "보성녹돈 소시지", "utc": "2026-12-07T02:10:50.441410+00:00"}, {"corp": "02_지비오", "engine": "KR", "depth": 1, "parent": "보성녹돈", "child": "보성녹돈 삼겹살 디시", "utc": "2026-12-07T02:10:50.441410+00:00"}, {"corp": "02_지비오", "engine": "KR", "depth": 1, "parent": "보성녹돈", "child": "보성녹돈 선물세트", "utc": "2026-12-07T02:10:50.441410+00:00"}, {"corp": "02_지비오", "engine": "KR", "depth": 1, "parent": "보성녹돈", "child": "보성녹돈 울산", "utc": "2026-12-07T02:10:50.441410+00:00"}, {"corp": "02_지비오", "engine": "KR", "depth": 1, "parent": "보성녹돈", "child": "보성녹돈참숯구이", "utc": "2026-12-07T02:10:50.441410+00:00"}, {"corp": "02_지비오", "engine": "KR", "depth": 2, "parent": "보성녹돈 삼겹살", "child": "보성녹돈 삼겹살 디시", "utc": "2026-12-07T02:10:50.862298+00:00"}, {"corp": "02_지비오", "engine": "KR", "depth": 2, "parent": "보성녹돈버거", "child": "맥도날드 보성녹돈버거", "utc": "2026-12-07T02:10:51.364484+00:00"}, {"corp": "02_지비오", "engine": "KR", "depth": 1, "parent": "한돈 선물세트", "child": "한돈 선물세트 가격", "utc": "2026-12-07T02:10:52.552322+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 1, "parent": "에버티", "child": "에버틴", "utc": "2026-12-07T02:10:53.421762+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 1, "parent": "에버티", "child": "에버티스", "utc": "2026-12-07T02:10:53.421762+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 1, "parent": "에버티", "child": "에버티스 임플란트", "utc": "2026-12-07T02:10:53.421762+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 1, "parent": "에버티", "child": "에버틴 마취제", "utc": "2026-12-07T02:10:53.421762+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 1, "parent": "에버티", "child": "에버티 밀크티", "utc": "2026-12-07T02:10:53.421762+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 1, "parent": "에버티", "child": "에버티 디시", "utc": "2026-12-07T02:10:53.421762+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 1, "parent": "에버티", "child": "에버티스 칫솔", "utc": "2026-12-07T02:10:53.421762+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 1, "parent": "에버티", "child": "에버티스 치약", "utc": "2026-12-07T02:10:53.421762+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 2, "parent": "에버틴", "child": "에버틴 마취제", "utc": "2026-12-07T02:10:53.838282+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 2, "parent": "에버티스", "child": "에버티스 임플란트", "utc": "2026-12-07T02:10:54.630314+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 2, "parent": "에버티스", "child": "에버티스 칫솔", "utc": "2026-12-07T02:10:54.630314+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 2, "parent": "에버티스", "child": "에버티스 치약", "utc": "2026-12-07T02:10:54.630314+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 2, "parent": "에버티스", "child": "유한 에버티스", "utc": "2026-12-07T02:10:54.630314+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 2, "parent": "에버티스", "child": "신흥 에버티스", "utc": "2026-12-07T02:10:54.630314+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 1, "parent": "밀크티백", "child": "대만 밀크티백", "utc": "2026-12-07T02:10:56.718670+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 1, "parent": "밀크티백", "child": "홍콩 밀크티백", "utc": "2026-12-07T02:10:56.718670+00:00"}, {"corp": "05_에버티", "engine": "KR", "depth": 1, "parent": "티에스프레소", "child": "차지 티에스프레소", "utc": "2026-12-07T02:10:58.036403+00:00"}, {"corp": "04_예스넷", "engine": "KR", "depth": 1, "parent": "이카운트 연동", "child": "이카운트 api 연동", "utc": "2026-12-07T02:10:59.712369+00:00"}, {"corp": "04_예스넷", "engine": "KR", "depth": 1, "parent": "이카운트 연동", "child": "엑셀 이카운트 연동", "utc": "2026-12-07T02:10:59.712369+00:00"}, {"corp": "04_예스넷", "engine": "KR", "depth": 1, "parent": "이카운트 연동", "child": "사방넷 이카운트 연동", "utc": "2026-12-07T02:10:59.712369+00:00"}, {"corp": "04_예스넷", "engine": "KR", "depth": 1, "parent": "이카운트 연동", "child": "카페24 이카운트 연동", "utc": "2026-12-07T02:10:59.712369+00:00"}, {"corp": "04_예스넷", "engine": "KR", "depth": 1, "parent": "이카운트 연동", "child": "이지어드민 이카운트 연동", "utc": "2026-12-07T02:10:59.712369+00:00"}, {"corp": "04_예스넷", "engine": "KR", "depth": 1, "parent": "이카운트 연동", "child": "아웃룩 이카운트 연동", "utc": "2026-12-07T02:10:59.712369+00:00"}, {"corp": "04_예스넷", "engine": "KR", "depth": 1, "parent": "이카운트 연동", "child": "플레이오토 이카운트 연동", "utc": "2026-12-07T02:10:59.712369+00:00"}, {"corp": "04_예스넷", "engine": "KR", "depth": 1, "parent": "이카운트 연동", "child": "다우오피스 이카운트 연동", "utc": "2026-12-07T02:10:59.712369+00:00"}, {"corp": "04_예스넷", "engine": "KR", "depth": 2, "parent": "이카운트 api 연동", "child": "이카운트 erp api 연동", "utc": "2026-12-07T02:11:00.139307+00:00"}, {"corp": "04_예스넷", "engine": "KR", "depth": 2, "parent": "엑셀 이카운트 연동", "child": "이카운트 엑셀 연동 방법", "utc": "2026-12-07T02:11:00.517889+00:00"}, {"corp": "04_예스넷", "engine": "KR", "depth": 2, "parent": "엑셀 이카운트 연동", "child": "이카운트 erp 엑셀 연동", "utc": "2026-12-07T02:11:00.517889+00:00"}, {"corp": "08_하나푸드", "engine": "KR", "depth": 1, "parent": "르디투어", "child": "르디투어 광교", "utc": "2026-12-07T02:11:02.282173+00:00"}, {"corp": "08_하나푸드", "engine": "KR", "depth": 1, "parent": "르디투어", "child": "르디투어 고척", "utc": "2026-12-07T02:11:02.282173+00:00"}, {"corp": "08_하나푸드", "engine": "KR", "depth": 1, "parent": "르디투어", "child": "르디투어 광교 메뉴", "utc": "2026-12-07T02:11:02.282173+00:00"}, {"corp": "08_하나푸드", "engine": "KR", "depth": 1, "parent": "르디투어", "child": "르디투어 광교 사진", "utc": "2026-12-07T02:11:02.282173+00:00"}, {"corp": "08_하나푸드", "engine": "KR", "depth": 1, "parent": "르디투어", "child": "르디투어 광교 리뷰", "utc": "2026-12-07T02:11:02.282173+00:00"}, {"corp": "08_하나푸드", "engine": "KR", "depth": 1, "parent": "르디투어", "child": "르디투어 카페", "utc": "2026-12-07T02:11:02.282173+00:00"}, {"corp": "08_하나푸드", "engine": "KR", "depth": 1, "parent": "르디투어", "child": "르디투어 뜻", "utc": "2026-12-07T02:11:02.282173+00:00"}, {"corp": "08_하나푸드", "engine": "KR", "depth": 1, "parent": "르디투어", "child": "르디투어 메뉴", "utc": "2026-12-07T02:11:02.282173+00:00"}, {"corp": "08_하나푸드", "engine": "KR", "depth": 2, "parent": "르디투어 광교", "child": "르디투어 광교 메뉴", "utc": "2026-12-07T02:11:02.762337+00:00"}, {"corp": "08_하나푸드", "engine": "KR", "depth": 2, "parent": "르디투어 광교", "child": "르디투어 광교 사진", "utc": "2026-12-07T02:11:02.762337+00:00"}, {"corp": "08_하나푸드", "engine": "KR", "depth": 2, "parent": "르디투어 광교", "child": "르디투어 광교 리뷰", "utc": "2026-12-07T02:11:02.762337+00:00"}, {"corp": "06_단디메카", "engine": "KR", "depth": 1, "parent": "단디메카", "child": "단디메카 이건희", "utc": "2026-12-07T02:11:05.400521+00:00"}, {"corp": "06_단디메카", "engine": "KR", "depth": 1, "parent": "단디메카", "child": "단디메카 매출", "utc": "2026-12-07T02:11:05.400521+00:00"}, {"corp": "06_단디메카", "engine": "KR", "depth": 1, "parent": "단디메카", "child": "단디메카 씨젠", "utc": "2026-12-07T02:11:05.400521+00:00"}, {"corp": "06_단디메카", "engine": "KR", "depth": 1, "parent": "단디메카", "child": "(주)단디메카", "utc": "2026-12-07T02:11:05.400521+00:00"}];
+
+const CORP_COLORS = {
+  "01_경신바이오": "#000000",
+  "02_지비오": "#8a5a2b",
+  "05_에버티": "#2b6e8a",
+  "04_예스넷": "#5b4b8a",
+  "08_하나푸드": "#a34747",
+  "06_단디메카": "#4d6b3c"
+};
+
+const corpSel = document.getElementById("corpFilter");
+const engineSel = document.getElementById("engineFilter");
+const svg = document.getElementById("svg");
+const vp = document.getElementById("viewport");
+const stage = document.getElementById("stage");
+const kpiBar = document.getElementById("kpiBar");
+const detailBody = document.getElementById("detailBody");
+const panel = document.getElementById("panel");
+
+// populate corp options
+const corps = Array.from(new Set(RAW_EDGES.map(e => e.corp))).sort();
+corps.forEach(c => {
+  const opt = document.createElement("option");
+  opt.value = c;
+  opt.textContent = c;
+  corpSel.appendChild(opt);
+});
+
+let state = {
+  tx: 0, ty: 0, scale: 1,
+  selectedNodeId: null,
+  hoverNodeId: null,
+  nodes: [],
+  edges: [],
+  nodeMap: new Map(),
+  bbox: { w: 1200, h: 900 }
+};
+
+function buildGraph() {
+  const cf = corpSel.value;
+  const ef = engineSel.value;
+  const filtered = RAW_EDGES.filter(e => (cf === "ALL" || e.corp === cf) && (ef === "ALL" || e.engine === ef));
+
+  // Keep observed stage per (corp, term, stage)
+  const nodeMap = new Map();
+  const deg = new Map();
+
+  function ensureNode(corp, term, stageIdx) {
+    const id = `${corp}::${stageIdx}::${term}`;
+    if (!nodeMap.has(id)) {
+      nodeMap.set(id, { id, corp, term, stage: stageIdx, inEdges: [], outEdges: [] });
+    }
+    return nodeMap.get(id);
+  }
+
+  const edges = [];
+  const edgeSeen = new Set();
+  for (const e of filtered) {
+    const srcStage = e.depth - 1;
+    const dstStage = e.depth;
+    const sNode = ensureNode(e.corp, e.parent, srcStage);
+    const tNode = ensureNode(e.corp, e.child, dstStage);
+    const key = `${sNode.id}=>${tNode.id}::${e.engine}`;
+    if (edgeSeen.has(key)) continue;
+    edgeSeen.add(key);
+    const edgeObj = { id: key, source: sNode, target: tNode, engine: e.engine, corp: e.corp, depth: e.depth, utc: e.utc };
+    edges.push(edgeObj);
+    sNode.outEdges.push(edgeObj);
+    tNode.inEdges.push(edgeObj);
+    deg.set(sNode.id, (deg.get(sNode.id) || 0) + 1);
+    deg.set(tNode.id, (deg.get(tNode.id) || 0) + 1);
+  }
+
+  // Layout by stage (X) and grouped by corp (Y)
+  const nodes = Array.from(nodeMap.values());
+  const colX = { 0: 140, 1: 470, 2: 830, 3: 1180 };
+  const byStage = { 0: [], 1: [], 2: [], 3: [] };
+  nodes.forEach(n => {
+    n.degree = deg.get(n.id) || 1;
+    (byStage[n.stage] || (byStage[n.stage] = [])).push(n);
+  });
+
+  let maxH = 600;
+  Object.keys(byStage).forEach(st => {
+    const arr = byStage[st];
+    arr.sort((a, b) => a.corp.localeCompare(b.corp) || a.term.localeCompare(b.term));
+    const stepY = Math.max(24, Math.min(34, 2200 / Math.max(arr.length, 1)));
+    let y = 50;
+    let prevCorp = null;
+    arr.forEach(n => {
+      if (prevCorp && prevCorp !== n.corp) y += 18;
+      n.x = colX[Number(st)] || (140 + Number(st) * 340);
+      n.y = y;
+      y += stepY;
+      prevCorp = n.corp;
+    });
+    if (y + 60 > maxH) maxH = y + 60;
+  });
+
+  state.nodes = nodes;
+  state.edges = edges;
+  state.nodeMap = nodeMap;
+  state.bbox = { w: 1460, h: maxH };
+  state.selectedNodeId = null;
+
+  const uniqTerms = new Set(nodes.map(n => n.term)).size;
+  kpiBar.innerHTML = `
+    <div class="kpi">관찰 연결: <strong>${edges.length}</strong></div>
+    <div class="kpi">고유 키워드: <strong>${uniqTerms}</strong></div>
+    <div class="kpi">단계 노드: <strong>${nodes.length}</strong></div>
+    <div class="kpi">검색량·전환: <strong>미확보(null)</strong></div>
+  `;
+
+  renderSvg();
+  fitAll();
+}
+
+function renderSvg() {
+  const activeId = state.selectedNodeId || state.hoverNodeId;
+  const activeNode = activeId ? state.nodeMap.get(activeId) : null;
+  const inIds = new Set();
+  const outIds = new Set();
+  const inEdgeIds = new Set();
+  const outEdgeIds = new Set();
+
+  if (activeNode) {
+    activeNode.inEdges.forEach(e => { inIds.add(e.source.id); inEdgeIds.add(e.id); });
+    activeNode.outEdges.forEach(e => { outIds.add(e.target.id); outEdgeIds.add(e.id); });
+  }
+
+  const stageHeaders = [0, 1, 2, 3].map(st => {
+    const x = [140, 470, 830, 1180][st];
+    const lbl = st === 0 ? "0단계 · 출발어" : `${st}단계 · 관찰 추천어`;
+    return `<text x="${x}" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5c6d63">${lbl}</text>`;
+  }).join("");
+
+  const edgeSvg = state.edges.map(e => {
+    const x1 = e.source.x, y1 = e.source.y;
+    const x2 = e.target.x, y2 = e.target.y;
+    const mx = (x1 + x2) / 2;
+    let stroke = "#7c8f85", opacity = activeNode ? 0.08 : 0.28, width = 1.1, marker = "url(#arr-base)";
+    if (inEdgeIds.has(e.id)) { stroke = "#1d64b8"; opacity = 0.92; width = 2.2; marker = "url(#arr-in)"; }
+    else if (outEdgeIds.has(e.id)) { stroke = "#d96b00"; opacity = 0.92; width = 2.2; marker = "url(#arr-out)"; }
+    return `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-opacity="${opacity}" stroke-width="${width}" marker-end="${marker}"/>`;
+  }).join("");
+
+  const nodeSvg = state.nodes.map(n => {
+    const r = Math.min(11, 4.5 + Math.sqrt(n.degree) * 1.6);
+    const baseCol = CORP_COLORS[n.corp] || "#000000";
+    let fill = baseCol, opacity = activeNode ? 0.22 : 1, txtWeight = n.stage === 0 ? "700" : "500";
+    if (activeNode && n.id === activeNode.id) { fill = "#c99700"; opacity = 1; txtWeight = "700"; }
+    else if (inIds.has(n.id)) { fill = "#1d64b8"; opacity = 1; txtWeight = "700"; }
+    else if (outIds.has(n.id)) { fill = "#d96b00"; opacity = 1; txtWeight = "700"; }
+
+    const anchor = n.stage === 0 ? "end" : "start";
+    const tx = n.stage === 0 ? n.x - r - 5 : n.x + r + 5;
+    return `
+      <g class="node" data-id="${n.id.replace(/"/g, '&quot;')}" style="cursor:pointer;opacity:${opacity};">
+        <circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="1.5"/>
+        <text x="${tx}" y="${n.y + 4}" text-anchor="${anchor}" font-size="11.5" font-weight="${txtWeight}" fill="#000000">${n.term}</text>
+      </g>
+    `;
+  }).join("");
+
+  vp.innerHTML = stageHeaders + edgeSvg + nodeSvg;
+  applyTransform();
+
+  vp.querySelectorAll(".node").forEach(el => {
+    el.addEventListener("mouseenter", () => {
+      if (!state.selectedNodeId) {
+        state.hoverNodeId = el.dataset.id;
+        renderSvg();
+      }
+    });
+    el.addEventListener("mouseleave", () => {
+      if (!state.selectedNodeId) {
+        state.hoverNodeId = null;
+        renderSvg();
+      }
+    });
+    el.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      state.selectedNodeId = el.dataset.id;
+      showNodeDetail(state.nodeMap.get(el.dataset.id));
+      renderSvg();
+    });
+  });
+}
+
+function showNodeDetail(n) {
+  if (!n) return;
+  const ins = n.inEdges.map(e => `<li><span class="badge b-in">${e.engine}</span> ${e.source.term} (${e.depth}단계)</li>`).join("") || "<li>출발어 (들어오는 경로 없음)</li>";
+  const outs = n.outEdges.map(e => `<li><span class="badge b-out">${e.engine}</span> ${e.target.term} (${e.depth}단계)</li>`).join("") || "<li>말단 추천어 (후속 분기 없음)</li>";
+  const sampleUtc = (n.inEdges[0] || n.outEdges[0])?.utc || "미확인";
+  detailBody.innerHTML = `
+    <div style="background:#fafafa;border:1px solid #c7ddd2;border-radius:10px;padding:10px 12px;margin-bottom:10px;">
+      <div style="font-size:11.5px;font-weight:700;color:#000000;">${n.corp} · ${n.stage}단계 관찰</div>
+      <div style="font-size:16px;font-weight:700;margin-top:2px;">${n.term}</div>
+    </div>
+    <div class="list-box">
+      <h3>들어오는 직접 추천 (${n.inEdges.length})</h3>
+      <ul>${ins}</ul>
+    </div>
+    <div class="list-box">
+      <h3>이어지는 직접 추천 (${n.outEdges.length})</h3>
+      <ul>${outs}</ul>
+    </div>
+    <div class="list-box">
+      <h3>근거 및 미확보 상태</h3>
+      <div><span class="badge b-null">검색량·PC/모바일·전환: 미확보(null)</span></div>
+      <div style="font-size:11.5px;color:#5c6d63;margin-top:4px;">수집 시각(UTC): ${sampleUtc}</div>
+    </div>
+  `;
+}
+
+function applyTransform() {
+  vp.setAttribute("transform", `translate(${state.tx}, ${state.ty}) scale(${state.scale})`);
+}
+
+function fitAll() {
+  const rect = stage.getBoundingClientRect();
+  const sx = (rect.width - 40) / state.bbox.w;
+  const sy = (rect.height - 40) / state.bbox.h;
+  state.scale = Math.max(0.25, Math.min(1.1, Math.min(sx, sy)));
+  state.tx = (rect.width - state.bbox.w * state.scale) / 2;
+  state.ty = 16;
+  applyTransform();
+}
+
+function zoomBy(factor) {
+  const rect = stage.getBoundingClientRect();
+  const cx = rect.width / 2, cy = rect.height / 2;
+  const ns = Math.max(0.2, Math.min(3.0, state.scale * factor));
+  state.tx = cx - (cx - state.tx) * (ns / state.scale);
+  state.ty = cy - (cy - state.ty) * (ns / state.scale);
+  state.scale = ns;
+  applyTransform();
+}
+
+function clearSelection() {
+  state.selectedNodeId = null;
+  state.hoverNodeId = null;
+  renderSvg();
+}
+
+function togglePanel() {
+  panel.classList.toggle("collapsed");
+  document.getElementById("togglePanelBtn").textContent = panel.classList.contains("collapsed") ? "근거 패널 펼치기" : "근거 패널 접기";
+}
+
+// Pan & wheel zoom (UI spec: 55% drag sensitivity, 5px threshold)
+let dragging = false, lx = 0, ly = 0;
+stage.addEventListener("mousedown", e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+window.addEventListener("mousemove", e => {
+  if (!dragging) return;
+  const dx = e.clientX - lx, dy = e.clientY - ly;
+  if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+    state.tx += dx * 0.55;
+    state.ty += dy * 0.55;
+    lx = e.clientX; ly = e.clientY;
+    applyTransform();
+  }
+});
+window.addEventListener("mouseup", () => { dragging = false; });
+stage.addEventListener("click", () => { if (state.selectedNodeId) clearSelection(); });
+stage.addEventListener("wheel", e => {
+  e.preventDefault();
+  const d = Math.max(-60, Math.min(60, e.deltaY));
+  zoomBy(Math.exp(-d * 0.001));
+}, { passive: false });
+window.addEventListener("keydown", e => { if (e.key === "Escape") clearSelection(); });
+
+corpSel.addEventListener("change", buildGraph);
+engineSel.addEventListener("change", buildGraph);
+
+buildGraph();
+</script>
+</body>
+</html>

@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>(주)지비오 · 차미돈 인스타그램 SNS 종합 분석 보고서 — Foundation 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg-desk: #f0eee9; --bg: #ffffff; --fg: #000000;
+      --mute: #8a8a8a; --mute-25: #bfbfbf; --mute-10: #fafafa;
+      --line: #e6e6e6; --line-soft: #f0f0f0; --accent: #ffd900;
+      --ko: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+      --en: 'DM Sans', 'Pretendard Variable', system-ui, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+    * { box-sizing: border-box; font-style: normal !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+    html, body { margin: 0; padding: 0; background: var(--bg-desk); color: var(--fg); }
+    body { font-family: var(--ko); font-size: 16.5px; line-height: 1.66; -webkit-font-smoothing: antialiased; padding: 28px 24px 80px; }
+
+    .desk-nav { max-width: 1140px; margin: 0 auto 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .desk-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+    .desk-links a { font-size: 14px; color: var(--mute); text-decoration: none; border-bottom: none; }
+    .desk-links a:hover { color: var(--fg); }
+    .print-btn { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; padding: 8px 15px; border: 1px solid var(--fg); background: var(--bg); color: var(--fg); cursor: pointer; }
+    .print-btn:hover { background: var(--fg); color: var(--bg); }
+
+    .page { max-width: 1140px; margin: 0 auto; background: var(--bg); border: 1px solid var(--line); }
+
+    /* Foundation 2 — 12-col Swiss index bar */
+    .grid-index { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; padding: 18px 68px; border-bottom: 1px solid var(--fg); font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--mute); }
+    .grid-index span { border-top: 1px solid var(--line); padding-top: 5px; }
+
+    .running-head { padding: 22px 68px 0; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--mute); text-transform: uppercase; }
+    .masthead { padding: 48px 68px 46px; }
+    h1 { margin: 0 0 14px; font-size: 40px; font-weight: 400; letter-spacing: -0.025em; line-height: 1.18; }
+    .sub { margin: 0; font-size: 17px; color: var(--fg); max-width: 68ch; }
+    .meta-line { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 18px; font-family: var(--mono); font-size: 11.5px; color: var(--mute); }
+    .hl { background-image: linear-gradient(transparent 56%, rgba(255,217,0,0.72) 56%, rgba(255,217,0,0.72) 92%, transparent 92%); padding-inline: 0.06em; }
+
+    .rule { height: 1px; background: var(--line); margin: 0 68px; border: 0; }
+    .sec { padding: 54px 68px; }
+    .sec-label { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+    .sec-label .num { font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: 0.08em; }
+    .sec-label .en { font-family: var(--en); font-size: 13.5px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+    .sec-label .ko { font-size: 15px; color: var(--mute); }
+    .mono { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--mute); text-transform: uppercase; }
+    .lead-mute { font-size: 15px; color: var(--mute); margin: 0 0 26px; max-width: 72ch; }
+    a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--line); }
+    a:hover { border-bottom-color: var(--fg); }
+
+    /* KPI Row */
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding-bottom: 28px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
+    .kpi-v { font-family: var(--en); font-size: 34px; font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 6px; }
+    .kpi-v span { font-size: 15px; color: var(--mute); }
+    .kpi-s { font-size: 13.5px; color: var(--mute); margin-top: 6px; line-height: 1.48; }
+
+    /* Insight Cards */
+    .ins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .ins-card { border: 1px solid var(--line); padding: 22px 24px; background: var(--bg); display: flex; flex-direction: column; gap: 12px; }
+    .ins-card.is-key { border-color: var(--fg); }
+    .ins-card.is-wide { grid-column: 1 / -1; }
+    .ins-num { font-family: var(--mono); font-size: 11px; color: var(--mute); }
+    .ins-title { font-size: 17.5px; font-weight: 600; margin: 0; line-height: 1.4; }
+    .ins-chain { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 10px 12px; background: var(--mute-10); border: 1px solid var(--line); font-size: 13.5px; }
+    .ins-node { padding: 2px 8px; border: 1px solid var(--fg); background: var(--bg); font-weight: 500; }
+    .ins-node.hl-node { background: var(--accent); }
+    .ins-body { font-size: 14.5px; line-height: 1.62; color: #2b2b2b; margin: 0; }
+
+    /* Horizontal Bar Charts */
+    .bar-chart { display: flex; flex-direction: column; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: 150px 1fr 120px 92px; gap: 14px; align-items: center; }
+    .bar-name { font-size: 14.5px; font-weight: 500; }
+    .bar-track { height: 18px; background: #f2f2f2; width: 100%; }
+    .bar-fill { height: 100%; background: var(--fg); }
+    .bar-fill.is-accent { background: var(--accent); border: 1px solid var(--fg); }
+    .bar-fill.is-mid { background: #444444; }
+    .bar-fill.is-low { background: #8a8a8a; }
+    .bar-fill.is-soft { background: #c2c2c2; }
+    .bar-num { font-family: var(--en); font-size: 14.5px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; font-weight: 500; }
+    .bar-meta { font-family: var(--mono); font-size: 11px; color: var(--mute); text-align: right; }
+
+    /* Stacked Comment Bars */
+    .stack-block { margin-bottom: 22px; }
+    .stack-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14.5px; margin-bottom: 6px; }
+    .stack-bar { display: flex; height: 24px; width: 100%; border: 1px solid var(--fg); overflow: hidden; }
+    .stack-seg { height: 100%; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 10.5px; font-weight: 600; overflow: hidden; white-space: nowrap; }
+    .stack-legend { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 13.5px; margin: 14px 0 28px; }
+    .leg-item { display: inline-flex; align-items: center; gap: 7px; }
+    .leg-sw { width: 10px; height: 10px; border: 1px solid var(--fg); display: inline-block; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    th { border-bottom: 1px solid var(--fg); padding: 0 12px 10px 0; text-align: left; font-family: var(--mono); font-size: 11px; color: var(--mute); letter-spacing: 0.05em; text-transform: uppercase; }
+    td { border-top: 1px solid var(--line); padding: 13px 12px 13px 0; text-align: left; vertical-align: top; }
+    tbody tr:first-child td { border-top: none; }
+    tbody tr:hover td { background: var(--mute-10); }
+    td.num, th.num { text-align: right; }
+    tr.is-self td { background: rgba(255, 217, 0, 0.14); }
+    .tag-box { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 7px; border: 1px solid var(--line); background: var(--mute-10); white-space: nowrap; }
+    .tag-box.hl-tag { background: var(--accent); border-color: var(--fg); color: var(--fg); font-weight: 600; }
+    .tag-box.dark-tag { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+
+    /* Filter Tabs */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 18px; }
+    .filter-btn { padding: 7px 14px; border: 1px solid var(--fg); margin-left: -1px; background: var(--bg); color: var(--fg); font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; cursor: pointer; }
+    .filter-btn:first-child { margin-left: 0; }
+    .filter-btn.active { background: var(--fg); color: var(--bg); }
+
+    /* Sample Screenshot Gallery */
+    .shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .shot-card { border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; }
+    .shot-card.is-self { border-color: var(--fg); }
+    .shot-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--mute-10); }
+    .shot-img-wrap { background: #f4f4f4; border-bottom: 1px solid var(--line); overflow: hidden; cursor: zoom-in; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; }
+    .shot-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.25s ease; }
+    .shot-img-wrap:hover img { transform: scale(1.02); }
+    .shot-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; }
+    .shot-title { font-size: 15.5px; font-weight: 600; margin: 0; }
+    .shot-desc { font-size: 13.5px; color: #333333; margin: 0; line-height: 1.55; }
+    .shot-quote { font-size: 13px; padding: 8px 10px; background: var(--mute-10); border-left: 2px solid var(--fg); color: var(--fg); }
+
+    /* Options & Red-Team */
+    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .opt-card { border: 1px solid var(--fg); padding: 24px 26px; }
+    .opt-card h3 { margin: 8px 0 14px; font-size: 19px; font-weight: 600; }
+    .opt-row { padding: 10px 0; border-top: 1px solid var(--line-soft); font-size: 14.5px; }
+    .opt-k { font-family: var(--mono); font-size: 11px; color: var(--mute); display: block; margin-bottom: 3px; }
+
+    .redteam-box { border: 1px solid var(--fg); padding: 26px 28px; background: var(--mute-10); }
+    .redteam-box ul { margin: 12px 0 0; padding-left: 20px; }
+    .redteam-box li { margin-bottom: 8px; font-size: 14.5px; }
+
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.86); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 28px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96%; max-height: 92vh; border: 1px solid #ffffff; background: #ffffff; }
+
+    footer { padding: 28px 68px 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: var(--mono); font-size: 11px; color: var(--mute); }
+
+    @media (max-width: 900px) {
+      .grid-index, .running-head, .masthead, .sec, footer { padding-left: 24px; padding-right: 24px; }
+      .rule { margin: 0 24px; }
+      .kpi-row, .ins-grid, .shot-grid, .opt-grid { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 110px 1fr 90px; }
+      .bar-meta { display: none; }
+      h1 { font-size: 28px; }
+    }
+    @page { size: A4; margin: 12mm; }
+    @media print {
+      .desk-nav, .filter-bar { display: none !important; }
+      html, body { background: #ffffff !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .page { border: none !important; max-width: 100% !important; }
+      .grid-index, .running-head, .masthead, .sec, footer { padding-left: 24px !important; padding-right: 24px !important; }
+      .rule { margin: 0 24px !important; }
+      .bar-track { background: #f2f2f2 !important; border: 1px solid #d4d4d4 !important; }
+      .bar-fill, .stack-bar, .stack-seg, .leg-sw, .hl, .ins-node, .tag-box, tr.is-self td, .redteam-box {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .shot-card, .ins-card, .opt-card, .stack-block, .bar-row, .redteam-box { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="desk-nav">
+    <div class="desk-links">
+      <a href="../dashboard.html">← 9개사 3-Track 대시보드</a>
+      <a href="02_지비오.html">지비오 통합 브리핑</a>
+      <a href="../md/05_차미돈_SNS_종합분석보고서_v1.0.md" target="_blank">원본 MD 열기</a>
+      <a href="../md/03_snapshot_comments.csv" target="_blank">댓글 원문 CSV</a>
+    </div>
+    <button class="print-btn" onclick="window.print()">PRINT / SAVE PDF</button>
+  </nav>
+
+  <main class="page">
+    <div class="grid-index" aria-hidden="true">
+      <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span>
+      <span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span>
+    </div>
+
+    <div class="running-head">
+      <span>16_JINIIUS / 01_DESIGN TOUCHING DAY / 12_SNS ANALYSIS</span>
+      <span>FOUNDATION 02 · SWISS GRID · 2026-12-08</span>
+    </div>
+
+    <header class="masthead">
+      <h1>(주)지비오 · 차미돈 인스타그램<br><span class="hl">탐색적 분석 · 댓글 · 경쟁사</span> 종합 보고서</h1>
+      <p class="sub">자사(`@chamidon_official`), 한돈·돼지고기·돈육 카테고리 3대 해시태그, 실제 방문자 댓글 77건, 경쟁사 3사(정육각·설로인·도드람) 실물 스냅샷을 결합해 콘텐츠·인플루언서·전환 퍼널 작동 구조를 진단한다.</p>
+      <div class="meta-line">
+        <span>SNAPSHOT: 2026-12-08</span>
+        <span>HASHTAGS: 8</span>
+        <span>POSTS: 18 + COMPETITORS 6</span>
+        <span>COMMENTS: 77 (VISITORS 73)</span>
+        <span>EVIDENCE SHOTS: 6</span>
+      </div>
+    </header>
+
+    <hr class="rule">
+
+    <!-- 01 OVERVIEW & 5 INSIGHTS -->
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">01</span>
+        <span class="en">Executive Insights</span>
+        <span class="ko">핵심 지표 및 5대 인사이트</span>
+      </div>
+
+      <div class="kpi-row">
+        <div>
+          <div class="mono">CATEGORY TOP 72 REELS</div>
+          <div class="kpi-v">93.1<span>%</span></div>
+          <div class="kpi-s">상위 72건 중 67건이 릴스 (`#한돈` 95.8% · `#돼지고기` 91.7% · `#돈육` 91.7%)</div>
+        </div>
+        <div>
+          <div class="mono">BRAND VS CATEGORY MEDIAN</div>
+          <div class="kpi-v">186 <span>vs</span> 1,074.5</div>
+          <div class="kpi-s">좋아요 중앙값 5.8배 격차 (`#돼지고기` 바이럴 풀 5,103.5 영향)</div>
+        </div>
+        <div>
+          <div class="mono">HIGH-INTENT COMMENTS</div>
+          <div class="kpi-v">10.3<span>% vs</span> 70.6<span>%</span></div>
+          <div class="kpi-s">자사 체험단 품앗이 89.7% vs 카테고리 구매관심·사용공감 70.6%</div>
+        </div>
+        <div>
+          <div class="mono">COMPETITOR AUTO-DM / QUIZ</div>
+          <div class="kpi-v">146 <span>/</span> 1,204</div>
+          <div class="kpi-s">일반 공지 댓글 0~2개 vs 설로인 자동DM 146개 · 도드람 퍼즐 1,204개</div>
+        </div>
+      </div>
+
+      <div class="ins-grid">
+        <article class="ins-card is-key">
+          <div class="ins-num">INSIGHT 01 · PAIN-POINT FIT</div>
+          <h3 class="ins-title">제품은 소비자 고통과 정확히 맞물려 있으나, 자체 릴스 훅이 어긋나 있다</h3>
+          <div class="ins-chain">
+            <span class="ins-node">종이호일 소분 7,146개</span> →
+            <span class="ins-node hl-node">들러붙음·해동·냄새 고통</span> →
+            <span class="ins-node">차미돈 분리시트·납작팩</span>
+          </div>
+          <p class="ins-body">`#돼지고기` 바이럴 댓글에서 소비자가 직접 냉동 소분 3대 고통을 호소하며, `#차미돈` 댓글에서도 '선물'(23.1%)·'소분'(17.9%)·'포장'(12.8%)이 반복된다. 반면 최근 자체 릴스(`EP.02`, 좋아요 3개)는 사내 코미디 콘셉트로 제품 강점과 분리되어 있다.</p>
+        </article>
+
+        <article class="ins-card">
+          <div class="ins-num">INSIGHT 02 · CATEGORY STRUCTURE</div>
+          <h3 class="ins-title">공식 계정 단순 피드의 저반응은 돈육 카테고리 공통 구조다</h3>
+          <div class="ins-chain">
+            <span class="ins-node">정육각 5~6개</span> ·
+            <span class="ins-node">도드람 18개</span> ·
+            <span class="ins-node">설로인 21개</span> →
+            <span class="ins-node hl-node">단순 홍보 댓글 0~2개</span>
+          </div>
+          <p class="ins-body">팔로워 1.6만~4.1만인 대형 선도 브랜드도 단순 할인 카드나 신제품 출시 피드는 오가닉 확산이 낮다. 공식 계정 반응은 콘텐츠 자체보다 댓글 트리거·자동 DM·초저허들 이벤트 설계가 가른다.</p>
+        </article>
+
+        <article class="ins-card is-key">
+          <div class="ins-num">INSIGHT 03 · CONVERSION GAP</div>
+          <h3 class="ins-title">차미돈 체험단은 메시지 전달에 성공했으나 전환 장치가 비어 있다</h3>
+          <div class="ins-chain">
+            <span class="ins-node">자사 품앗이 89.7%</span> vs
+            <span class="ins-node hl-node">댓글 DM 71.4% 링크 요청</span>
+          </div>
+          <p class="ins-body">체험단 댓글에 `"소분하기 불편해서 고기 잘 안 샀는데 꼭 구매해야겠다"` 같은 찐 반응이 있으나 구매처·가격·DM 트리거가 없어 전환으로 이어지지 않는다. 반면 `크리에이터 F`(좋아요 11개)는 댓글 7건 중 5건이 `'듀록'` 링크를 요청했다.</p>
+        </article>
+
+        <article class="ins-card">
+          <div class="ins-num">INSIGHT 04 · ASSET ACCUMULATION</div>
+          <h3 class="ins-title">일회성 체험단 몰아 올리기보다 공구·상시 크루·프로필 동선이 자산이다</h3>
+          <div class="ins-chain">
+            <span class="ins-node">차미돈 하이라이트 0개</span> vs
+            <span class="ins-node hl-node">3사 멀티링크 + 6~9개 아카이브</span>
+          </div>
+          <p class="ins-body">경쟁사 3사는 모두 멀티링크(`litt.ly`, `linktr.ee`)와 하이라이트, 기수제 크루(`키즈 크루 4기`, `서포터즈`)를 운영한다. 카테고리에서 높은 반응과 전환을 동시 달성한 유형은 살림·전문직 공구(`크리에이터 H` 2,649, `크리에이터 D` 812)다.</p>
+        </article>
+
+        <article class="ins-card is-wide">
+          <div class="ins-num">INSIGHT 05 · HASHTAG ENTRY &amp; LEGACY</div>
+          <h3 class="ins-title">진입 태그는 초대형 레드오션이 아니라 '용도별 롱테일 + 구 브랜드 유산'에 있다</h3>
+          <div class="ins-chain">
+            <span class="ins-node">#돼지고기 75.4만</span> ·
+            <span class="ins-node">#한돈 18.8만</span> →
+            <span class="ins-node hl-node">#캠핑고기 8.1만 · #한돈선물세트 2.3만 · #돈육 1,000+(공구 밀집)</span> +
+            <span class="ins-node">#보성녹돈 5,000+ (단절 유산)</span>
+          </div>
+          <p class="ins-body">구 브랜드 `#보성녹돈`(5,000+)은 `#차미돈`(22건) 대비 227배 이상 규모이나 `@bsnokdon_official`이 2020년 중단된 채 연결이 끊겨 있다. 대형 태그 대신 목적성이 명확한 롱테일(`#캠핑고기`, `#한돈선물세트`, `#돈육`) 공략이 효율적이다.</p>
+        </article>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 02 HASHTAG SCALE & FUNNEL -->
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">02</span>
+        <span class="en">Scale &amp; Funnel Distribution</span>
+        <span class="ko">해시태그 규모 지형도 및 전환 퍼널별 반응</span>
+      </div>
+      <p class="lead-mute">표본의 극단적 우편향(평균 1,786.4 vs 중앙값 436)을 고려해 해시태그 규모는 로그 스케일, 게시물 반응은 중앙값(Median) 기준으로 대조한다.</p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px;">
+        <div>
+          <div class="mono" style="margin-bottom:14px;">A. 해시태그 게시물 규모 (LOG SCALE)</div>
+          <div id="scaleChart" class="bar-chart"></div>
+        </div>
+        <div>
+          <div class="mono" style="margin-bottom:14px;">B. 전환 퍼널별 좋아요 중앙값 (MEDIAN)</div>
+          <div id="funnelChart" class="bar-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 03 COMMENT ANALYSIS -->
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">03</span>
+        <span class="en">Comment Anatomy</span>
+        <span class="ko">실제 댓글 77건 (순수 방문자 73건) 반응 구조</span>
+      </div>
+      <p class="lead-mute">작성자 본인 답글 4건을 제외한 순수 방문자 댓글 73건을 4개 유형으로 분류해 자사(`#차미돈` 4건)와 카테고리(4건)의 질적 차이를 검증했다.</p>
+
+      <div class="stack-block">
+        <div class="stack-head">
+          <strong>자사 `#차미돈` 체험단 4건 (방문자 39건)</strong>
+          <span class="mono">실질 반응 10.3% (4건) · 품앗이 89.7% (35건)</span>
+        </div>
+        <div class="stack-bar">
+          <div class="stack-seg" style="width:5.1%;background:#ffd900;color:#000;">5.1%</div>
+          <div class="stack-seg" style="width:5.1%;background:#000000;color:#fff;">5.1%</div>
+          <div class="stack-seg" style="width:89.8%;background:#eeeeee;color:#555;">품앗이·인사·칭찬 89.7% (35건)</div>
+        </div>
+      </div>
+
+      <div class="stack-block">
+        <div class="stack-head">
+          <strong>카테고리 핵심 4건 (방문자 34건)</strong>
+          <span class="mono">실질 반응 70.6% (24건) · 논쟁 14.7% · 품앗이 14.7%</span>
+        </div>
+        <div class="stack-bar">
+          <div class="stack-seg" style="width:55.9%;background:#ffd900;color:#000;">구매관심·문의 55.9% (19건)</div>
+          <div class="stack-seg" style="width:14.7%;background:#000000;color:#fff;">14.7%</div>
+          <div class="stack-seg" style="width:14.7%;background:#777777;color:#fff;">14.7%</div>
+          <div class="stack-seg" style="width:14.7%;background:#eeeeee;color:#555;">14.7%</div>
+        </div>
+      </div>
+
+      <div class="stack-legend">
+        <span class="leg-item"><span class="leg-sw" style="background:#ffd900;"></span>구매관심·문의</span>
+        <span class="leg-item"><span class="leg-sw" style="background:#000000;"></span>독립사용경험·공감</span>
+        <span class="leg-item"><span class="leg-sw" style="background:#777777;"></span>찬반·정보논쟁</span>
+        <span class="leg-item"><span class="leg-sw" style="background:#eeeeee;"></span>품앗이·인사·칭찬</span>
+      </div>
+
+      <div class="filter-bar" id="commentFilter">
+        <button class="filter-btn active" data-f="ALL">KEY SAMPLES (12)</button>
+        <button class="filter-btn" data-f="자사">자사 #차미돈</button>
+        <button class="filter-btn" data-f="카테고리">카테고리 핵심</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:84px;">구분</th>
+            <th style="width:145px;">게시물 계정</th>
+            <th style="width:135px;">댓글 유형</th>
+            <th>실제 방문자 댓글 원문 (익명화)</th>
+          </tr>
+        </thead>
+        <tbody id="commentTable"></tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 04 COMPETITOR BENCHMARK -->
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">04</span>
+        <span class="en">Competitor Benchmark</span>
+        <span class="ko">경쟁사 3사 vs 자사 4사 공식 계정 대조</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>브랜드 (계정)</th>
+            <th class="num">팔로워</th>
+            <th>브랜드 태그</th>
+            <th class="num">최근 12 릴스</th>
+            <th>링크 · 하이라이트</th>
+            <th>일반 게시물 반응</th>
+            <th>이벤트 · 자동 DM 반응</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>정육각</strong><br><span class="mono">@jeongyookgak</span></td>
+            <td class="num">16,000</td>
+            <td>`#정육각` 2만</td>
+            <td class="num">8.3% (1/12)</td>
+            <td>자사몰 외 1 · 보유</td>
+            <td>좋아요 5~6 / 댓글 0</td>
+            <td>미관찰</td>
+          </tr>
+          <tr>
+            <td><strong>설로인</strong><br><span class="mono">@sirloin.by</span></td>
+            <td class="num">27,000</td>
+            <td>`#설로인` 1.8만</td>
+            <td class="num">66.7% (8/12)</td>
+            <td>`litt.ly` · 보유</td>
+            <td>좋아요 21 / 댓글 2</td>
+            <td><span class="tag-box hl-tag">좋아요 154 · 댓글 146</span><br><span class="mono">전체 댓글 자동 DM</span></td>
+          </tr>
+          <tr>
+            <td><strong>도드람</strong><br><span class="mono">@dodram.official</span></td>
+            <td class="num">41,000</td>
+            <td>`#도드람` 2.8만</td>
+            <td class="num">50.0% (6/12)</td>
+            <td>`linktr.ee` · 보유</td>
+            <td>좋아요 18~33 / 댓글 0~2</td>
+            <td><span class="tag-box dark-tag">좋아요 1,485 · 댓글 1,204</span><br><span class="mono">정답 1글자 퍼즐 이벤트</span></td>
+          </tr>
+          <tr class="is-self">
+            <td><strong>차미돈 (자사)</strong><br><span class="mono">@chamidon_official</span></td>
+            <td class="num"><strong>1,530</strong></td>
+            <td>`#차미돈` 100 미만</td>
+            <td class="num"><strong>91.7% (11/12)</strong></td>
+            <td>단일 링크 · <strong>하이라이트 0개</strong></td>
+            <td>좋아요 3 / 댓글 0 (자체)</td>
+            <td>미집행 (체험단 Collab만 운영)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 05 VISUAL EVIDENCE (6 REAL SCREENSHOTS) -->
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">05</span>
+        <span class="en">Visual Evidence</span>
+        <span class="ko">실제 수집 샘플 스크린샷 6건 (클릭 시 확대)</span>
+      </div>
+      <p class="lead-mute">2026-12-08 인스타그램 로그인 세션에서 직접 캡처해 `12_SNS수집분석/assets/`에 저장한 실물 증거 화면이다.</p>
+
+      <div class="shot-grid">
+        <figure class="shot-card is-self" style="margin:0;">
+          <div class="shot-top">
+            <span class="mono">SAMPLE 01 · BRAND PROFILE</span>
+            <span class="tag-box hl-tag">자사</span>
+          </div>
+          <div class="shot-img-wrap" onclick="openLightbox('../assets/sns_chamidon/01_chamidon_profile.png')">
+            <img src="../assets/sns_chamidon/01_chamidon_profile.png" alt="차미돈 공식 계정 프로필">
+          </div>
+          <figcaption class="shot-body">
+            <h3 class="shot-title">@chamidon_official 프로필 및 최근 그리드</h3>
+            <p class="shot-desc">팔로워 1,530명, 게시물 22개, 하이라이트 0개, 단일 링크(`m.chamidon.com`). 최근 11건 모두 릴스이며 11월 체험단 Collab 집중 후 사내 코미디(`EP.01~02`) 시도 중.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card is-self" style="margin:0;">
+          <div class="shot-top">
+            <span class="mono">SAMPLE 02 · BRAND COLLAB REEL</span>
+            <span class="tag-box hl-tag">자사 체험단</span>
+          </div>
+          <div class="shot-img-wrap" onclick="openLightbox('../assets/sns_chamidon/02_chamidon_collab.png')">
+            <img src="../assets/sns_chamidon/02_chamidon_collab.png" alt="차미돈 체험단 공동작업 릴스">
+          </div>
+          <figcaption class="shot-body">
+            <h3 class="shot-title">크리에이터 A × 차미돈 공동작업 (좋아요 436 · 댓글 21)</h3>
+            <p class="shot-desc">분리시트·소분팩 제품 차별점이 명확히 전달되나 구매처·자동 DM 장치가 없어 댓글 대부분(89.7%)이 품앗이·칭찬에 머무름.</p>
+            <div class="shot-quote">"소분하기 불편해서 고기 잘 안 샀는데 이건 꼭 구매해야겠어요."</div>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card" style="margin:0;">
+          <div class="shot-top">
+            <span class="mono">SAMPLE 03 · CATEGORY VIRAL</span>
+            <span class="tag-box">#돼지고기 7,146</span>
+          </div>
+          <div class="shot-img-wrap" onclick="openLightbox('../assets/sns_chamidon/03_pork_sobun_pain.png')">
+            <img src="../assets/sns_chamidon/03_pork_sobun_pain.png" alt="삼겹살 종이호일 소분 릴스">
+          </div>
+          <figcaption class="shot-body">
+            <h3 class="shot-title">크리에이터 G 종이호일 소분 팁 (좋아요 7,146)</h3>
+            <p class="shot-desc">마트 삼겹살을 직접 종이호일로 소분·냉동하는 영상 댓글에서 소비자들이 차미돈이 해결하는 3대 고통을 직접 발화함.</p>
+            <div class="shot-quote">"다 붙어서 안 떨어지고 그대로 얼어버리던데..." / "막상 먹을 때 해동 너무 불편"</div>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card" style="margin:0;">
+          <div class="shot-top">
+            <span class="mono">SAMPLE 04 · GROUP BUY FUNNEL</span>
+            <span class="tag-box">#돈육 812</span>
+          </div>
+          <div class="shot-img-wrap" onclick="openLightbox('../assets/sns_chamidon/04_donyuk_gonggu.png')">
+            <img src="../assets/sns_chamidon/04_donyuk_gonggu.png" alt="약사엄마 공구 예고 릴스">
+          </div>
+          <figcaption class="shot-body">
+            <h3 class="shot-title">크리에이터 D 약사엄마 공구 예고 (좋아요 812)</h3>
+            <p class="shot-desc">돈육 함량 98.66%·무첨가 성분 검증으로 신뢰를 구축한 뒤 오픈 알림 댓글을 유도해 방문자 댓글 9/9건(100%)이 구매 의사로 직결됨.</p>
+            <div class="shot-quote">"내일 11시 오픈! 댓글 남겨두세요" → 방문자 "❤️ 맛은 어떤가요?" / "저요"</div>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card" style="margin:0;">
+          <div class="shot-top">
+            <span class="mono">SAMPLE 05 · COMPETITOR AUTO-DM</span>
+            <span class="tag-box dark-tag">설로인 댓글 146</span>
+          </div>
+          <div class="shot-img-wrap" onclick="openLightbox('../assets/sns_chamidon/05_sirloin_autodm.png')">
+            <img src="../assets/sns_chamidon/05_sirloin_autodm.png" alt="설로인 자동 DM 이벤트">
+          </div>
+          <figcaption class="shot-body">
+            <h3 class="shot-title">@sirloin.by AI 릴스 + 전체 댓글 자동 DM (17시간 전)</h3>
+            <p class="shot-desc">일반 레시피(댓글 2개)와 달리 친구 태그 이벤트 + 모든 댓글에 연말 기획전·쿠폰 자동 DM을 결합해 17시간 만에 댓글 146개 확보.</p>
+            <div class="shot-quote">"댓글을 남겨주신 모든 분에게 자동 DM으로 연말 기획전 소식을 안내드립니다."</div>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card" style="margin:0;">
+          <div class="shot-top">
+            <span class="mono">SAMPLE 06 · COMPETITOR QUIZ</span>
+            <span class="tag-box dark-tag">도드람 댓글 1,204</span>
+          </div>
+          <div class="shot-img-wrap" onclick="openLightbox('../assets/sns_chamidon/06_dodram_puzzle.png')">
+            <img src="../assets/sns_chamidon/06_dodram_puzzle.png" alt="도드람 퍼즐 댓글 이벤트">
+          </div>
+          <figcaption class="shot-body">
+            <h3 class="shot-title">@dodram.official 초저허들 퍼즐 이벤트 (좋아요 1,485)</h3>
+            <p class="shot-desc">신제품 공지(댓글 0개) 대비 정답 번호 1글자("2번")로 참여 장벽을 낮춰 대규모 댓글·친구 태그로 계정 활성도를 끌어올림.</p>
+            <div class="shot-quote">"2번 ❤️❤️❤️" / "주말에 소떡소떡 만들어 먹으면 맛있겠어요"</div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 06 STRATEGIC OPTIONS -->
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">06</span>
+        <span class="en">Strategic Alternatives</span>
+        <span class="ko">실행 대안 시나리오 비교 (2안 대조)</span>
+      </div>
+      <div class="opt-grid">
+        <div class="opt-card">
+          <span class="tag-box hl-tag">OPTION A · 단기 · 저비용</span>
+          <h3>전환 퍼널 정비 + 소분 고통 훅 릴스</h3>
+          <div class="opt-row"><span class="opt-k">CORE ACTION</span>`@chamidon_official` 하이라이트(분리시트·선물·해동법) + 멀티링크 정비, "종이호일 소분 고통 vs 차미돈" 15초 릴스 + 설로인식 댓글 자동 DM 쿠폰/체험팩</div>
+          <div class="opt-row"><span class="opt-k">EXPECTED EFFECT</span>기존 유입 방문자의 자사몰 전환율 개선 및 자체 릴스의 제품 적합도 회복</div>
+          <div class="opt-row"><span class="opt-k">RISK / COUNTER-ARGUMENT</span>자동 DM·쿠폰은 체리피커 비중이 높고, 소분 팁 관심층이 마트 초저가 지향이면 중가 소분육 전환이 낮을 수 있음</div>
+        </div>
+        <div class="opt-card">
+          <span class="tag-box dark-tag">OPTION B · 중기 · 매출 및 UGC</span>
+          <h3>살림·육아 공구 + 기수제 크루 전환</h3>
+          <div class="opt-row"><span class="opt-k">CORE ACTION</span>일회성 체험단 Collab 몰아 올리기 축소 → `크리에이터 D`·`크리에이터 H` 유형 살림·육아 인플루언서 1차 파일럿 공구 + `차미돈 집밥 크루` 기수제 운영</div>
+          <div class="opt-row"><span class="opt-k">EXPECTED EFFECT</span>단기 주문 볼륨 확보와 함께 실제 구매자 기반 순수 UGC(현재 0%) 동시 축적</div>
+          <div class="opt-row"><span class="opt-k">RISK / COUNTER-ARGUMENT</span>공구 수수료·할인 마진 압박 및 공구 종료 후 정상가 재구매율 저하 가능성</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 07 RED-TEAM -->
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">07</span>
+        <span class="en">Red-Team &amp; Unknowns</span>
+        <span class="ko">자가 비판 및 미확인 영역</span>
+      </div>
+      <div class="redteam-box">
+        <div class="mono">LIMITATIONS — DO NOT OVER-INTERPRET</div>
+        <ul>
+          <li><strong>가장 강력한 반론</strong>: 본 보고서는 1회성 소표본 스냅샷(게시물 18건, 댓글 77건, 경쟁사 3사 6건)이다. 좋아요·댓글 수(특히 이벤트 댓글)가 실제 매출 전환으로 이어진다는 인과를 증명하지 못한다.</li>
+          <li><strong>데이터·전제 결함</strong>: 로그인 계정의 개인화 알고리즘 및 수집 시점(2026-12-08) 트렌드 영향이 존재하며, 자사 자체 릴스(22시간 전)와 체험단(3~4주 전) 간 경과 시간 차이를 통제하지 못했다.</li>
+          <li><strong>미확인 영역 (후속 확인 필요)</strong>: 릴스 조회수·저장수·공유수(비공개 인사이트), 작성자 팔로워 수 대비 참여율(ER), 경쟁사 3사의 Meta 유료 광고 집행 소재, 차미돈 자사몰(`chamidon.com`) 실제 유입·주문 전환율.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>(주)지비오 · 차미돈 SNS 수집·탐색·경쟁사 종합 분석 보고서 v1.0</span>
+      <span>FORMAT: FOUNDATION 02 (SWISS GRID) · NO ITALIC</span>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="확대 스크린샷">
+  </div>
+
+  <script>
+    const scaleData = [
+      { name: "#돼지고기", val: 754000, label: "75.4만", meta: "릴스 91.7%", cls: "" },
+      { name: "#한돈", val: 188000, label: "18.8만", meta: "릴스 95.8%", cls: "is-mid" },
+      { name: "#캠핑고기", val: 81000, label: "8.1만", meta: "롱테일", cls: "is-mid" },
+      { name: "#한돈선물세트", val: 23000, label: "2.3만", meta: "롱테일", cls: "is-low" },
+      { name: "#보성녹돈 (구)", val: 5000, label: "5,000+", meta: "2020 중단", cls: "is-soft" },
+      { name: "#돈육", val: 1000, label: "1,000+", meta: "공구 밀집", cls: "is-low" },
+      { name: "#지비오 (혼재)", val: 100, label: "100+", meta: "타업종 혼재", cls: "is-soft" },
+      { name: "#차미돈 (자사)", val: 22, label: "100 미만", meta: "그리드 22건", cls: "is-accent" }
+    ];
+
+    const funnelData = [
+      { name: "오프라인 위치태그", val: 12000, label: "12,000개", meta: "n=1", cls: "" },
+      { name: "프로필링크·공구", val: 2649, label: "2,649개", meta: "n=1", cls: "is-accent" },
+      { name: "정보·살림 바이럴", val: 2355, label: "2,355개", meta: "n=4", cls: "is-mid" },
+      { name: "공구예고 알림댓글", val: 812, label: "812개", meta: "n=1", cls: "is-accent" },
+      { name: "프로필링크 일반", val: 710.5, label: "710.5개", meta: "n=2", cls: "is-low" },
+      { name: "체험단 Collab", val: 207, label: "207개", meta: "n=4/5", cls: "is-low" },
+      { name: "공식 브랜딩", val: 35.5, label: "35.5개", meta: "n=2", cls: "is-soft" },
+      { name: "댓글 자동 DM", val: 9, label: "9개", meta: "댓글 71% 링크", cls: "is-soft" }
+    ];
+
+    const keyComments = [
+      { grp: "자사", author: "크리에이터 A", type: "구매관심·문의", hl: true, text: "헐~~ 대박!!! 주부 마음을 어쩜 이리도 잘 헤아리셨을까. 소분하기 불편해서 고기 잘 안 샀는데 이건 꼭 구매해야겠어요." },
+      { grp: "자사", author: "크리에이터 E", type: "구매관심·문의", hl: true, text: "오 맛있겠어요 기억할께요 차미돈!!!" },
+      { grp: "자사", author: "크리에이터 C", type: "독립사용경험·공감", hl: false, text: "워킹맘들 밥 해먹기 쉽지 않은데 딱이에요" },
+      { grp: "자사", author: "크리에이터 B", type: "품앗이·인사·칭찬", hl: false, text: "분리시트와 소분팩으로 되어있어 선물로도 넘 좋을거같아여!" },
+      { grp: "자사", author: "크리에이터 E", type: "품앗이·인사·칭찬", hl: false, text: "패키지도 너무 정성아니예요? 선물용으로 보내도 될 거 같은데요" },
+      { grp: "카테고리", author: "크리에이터 G", type: "독립사용경험·공감", hl: true, text: "다 붙어서 안 떨어지고 그대로 얼어버리던데... 안 그래요???" },
+      { grp: "카테고리", author: "크리에이터 G", type: "독립사용경험·공감", hl: true, text: "저 모양대로 꽁꽁 얼어서 막상 먹을 때 너무 불편하던데 다들 드실 땐 어떻게 해동하시나요????" },
+      { grp: "카테고리", author: "크리에이터 G", type: "독립사용경험·공감", hl: true, text: "이렇게 얼려 두고 언제까지 먹어야 할까요?? 냉동실에 뒀는데 냄새가 난 적이 있어가지구ㅜㅜ" },
+      { grp: "카테고리", author: "크리에이터 G", type: "찬반·정보논쟁", hl: false, text: "냉장을 굳이 싸다고 대량으로 사서 냉동해서 맛없게 먹기 ㅋㅋ" },
+      { grp: "카테고리", author: "크리에이터 D", type: "구매관심·문의", hl: true, text: "❤️ 맛은 어떤가요? / 저요 (방문자 9건 전원 공구 오픈 알림 신청 및 문의)" },
+      { grp: "카테고리", author: "크리에이터 H", type: "구매관심·문의", hl: false, text: "그냥 구워 먹는 건 냄새 날까요? / 냄비 정보 궁금해요~~" },
+      { grp: "카테고리", author: "크리에이터 F", type: "구매관심·문의", hl: true, text: "듀록 (좋아요 11개 게시물에서 방문자 댓글 7건 중 5건이 DM 링크 키워드 요청)" }
+    ];
+
+    function renderBars(elId, rows, maxVal) {
+      const maxLog = Math.log10(maxVal);
+      document.getElementById(elId).innerHTML = rows.map(r => {
+        const pct = Math.max(7, (Math.log10(Math.max(5, r.val)) / maxLog) * 100);
+        return `<div class="bar-row">
+          <div class="bar-name">${r.name}</div>
+          <div class="bar-track"><div class="bar-fill ${r.cls}" style="width:${pct.toFixed(1)}%;"></div></div>
+          <div class="bar-num">${r.label}</div>
+          <div class="bar-meta">${r.meta}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderComments(filter) {
+      const list = filter === "ALL" ? keyComments : keyComments.filter(c => c.grp === filter);
+      document.getElementById("commentTable").innerHTML = list.map(c => `
+        <tr class="${c.grp === '자사' ? 'is-self' : ''}">
+          <td><span class="tag-box ${c.grp === '자사' ? 'hl-tag' : ''}">${c.grp}</span></td>
+          <td><strong>${c.author}</strong></td>
+          <td><span class="tag-box ${c.hl ? 'dark-tag' : ''}">${c.type}</span></td>
+          <td>${c.text}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("commentFilter").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("filter-btn")) return;
+      document.querySelectorAll("#commentFilter .filter-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      renderComments(e.target.dataset.f);
+    });
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    renderBars("scaleChart", scaleData, 754000);
+    renderBars("funnelChart", funnelData, 12000);
+    renderComments("ALL");
+  </script>
+</body>
+</html>

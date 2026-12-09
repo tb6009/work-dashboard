@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>에버티(EVERTEA) 4대 데이터셋 탐색적 분석(EDA) — Foundation 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg-desk: #f0eee9; --bg: #ffffff; --fg: #000000;
+      --mute: #8a8a8a; --mute-25: #bfbfbf; --mute-10: #fafafa;
+      --line: #e6e6e6; --line-soft: #f0f0f0; --accent: #ffd900;
+      --ko: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+      --en: 'DM Sans', 'Pretendard Variable', system-ui, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+    * { box-sizing: border-box; font-style: normal !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+    html, body { margin: 0; padding: 0; background: var(--bg-desk); color: var(--fg); }
+    body { font-family: var(--ko); font-size: 16.5px; line-height: 1.66; -webkit-font-smoothing: antialiased; padding: 28px 24px 80px; }
+
+    .desk-nav { max-width: 1140px; margin: 0 auto 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .desk-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+    .desk-links a { font-size: 14px; color: var(--mute); text-decoration: none; border-bottom: none; }
+    .desk-links a:hover { color: var(--fg); }
+    .print-btn { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; padding: 8px 15px; border: 1px solid var(--fg); background: var(--bg); color: var(--fg); cursor: pointer; }
+    .print-btn:hover { background: var(--fg); color: var(--bg); }
+
+    .page { max-width: 1140px; margin: 0 auto; background: var(--bg); border: 1px solid var(--line); }
+    .grid-index { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; padding: 18px 68px; border-bottom: 1px solid var(--fg); font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--mute); }
+    .grid-index span { border-top: 1px solid var(--line); padding-top: 5px; }
+
+    .running-head { padding: 22px 68px 0; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--mute); text-transform: uppercase; }
+    .masthead { padding: 48px 68px 44px; }
+    h1 { margin: 0 0 14px; font-size: 40px; font-weight: 400; letter-spacing: -0.025em; line-height: 1.18; }
+    .sub { margin: 0; font-size: 17px; color: var(--fg); max-width: 70ch; }
+    .meta-line { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 18px; font-family: var(--mono); font-size: 11.5px; color: var(--mute); }
+    .hl { background-image: linear-gradient(transparent 56%, rgba(255,217,0,0.72) 56%, rgba(255,217,0,0.72) 92%, transparent 92%); padding-inline: 0.06em; }
+
+    .rule { height: 1px; background: var(--line); margin: 0 68px; border: 0; }
+    .sec { padding: 52px 68px; }
+    .sec-label { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+    .sec-label .num { font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: 0.08em; }
+    .sec-label .en { font-family: var(--en); font-size: 13.5px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+    .sec-label .ko { font-size: 15px; color: var(--mute); }
+    .mono { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--mute); text-transform: uppercase; }
+    .lead-mute { font-size: 15px; color: var(--mute); margin: 0 0 26px; max-width: 72ch; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding-bottom: 28px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .kpi-v { font-family: var(--en); font-size: 34px; font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 6px; }
+    .kpi-v span { font-size: 15px; color: var(--mute); }
+    .kpi-s { font-size: 13.5px; color: var(--mute); margin-top: 6px; line-height: 1.48; }
+
+    .bar-chart { display: flex; flex-direction: column; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: 165px 1fr 90px 85px; gap: 12px; align-items: center; }
+    .bar-name { font-size: 14px; font-weight: 500; }
+    .bar-track { height: 18px; background: #f2f2f2; width: 100%; border: 1px solid #e0e0e0; }
+    .bar-fill { height: 100%; background: var(--fg); }
+    .bar-fill.is-accent { background: var(--accent); border-right: 1px solid var(--fg); }
+    .bar-fill.is-mid { background: #444444; }
+    .bar-fill.is-low { background: #8a8a8a; }
+    .bar-num { font-family: var(--en); font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+    .bar-meta { font-family: var(--mono); font-size: 11px; color: var(--mute); text-align: right; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+    th { border-bottom: 1px solid var(--fg); padding: 0 10px 10px 0; text-align: left; font-family: var(--mono); font-size: 11px; color: var(--mute); letter-spacing: 0.05em; text-transform: uppercase; }
+    td { border-top: 1px solid var(--line); padding: 12px 10px 12px 0; text-align: left; vertical-align: top; }
+    tbody tr:first-child td { border-top: none; }
+    tbody tr:hover td { background: var(--mute-10); }
+    td.num, th.num { text-align: right; }
+    tr.is-self td { background: rgba(255, 217, 0, 0.14); }
+    .tag-box { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 7px; border: 1px solid var(--line); background: var(--mute-10); white-space: nowrap; }
+    .tag-box.hl-tag { background: var(--accent); border-color: var(--fg); color: var(--fg); font-weight: 600; }
+    .tag-box.dark-tag { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+
+    .shot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .shot-card { border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; }
+    .shot-card.is-self { border-color: var(--fg); }
+    .shot-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--mute-10); }
+    .shot-img-wrap { background: #f4f4f4; border-bottom: 1px solid var(--line); overflow: hidden; cursor: zoom-in; aspect-ratio: 16 / 10; }
+    .shot-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .shot-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .shot-title { font-size: 14px; font-weight: 600; margin: 0; }
+    .shot-desc { font-size: 12.5px; color: #333333; margin: 0; line-height: 1.5; }
+
+    .hyp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .hyp-card { border: 1px solid var(--fg); padding: 20px; background: var(--bg); }
+    .hyp-card h3 { margin: 6px 0 12px; font-size: 16px; font-weight: 600; }
+    .hyp-p { font-size: 13.5px; margin: 0 0 10px; line-height: 1.55; }
+
+    .redteam-box { border: 1px solid var(--fg); padding: 24px 26px; background: var(--mute-10); }
+    .redteam-box ul { margin: 10px 0 0; padding-left: 20px; }
+    .redteam-box li { margin-bottom: 7px; font-size: 14px; }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.86); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 28px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96%; max-height: 92vh; border: 1px solid #ffffff; }
+
+    footer { padding: 24px 68px 36px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--mute); }
+
+    @page { size: A4; margin: 12mm; }
+    @media (max-width: 900px) {
+      .grid-index, .running-head, .masthead, .sec, footer { padding-left: 22px; padding-right: 22px; }
+      .rule { margin: 0 22px; }
+      .kpi-row, .shot-grid, .hyp-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .desk-nav { display: none !important; }
+      html, body { background: #ffffff !important; padding: 0 !important; }
+      .page { border: none !important; max-width: 100% !important; }
+      .grid-index, .running-head, .masthead, .sec, footer { padding-left: 20px !important; padding-right: 20px !important; }
+      .rule { margin: 0 20px !important; }
+      .shot-card, .hyp-card, .bar-row, .redteam-box { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="desk-nav">
+    <div class="desk-links">
+      <a href="../dashboard.html">← 9개사 3-Track 대시보드</a>
+      <a href="05_에버티.html">에버티 통합 브리핑</a>
+      <a href="../md/03_에버티_탐색적_데이터분석_EDA.md" target="_blank">원본 EDA MD</a>
+      <a href="../md/04_depth3_pruned_edges.csv" target="_blank">Depth 3 CSV</a>
+    </div>
+    <button class="print-btn" onclick="window.print()">PRINT / SAVE PDF</button>
+  </nav>
+
+  <main class="page">
+    <div class="grid-index" aria-hidden="true">
+      <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span>
+      <span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span>
+    </div>
+
+    <div class="running-head">
+      <span>16_JINIIUS / 05_EVERTEA / 13_DEEP RESEARCH</span>
+      <span>EXPLORATORY DATA ANALYSIS (EDA) · FOUNDATION 02 · 2026-12-09</span>
+    </div>
+
+    <header class="masthead">
+      <h1>에버티(EVERTEA) 4대 데이터셋<br><span class="hl">탐색적 데이터 분석 (EDA)</span></h1>
+      <p class="sub">네이버·구글 Depth 1~3 보정 인텐트(366건), 자사몰·스마트스토어 실물 SKU 리뷰(2,959건), Meta 광고 라이브러리 5사(87개), 인스타그램 시각 레퍼런스 6건의 분포와 교차 정합성을 실측 집계한다.</p>
+      <div class="meta-line">
+        <span>INTENT EDGES: 356 VALID (314 UNIQUE)</span>
+        <span>SKU REVIEWS: 2,959 (AVG 4.93)</span>
+        <span>META ADS: 87 (5 BRANDS)</span>
+        <span>INSTA REFS: 6 SHOTS</span>
+      </div>
+    </header>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">01</span>
+        <span class="en">Key EDA Metrics</span>
+        <span class="ko">4대 데이터셋 실측 핵심 지표</span>
+      </div>
+      <div class="kpi-row">
+        <div>
+          <div class="mono">DEPTH 1~3 VALIDITY</div>
+          <div class="kpi-v">97.3<span>%</span></div>
+          <div class="kpi-s">366건 중 유효 356건 · Depth 2~3 표류율 0.0% · 카페대체+저당 75.3%</div>
+        </div>
+        <div>
+          <div class="mono">SKU REVIEW RATING</div>
+          <div class="kpi-v">4.93 <span>/ 5.0</span></div>
+          <div class="kpi-s">핵심 11개 항목 리뷰 2,959건 (중앙값 258건 · 스마트스토어 1위 스윗티 344건)</div>
+        </div>
+        <div>
+          <div class="mono">EVERTEA AD CONCENTRATION</div>
+          <div class="kpi-v">94.7<span>%</span></div>
+          <div class="kpi-s">활성 19개 중 18개가 시즌 티캘린더 · 리뷰 상위 상시 SKU 광고 0.0%</div>
+        </div>
+        <div>
+          <div class="mono">INSTA FORMAT SPLIT</div>
+          <div class="kpi-v">2.49<span>x /</span> 79.1<span>%</span></div>
+          <div class="kpi-s">레시피 릴스 공유/좋아요 2.49배 vs 자동 DM 릴스 댓글/좋아요 79.1%</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">02</span>
+        <span class="en">Intent &amp; Ad Distribution</span>
+        <span class="ko">소비자 의도 축(n=314) 및 Meta 광고 5사 점유율</span>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px;">
+        <div>
+          <div class="mono" style="margin-bottom:14px;">A. 고유 유효 파생어 314개 의도 축 분포</div>
+          <div id="intentChart" class="bar-chart"></div>
+        </div>
+        <div>
+          <div class="mono" style="margin-bottom:14px;">B. Meta 광고 라이브러리 5사 활성 광고 (총 87개)</div>
+          <div id="adChart" class="bar-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">03</span>
+        <span class="en">Real SKU Reviews (Proxy)</span>
+        <span class="ko">에버티 실물 SKU 리뷰 분포 (자사몰 + 스마트스토어)</span>
+      </div>
+      <p class="lead-mute">공개 리뷰 수는 내부 정산 매출액과 구분되는 대리 지표(Proxy)다. 자사몰 통합 리뷰와 스마트스토어 개별 SKU 리뷰를 나란히 대조한다.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>제품군</th>
+            <th>상품명</th>
+            <th>채널</th>
+            <th class="num">가격</th>
+            <th class="num">리뷰 수</th>
+            <th class="num">평점</th>
+            <th>집계 구분</th>
+          </tr>
+        </thead>
+        <tbody id="skuTable"></tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">04</span>
+        <span class="en">Visual Communication Refs</span>
+        <span class="ko">인스타그램 티 고반응 시각 레퍼런스 6건 (클릭 확대)</span>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot-card" style="margin:0;">
+          <div class="shot-top"><span class="mono">R01 · #블렌딩티</span><span class="tag-box">좋아요 118</span></div>
+          <div class="shot-img-wrap" onclick="openLightbox('../assets/evertea_insta_refs/01_blending_editorial.png')"><img src="../assets/evertea_insta_refs/01_blending_editorial.png" alt="R01"></div>
+          <figcaption class="shot-body"><h3 class="shot-title">크리에이터 A (캐러셀)</h3><p class="shot-desc">유리 다기 원물 클로즈업 + 인공가향 vs 원물 블렌딩 에디토리얼 서사.</p></figcaption>
+        </figure>
+        <figure class="shot-card" style="margin:0;">
+          <div class="shot-top"><span class="mono">R02 · 자동 DM 전환</span><span class="tag-box hl-tag">댓글/좋아요 79.1%</span></div>
+          <div class="shot-img-wrap" onclick="openLightbox('../assets/evertea_insta_refs/02_blending_autodm.png')"><img src="../assets/evertea_insta_refs/02_blending_autodm.png" alt="R02"></div>
+          <figcaption class="shot-body"><h3 class="shot-title">크리에이터 B (릴스 · 댓글 223)</h3><p class="shot-desc">붉은 아이스티 + 굵은 자막 + '스윗' 댓글 자동 DM 장기 전환.</p></figcaption>
+        </figure>
+        <figure class="shot-card" style="margin:0;">
+          <div class="shot-top"><span class="mono">R03 · 레시피 바이럴</span><span class="tag-box dark-tag">공유 5,160 (2.49x)</span></div>
+          <div class="shot-img-wrap" onclick="openLightbox('../assets/evertea_insta_refs/03_milktea_viral_omuk.png')"><img src="../assets/evertea_insta_refs/03_milktea_viral_omuk.png" alt="R03"></div>
+          <figcaption class="shot-body"><h3 class="shot-title">@omuk.official (릴스 · 좋아요 2,074)</h3><p class="shot-desc">1인칭 실전 레시피 실험 톤으로 공유·지인 태그 폭발.</p></figcaption>
+        </figure>
+        <figure class="shot-card" style="margin:0;">
+          <div class="shot-top"><span class="mono">R04 · #티백선물</span><span class="tag-box hl-tag">댓글/좋아요 53.8%</span></div>
+          <div class="shot-img-wrap" onclick="openLightbox('../assets/evertea_insta_refs/04_gift_caffeinefree.png')"><img src="../assets/evertea_insta_refs/04_gift_caffeinefree.png" alt="R04"></div>
+          <figcaption class="shot-body"><h3 class="shot-title">크리에이터 C (캐러셀 · 댓글 50)</h3><p class="shot-desc">화이트 박스 + 카페인프리·무설탕 → 임산부·야간 선물 공감.</p></figcaption>
+        </figure>
+        <figure class="shot-card is-self" style="margin:0;">
+          <div class="shot-top"><span class="mono">R05 · 자사 기준</span><span class="tag-box hl-tag">자사 1위 (174)</span></div>
+          <div class="shot-img-wrap" onclick="openLightbox('../assets/evertea_insta_refs/05_evertea_calendar_self.png')"><img src="../assets/evertea_insta_refs/05_evertea_calendar_self.png" alt="R05"></div>
+          <figcaption class="shot-body"><h3 class="shot-title">@everteaofficial (캐러셀 · 댓글 19)</h3><p class="shot-desc">자개 십장생도 티캘린더 ('정보' 댓글 13건, 댓글/좋아요 10.9%).</p></figcaption>
+        </figure>
+        <figure class="shot-card" style="margin:0;">
+          <div class="shot-top"><span class="mono">R06 · 선물 협찬 릴스</span><span class="tag-box">댓글/좋아요 59.8%</span></div>
+          <div class="shot-img-wrap" onclick="openLightbox('../assets/evertea_insta_refs/06_gift_flower_ooroom.png')"><img src="../assets/evertea_insta_refs/06_gift_flower_ooroom.png" alt="R06"></div>
+          <figcaption class="shot-body"><h3 class="shot-title">@ooroom_home (릴스 · 댓글 52)</h3><p class="shot-desc">꽃차 만개 시각 연출 + 명절 첫인사 선물 구매 고려 댓글.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">05</span>
+        <span class="en">Alternative Hypotheses</span>
+        <span class="ko">탐색 단계 대안 가설 (확정 결론 전 검증 과제)</span>
+      </div>
+      <div class="hyp-grid">
+        <div class="hyp-card">
+          <span class="tag-box hl-tag">Q1 · 광고 94.7% 시즌 편중</span>
+          <h3>왜 상시 SKU 광고가 0개인가?</h3>
+          <p class="hyp-p"><strong>가설 A (리소스 공백)</strong>: 연말 선물 집중으로 상시 스윗티·밀크티백 소재 제작이 밀렸다.</p>
+          <p class="hyp-p"><strong>가설 B (마진 구조)</strong>: 단품(1.8만)은 CPA 마진이 얇고 객단가 높은 티캘린더·100원딜만 ROAS가 나온다.</p>
+        </div>
+        <div class="hyp-card">
+          <span class="tag-box dark-tag">Q2 · 알디프·타바론 광고 0개</span>
+          <h3>진짜 유료 광고 빈 공간인가?</h3>
+          <p class="hyp-p"><strong>가설 A (선점 기회)</strong>: 프리미엄 블렌딩티 경쟁사가 빠진 Meta 지면을 저단가로 선점할 시점이다.</p>
+          <p class="hyp-p"><strong>가설 B (채널 차이)</strong>: 두 브랜드는 Meta 대신 카톡 선물하기·네이버 브랜드검색·오프라인에 집중 중이다.</p>
+        </div>
+        <div class="hyp-card">
+          <span class="tag-box">Q3 · 오설록 제로슈가 7kcal</span>
+          <h3>에버티 밀크티백에 위협인가?</h3>
+          <p class="hyp-p"><strong>가설 A (직접 위협)</strong>: '냉침 불필요·제로슈가' 선점에 맞대응하지 않으면 수요를 뺏긴다.</p>
+          <p class="hyp-p"><strong>가설 B (시장 확대)</strong>: 호지차와 얼그레이·스윗티는 향미가 달라 오히려 제로슈가 티 전체 시장을 키운다.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="sec">
+      <div class="sec-label">
+        <span class="num">06</span>
+        <span class="en">Red-Team &amp; Unknowns</span>
+        <span class="ko">자가 비판 및 미확인 영역</span>
+      </div>
+      <div class="redteam-box">
+        <div class="mono">LIMITATIONS — EXPLORATORY STAGE</div>
+        <ul>
+          <li><strong>가장 강력한 반론</strong>: B2C 리뷰 수와 검색 파생어만으로 에버티 실제 매출 1위 차종을 확정할 수 없다. `5,000 Cafe Partners` B2B 업소용 SKU가 실제 전체 매출 1위일 가능성이 있다.</li>
+          <li><strong>데이터 결함</strong>: 쿠팡 로켓배송·카카오톡 선물하기 개별 리뷰 수와 네이버 검색광고 월간 절대 검색량이 미포함되었으며, 자사몰 리뷰는 시리즈 통합(Crema) 집계다.</li>
+          <li><strong>후속 검증 영역</strong>: B2B vs B2C 매출 비중, `100원 샘플러` 유입 고객의 본품 재구매율, Depth 5~6 심층 롱테일 확장.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>에버티(EVERTEA) 4대 데이터셋 탐색적 데이터 분석 (EDA)</span>
+      <span>FORMAT: FOUNDATION 02 · PRINT COLOR EXACT · NO ITALIC</span>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()"><img id="lightboxImg" src="" alt="확대"></div>
+
+  <script>
+    const intentRows = [
+      { name: "프랜차이즈·경쟁기준", val: 123, label: "123개", meta: "39.2%", cls: "is-accent" },
+      { name: "칼로리·당류·저당", val: 87, label: "87개", meta: "27.7%", cls: "" },
+      { name: "카페인·임산부·디카페인", val: 60, label: "60개", meta: "19.1%", cls: "is-mid" },
+      { name: "추출·냉침·레시피", val: 53, label: "53개", meta: "16.9%", cls: "is-mid" },
+      { name: "대체·단종·추천·비교", val: 35, label: "35개", meta: "11.1%", cls: "is-low" }
+    ];
+    const adRows = [
+      { name: "오설록 (파트너십 집행)", val: 37, label: "37개", meta: "42.5%", cls: "" },
+      { name: "티젠 (파트너십 집행)", val: 31, label: "31개", meta: "35.6%", cls: "is-mid" },
+      { name: "에버티 (94.7% 티캘린더)", val: 19, label: "19개", meta: "21.8%", cls: "is-accent" },
+      { name: "알디프 (비집행)", val: 0, label: "0개", meta: "0.0%", cls: "is-low" },
+      { name: "타바론 (비집행)", val: 0, label: "0개", meta: "0.0%", cls: "is-low" }
+    ];
+    const skus = [
+      { grp:"밀크티백", name:"밀크티백 시리즈 6종 (얼그레이바닐라·아쌈·루이보스 등)", ch:"evertea.co.kr", price:"18,000원", rev:542, rat:"4.90", type:"통합리뷰", self:true },
+      { grp:"샘플러", name:"샘플룸 6종 (10g 5잔 · 100원딜 브릿지)", ch:"evertea.co.kr", price:"2,000원", rev:435, rat:"4.90", type:"통합리뷰", self:false },
+      { grp:"제로슈가 스윗티", name:"제로슈가 스윗티 24티백 2개 선택 (자몽허니·캐모마일·히비스커스)", ch:"스마트스토어", price:"31,500원", rev:344, rat:"4.90", type:"개별 1위", self:true },
+      { grp:"티에스프레소", name:"티에스프레소 (코리안브렉퍼스트·말차·히비스커스 24스틱)", ch:"evertea.co.kr", price:"37,000원", rev:296, rat:"5.00", type:"통합리뷰", self:false },
+      { grp:"플레이버드티", name:"피치향우롱차 24티백 (스마트스토어 196개 별도)", ch:"evertea.co.kr", price:"24,000원", rev:263, rat:"5.00", type:"개별 최강", self:true },
+      { grp:"허브블렌드", name:"히비스커스블렌드 24티백", ch:"evertea.co.kr", price:"24,000원", rev:258, rat:"5.00", type:"개별집계", self:false },
+      { grp:"밀크티백", name:"밀크티 티백 2개 세트 (7종)", ch:"스마트스토어", price:"26,000원", rev:211, rat:"4.89", type:"개별 2위", self:true },
+      { grp:"허브블렌드", name:"캐모마일블렌드 24티백+맛보기 (논카페인)", ch:"스마트스토어", price:"18,750원", rev:200, rat:"4.94", type:"개별 3위", self:false },
+      { grp:"선물세트", name:"웰니스 티캘린더 십장생 에디션 (월간 베스트 1위)", ch:"evertea.co.kr", price:"35,000원", rev:155, rat:"5.00", type:"개별집계", self:true },
+      { grp:"허브블렌드", name:"민트블렌드 24티백+맛보기", ch:"스마트스토어", price:"18,750원", rev:149, rat:"4.79", type:"개별 5위", self:false },
+      { grp:"제로슈가 스윗티", name:"스윗히비스커스블렌드 24티백+맛보기", ch:"스마트스토어", price:"18,750원", rev:106, rat:"4.90", type:"개별 6위", self:false }
+    ];
+
+    function renderBars(id, rows, maxVal) {
+      document.getElementById(id).innerHTML = rows.map(r => {
+        const pct = r.val === 0 ? 0 : Math.max(4, (r.val / maxVal) * 100);
+        return `<div class="bar-row">
+          <div class="bar-name">${r.name}</div>
+          <div class="bar-track"><div class="bar-fill ${r.cls}" style="width:${pct.toFixed(1)}%;"></div></div>
+          <div class="bar-num">${r.label}</div>
+          <div class="bar-meta">${r.meta}</div>
+        </div>`;
+      }).join("");
+    }
+    document.getElementById("skuTable").innerHTML = skus.map(s => `
+      <tr class="${s.self ? 'is-self' : ''}">
+        <td><span class="tag-box ${s.self ? 'hl-tag' : ''}">${s.grp}</span></td>
+        <td><strong>${s.name}</strong></td>
+        <td>${s.ch}</td>
+        <td class="num">${s.price}</td>
+        <td class="num"><strong>${s.rev.toLocaleString()}</strong></td>
+        <td class="num">${s.rat}</td>
+        <td>${s.type}</td>
+      </tr>
+    `).join("");
+
+    function openLightbox(src) { document.getElementById("lightboxImg").src = src; document.getElementById("lightbox").classList.add("open"); }
+    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+
+    renderBars("intentChart", intentRows, 123);
+    renderBars("adChart", adRows, 37);
+  </script>
+</body>
+</html>

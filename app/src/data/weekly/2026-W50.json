@@ -5,18 +5,18 @@
     "to": "2026-12-13"
   },
   "status": "current",
-  "summary": "주초에는 의왕시 디자인터칭데이 9개사 1차 종합분석과 jiniius 인텐트 군집 분석을 진행했고, 차미돈(지비오) SNS 수집·분석 페이지를 만들어 지니어스 사이트에 공개 배포했다. 063은 Vercel Pro 전환 뒤 정적 페이지 구조로 바꿨다. 12/9에는 기람테크 견적 v2.7·WBS·세부견적 PDF를 만들고, 20_DESIGN 지식 보강과 design-knowledge 플러그인을 정리했다.",
+  "summary": "주초에는 의왕시 디자인터칭데이 9개사 분석과 차미돈·에버티 심층 페이지를 만들어 지니어스 사이트에 공개했다. 기람테크는 견적 v2.7·WBS를 정리하고, Foundation 회사 소개자료를 v1.4까지 고친 뒤 「안전환경 기술」 브랜드 콘셉트 PT와 기업 메인페이지 v0.7을 만들었다. 후반에는 CREUS 심층리서치, 0812 저자 교정 패턴의 문체 정본 반영, 교내 정책연구 인계를 진행했다.",
   "kpis": {
-    "activeProjects": 12,
+    "activeProjects": 15,
     "sessions": 0,
     "newProjects": 3,
-    "filesChanged": 400
+    "filesChanged": 630
   },
   "daily": [
     {
       "date": "2026-12-07",
       "weekday": "월",
-      "filesChanged": 282,
+      "filesChanged": 281,
       "topProjectIds": [
         "0310",
         "16",
@@ -283,11 +283,12 @@
     {
       "date": "2026-12-09",
       "weekday": "수",
-      "filesChanged": 97,
+      "filesChanged": 177,
       "topProjectIds": [
         "0310",
         "03",
         "1300",
+        "1303",
         "063",
         "16",
         "081",
@@ -303,12 +304,17 @@
         },
         {
           "projectId": "03",
-          "did": "WBS 스프레드시트 · WBS 작성 이력과 갱신 규칙 · 웹8카드 상세 원고 · 기람테크 — 제공 원본·기술도식 정밀 대조 · 디자인 고도화 검토",
+          "did": "WBS 스프레드시트 · WBS 작성 이력과 갱신 규칙 · 웹8카드 상세 원고 · 기람테크 — 제공 원본·기술도식 정밀 대조 · 디자인 고도화 검토 · 기람테크 거래명세서 기준 콘텐츠 패키지와 기술조사 반영",
           "logFilePath": "/Users/jinhyunpark/Documents/cloude_Code/docs/logs/20261209_log.md"
         },
         {
           "projectId": "1300",
           "did": "20_DESIGN 지식 보강 및 design-knowledge 플러그인 구축 (v0.1.0) · 20_DESIGN v0.2.0 대규모 보강 및 design-knowledge 플러그인 완성",
+          "logFilePath": "/Users/jinhyunpark/Documents/cloude_Code/docs/logs/20261209_log.md"
+        },
+        {
+          "projectId": "1303",
+          "did": "아틀라스12/9갱신v0.43 · 최초 기록부터 인사이트·아틀라스2페이지 연결 · 작업 인사이트·아틀라스 — 미확보 경로 복구 v0.3",
           "logFilePath": "/Users/jinhyunpark/Documents/cloude_Code/docs/logs/20261209_log.md"
         },
         {
@@ -360,29 +366,53 @@
           }
         },
         {
+          "projectId": "02",
+          "did": "[ai] (no file changes)",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 30,
+                "out": 10484,
+                "cache_read": 1837398,
+                "cache_write": 25277,
+                "messages": 14,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 30,
+              "out": 10484,
+              "cache_read": 1837398,
+              "cache_write": 25277,
+              "messages": 14
+            },
+            "costUSD": 0
+          }
+        },
+        {
           "projectId": "039",
           "did": "[fs scan] README_DEPLOY.md · cluster_report.html · dashboard.html · gallery.html · index.html 외 20건"
         },
         {
           "projectId": "063",
-          "did": "[fs scan] 2026-W50.status.json",
+          "did": "[fs scan] skills-lock.json",
           "tokens": {
             "byModel": {
               "claude-opus-5-5": {
-                "in": 20,
-                "out": 4466,
-                "cache_read": 1046960,
-                "cache_write": 8601,
-                "messages": 9,
+                "in": 146,
+                "out": 22911,
+                "cache_read": 9419181,
+                "cache_write": 208629,
+                "messages": 59,
                 "costUSD": 0
               }
             },
             "total": {
-              "in": 20,
-              "out": 4466,
-              "cache_read": 1046960,
-              "cache_write": 8601,
-              "messages": 9
+              "in": 146,
+              "out": 22911,
+              "cache_read": 9419181,
+              "cache_write": 208629,
+              "messages": 59
             },
             "costUSD": 0
           }
@@ -410,27 +440,68 @@
             },
             "costUSD": 0
           }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "weekday": "목",
+      "filesChanged": 22,
+      "topProjectIds": [
+        "0310",
+        "063",
+        "04"
+      ],
+      "entries": [
+        {
+          "projectId": "0310",
+          "did": "기람테크 PPT v1.4",
+          "logFilePath": "/Users/jinhyunpark/Documents/cloude_Code/docs/logs/20261210_log.md"
         },
         {
-          "projectId": "02",
+          "projectId": "04",
           "did": "[ai] (no file changes)",
           "tokens": {
             "byModel": {
               "claude-opus-5-5": {
-                "in": 30,
-                "out": 10484,
-                "cache_read": 1837398,
-                "cache_write": 25277,
-                "messages": 14,
+                "in": 8,
+                "out": 2080,
+                "cache_read": 758952,
+                "cache_write": 1159,
+                "messages": 3,
                 "costUSD": 0
               }
             },
             "total": {
-              "in": 30,
-              "out": 10484,
-              "cache_read": 1837398,
-              "cache_write": 25277,
-              "messages": 14
+              "in": 8,
+              "out": 2080,
+              "cache_read": 758952,
+              "cache_write": 1159,
+              "messages": 3
+            },
+            "costUSD": 0
+          }
+        },
+        {
+          "projectId": "063",
+          "did": "[ai] (no file changes)",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 8,
+                "out": 1518,
+                "cache_read": 593072,
+                "cache_write": 183919,
+                "messages": 4,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 8,
+              "out": 1518,
+              "cache_read": 593072,
+              "cache_write": 183919,
+              "messages": 4
             },
             "costUSD": 0
           }
@@ -438,28 +509,222 @@
       ]
     },
     {
-      "date": "2026-12-10",
-      "weekday": "목",
-      "filesChanged": 0,
-      "topProjectIds": []
-    },
-    {
       "date": "2026-12-11",
       "weekday": "금",
-      "filesChanged": 0,
-      "topProjectIds": []
+      "filesChanged": 8,
+      "topProjectIds": [
+        "063",
+        "03",
+        "0310",
+        "16"
+      ],
+      "entries": [
+        {
+          "projectId": "063",
+          "did": "[fs scan] 2026-W50.status.json"
+        },
+        {
+          "projectId": "03",
+          "did": "[ai] (no file changes)",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 50,
+                "out": 9801,
+                "cache_read": 3476519,
+                "cache_write": 160905,
+                "messages": 20,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 50,
+              "out": 9801,
+              "cache_read": 3476519,
+              "cache_write": 160905,
+              "messages": 20
+            },
+            "costUSD": 0
+          }
+        },
+        {
+          "projectId": "0310",
+          "did": "[fs scan] 01_기람테크_회의록_20261211_v0.1.md"
+        },
+        {
+          "projectId": "16",
+          "did": "[fs scan] 00_1단계_서비스확인_및_리서치설계안.md · 01_collect_creus_seeds.py · 02_collect_depth6_pruned.py"
+        }
+      ]
     },
     {
       "date": "2026-12-12",
       "weekday": "토",
-      "filesChanged": 0,
-      "topProjectIds": []
+      "filesChanged": 100,
+      "topProjectIds": [
+        "03",
+        "0812",
+        "063",
+        "16",
+        "00",
+        "0500"
+      ],
+      "entries": [
+        {
+          "projectId": "03",
+          "did": "인스타그램 수집·분석 작업 위치 확인 · 사용 정보",
+          "logFilePath": "/Users/jinhyunpark/Documents/cloude_Code/docs/logs/20261212_log.md",
+          "tokens": {
+            "byModel": {
+              "claude-sonnet-5-5": {
+                "in": 430,
+                "out": 136238,
+                "cache_read": 23060558,
+                "cache_write": 870801,
+                "messages": 204,
+                "costUSD": 0
+              },
+              "claude-opus-5-5": {
+                "in": 118,
+                "out": 61361,
+                "cache_read": 8314244,
+                "cache_write": 516862,
+                "messages": 49,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 548,
+              "out": 197599,
+              "cache_read": 31374802,
+              "cache_write": 1387663,
+              "messages": 253
+            },
+            "costUSD": 0
+          }
+        },
+        {
+          "projectId": "0812",
+          "did": "0812 저자 교정 패턴 → 진현문체 정본 반영 · 사용 정보 (0812 문체 작업) · 유선클리오 프로젝트 시작",
+          "logFilePath": "/Users/jinhyunpark/Documents/cloude_Code/docs/logs/20261212_log.md"
+        },
+        {
+          "projectId": "00",
+          "did": "[ai] (no file changes)",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 2,
+                "out": 1091,
+                "cache_read": 176393,
+                "cache_write": 4323,
+                "messages": 1,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 2,
+              "out": 1091,
+              "cache_read": 176393,
+              "cache_write": 4323,
+              "messages": 1
+            },
+            "costUSD": 0
+          }
+        },
+        {
+          "projectId": "0500",
+          "did": "[ai] (no file changes)",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 12,
+                "out": 7458,
+                "cache_read": 966987,
+                "cache_write": 14607,
+                "messages": 5,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 12,
+              "out": 7458,
+              "cache_read": 966987,
+              "cache_write": 14607,
+              "messages": 5
+            },
+            "costUSD": 0
+          }
+        },
+        {
+          "projectId": "063",
+          "did": "[fs scan] usage-project-paths.json"
+        },
+        {
+          "projectId": "16",
+          "did": "[fs scan] PROJECT.md · 02_creus_심층리서치_종합분석.md · 03_creus_심층리서치_foundation2.html · 08_4W브리프_8요소_실증설계.md · 09_null_model_유의성검정.md 외 20건"
+        }
+      ]
     },
     {
       "date": "2026-12-13",
       "weekday": "일",
-      "filesChanged": 0,
-      "topProjectIds": []
+      "filesChanged": 21,
+      "topProjectIds": [
+        "03",
+        "063"
+      ],
+      "entries": [
+        {
+          "projectId": "03",
+          "did": "교내 정책연구 인계 · 작업 인사이트 24시간 시각화 · 20_DESIGN 일별 파일 수정 구간",
+          "logFilePath": "/Users/jinhyunpark/Documents/cloude_Code/docs/logs/20261213_log.md",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 32,
+                "out": 12416,
+                "cache_read": 3757630,
+                "cache_write": 30802,
+                "messages": 16,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 32,
+              "out": 12416,
+              "cache_read": 3757630,
+              "cache_write": 30802,
+              "messages": 16
+            },
+            "costUSD": 0
+          }
+        },
+        {
+          "projectId": "063",
+          "did": "[fs scan] 2026-W50.status.json",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 18,
+                "out": 6463,
+                "cache_read": 2294440,
+                "cache_write": 13687,
+                "messages": 9,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 18,
+              "out": 6463,
+              "cache_read": 2294440,
+              "cache_write": 13687,
+              "messages": 9
+            },
+            "costUSD": 0
+          }
+        }
+      ]
     }
   ],
   "projects": [
@@ -520,7 +785,7 @@
     "03"
   ],
   "labelChanges": [],
-  "buildAt": "2026-12-09T05:45:09.816Z",
+  "buildAt": "2026-12-13T05:26:11.829Z",
   "_meta": {
     "extractedBy": "extract-week.mjs",
     "extractedAt": "2026-12-07T09:24:03.094Z",
@@ -534,28 +799,42 @@
   },
   "tokens": {
     "total": {
-      "in": 1120,
-      "out": 448147,
-      "cache_read": 86029077,
-      "cache_write": 3946136
+      "in": 1924,
+      "out": 705018,
+      "cache_read": 137800093,
+      "cache_write": 5943229
     },
     "costUSD": 0,
     "costKRW": 0
   },
   "usageCoverage": {
     "claude": {
-      "collectedAt": "2026-12-09T05:45:12.722Z",
+      "collectedAt": "2026-12-13T05:26:14.707Z",
       "period": {
         "from": "2026-12-07",
         "to": "2026-12-13"
       },
       "method": "message-id-max-usage",
-      "assignedMessages": 491,
-      "unassignedMessages": 121,
-      "duplicateSnapshots": 770,
+      "assignedMessages": 852,
+      "unassignedMessages": 402,
+      "duplicateSnapshots": 1347,
       "missingMessageIds": 0,
       "excludedPrivate": 0,
       "unassignedByDay": {
+        "2026-12-12": {
+          "messages": 217,
+          "in": 522,
+          "out": 189932,
+          "cache_read": 37929756,
+          "cache_write": 3097342
+        },
+        "2026-12-11": {
+          "messages": 40,
+          "in": 94,
+          "out": 35013,
+          "cache_read": 6709755,
+          "cache_write": 872462
+        },
         "2026-12-07": {
           "messages": 74,
           "in": 174,
@@ -564,11 +843,18 @@
           "cache_write": 616500
         },
         "2026-12-09": {
-          "messages": 32,
-          "in": 74,
-          "out": 32921,
-          "cache_read": 4335619,
-          "cache_write": 241659
+          "messages": 35,
+          "in": 82,
+          "out": 33723,
+          "cache_read": 4800114,
+          "cache_write": 243291
+        },
+        "2026-12-13": {
+          "messages": 1,
+          "in": 2,
+          "out": 512,
+          "cache_read": 11008,
+          "cache_write": 206838
         },
         "2026-12-08": {
           "messages": 15,
@@ -576,6 +862,13 @@
           "out": 3679,
           "cache_read": 1756119,
           "cache_write": 97356
+        },
+        "2026-12-10": {
+          "messages": 20,
+          "in": 42,
+          "out": 23218,
+          "cache_read": 4777561,
+          "cache_write": 258155
         }
       },
       "unpricedModels": [
@@ -589,12 +882,13 @@
       "source": "local-claude-transcripts"
     },
     "codex": {
-      "collectedAt": "2026-12-09T05:46:14.310927+00:00",
+      "collectedAt": "2026-12-13T05:26:50.915173+00:00",
       "audit": {
-        "response-id": 472,
-        "unassigned": 114,
-        "assigned": 363,
-        "cumulative-delta": 5
+        "response-id": 1651,
+        "unassigned": 947,
+        "assigned": 709,
+        "cumulative-delta": 5,
+        "invalidJSON": 3
       },
       "source": "local-codex-rollouts",
       "unassignedByDay": {
@@ -609,19 +903,39 @@
           "out": 2932
         },
         "2026-12-09": {
-          "in": 548349,
-          "cached": 12748160,
-          "out": 40315
+          "in": 1345384,
+          "cached": 38084736,
+          "out": 157650
+        },
+        "2026-12-10": {
+          "in": 972236,
+          "cached": 34532864,
+          "out": 49248
+        },
+        "2026-12-11": {
+          "in": 399163,
+          "cached": 4907392,
+          "out": 13952
+        },
+        "2026-12-12": {
+          "in": 631332,
+          "cached": 34696448,
+          "out": 86587
+        },
+        "2026-12-13": {
+          "in": 334855,
+          "cached": 8370688,
+          "out": 38563
         }
       }
     },
     "gemini": {
-      "collectedAt": "2026-12-09T05:46:14.314137+00:00",
+      "collectedAt": "2026-12-13T05:26:50.917211+00:00",
       "status": "estimated-weekly-only",
       "audit": {
-        "databasesSeen": 88,
+        "databasesSeen": 102,
         "olderThanWeek": 71,
-        "requestsDecoded": 834,
+        "requestsDecoded": 1501,
         "outsideOrAmbiguousWeek": 1
       },
       "dailyAllocation": null,
@@ -831,19 +1145,40 @@
       },
       {
         "date": "2026-12-09",
-        "projectId": "03",
-        "in": 374921,
-        "out": 47872,
-        "cache_read": 8990336,
+        "projectId": "02",
+        "in": 571,
+        "out": 734,
+        "cache_read": 763648,
         "cache_write": 0,
-        "requests": 60,
+        "requests": 2,
+        "byModel": {
+          "gpt-6.1-sol": {
+            "in": 571,
+            "out": 734,
+            "cache_read": 763648,
+            "cache_write": 0,
+            "messages": 2
+          }
+        },
+        "attribution": [
+          "same-turn-tool-path-inference"
+        ]
+      },
+      {
+        "date": "2026-12-09",
+        "projectId": "03",
+        "in": 1246403,
+        "out": 112960,
+        "cache_read": 29012608,
+        "cache_write": 0,
+        "requests": 178,
         "byModel": {
           "gpt-6-astra": {
-            "in": 374921,
-            "out": 47872,
-            "cache_read": 8990336,
+            "in": 1246403,
+            "out": 112960,
+            "cache_read": 29012608,
             "cache_write": 0,
-            "messages": 60
+            "messages": 178
           }
         },
         "attribution": [
@@ -853,11 +1188,11 @@
       {
         "date": "2026-12-09",
         "projectId": "0310",
-        "in": 14065,
-        "out": 5013,
+        "in": 55937,
+        "out": 5133,
         "cache_read": 720512,
         "cache_write": 0,
-        "requests": 3,
+        "requests": 4,
         "byModel": {
           "gpt-6-astra": {
             "in": 14065,
@@ -865,18 +1200,300 @@
             "cache_read": 720512,
             "cache_write": 0,
             "messages": 3
+          },
+          "codex-auto-review": {
+            "in": 41872,
+            "out": 120,
+            "cache_read": 0,
+            "cache_write": 0,
+            "messages": 1
           }
         },
         "attribution": [
           "explicit-user-path"
         ]
+      },
+      {
+        "date": "2026-12-09",
+        "projectId": "1303",
+        "in": 20979,
+        "out": 36927,
+        "cache_read": 7481856,
+        "cache_write": 0,
+        "requests": 21,
+        "byModel": {
+          "gpt-6.1-sol": {
+            "in": 20979,
+            "out": 36927,
+            "cache_read": 7481856,
+            "cache_write": 0,
+            "messages": 21
+          }
+        },
+        "attribution": [
+          "explicit-user-path"
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "projectId": "01",
+        "in": 362539,
+        "out": 19484,
+        "cache_read": 3576704,
+        "cache_write": 0,
+        "requests": 28,
+        "byModel": {
+          "gpt-6.2-astra": {
+            "in": 362539,
+            "out": 19484,
+            "cache_read": 3576704,
+            "cache_write": 0,
+            "messages": 28
+          }
+        },
+        "attribution": [
+          "same-turn-tool-path-inference"
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "projectId": "0500",
+        "in": 89853,
+        "out": 537,
+        "cache_read": 6528,
+        "cache_write": 0,
+        "requests": 3,
+        "byModel": {
+          "codex-auto-review": {
+            "in": 89853,
+            "out": 537,
+            "cache_read": 6528,
+            "cache_write": 0,
+            "messages": 3
+          }
+        },
+        "attribution": [
+          "explicit-user-path"
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "projectId": "01",
+        "in": 363150,
+        "out": 36726,
+        "cache_read": 10096128,
+        "cache_write": 0,
+        "requests": 57,
+        "byModel": {
+          "gpt-6.2-astra": {
+            "in": 363150,
+            "out": 36726,
+            "cache_read": 10096128,
+            "cache_write": 0,
+            "messages": 57
+          }
+        },
+        "attribution": [
+          "same-turn-tool-path-inference",
+          "explicit-user-path"
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "projectId": "03",
+        "in": 85300,
+        "out": 2880,
+        "cache_read": 510592,
+        "cache_write": 0,
+        "requests": 15,
+        "byModel": {
+          "gpt-6.2-astra": {
+            "in": 57090,
+            "out": 2648,
+            "cache_read": 451968,
+            "cache_write": 0,
+            "messages": 12
+          },
+          "codex-auto-review": {
+            "in": 28210,
+            "out": 232,
+            "cache_read": 58624,
+            "cache_write": 0,
+            "messages": 3
+          }
+        },
+        "attribution": [
+          "explicit-user-path"
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "projectId": "0500",
+        "in": 39843,
+        "out": 228,
+        "cache_read": 0,
+        "cache_write": 0,
+        "requests": 1,
+        "byModel": {
+          "codex-auto-review": {
+            "in": 39843,
+            "out": 228,
+            "cache_read": 0,
+            "cache_write": 0,
+            "messages": 1
+          }
+        },
+        "attribution": [
+          "explicit-user-path"
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "projectId": "082",
+        "in": 2216,
+        "out": 117,
+        "cache_read": 42368,
+        "cache_write": 0,
+        "requests": 1,
+        "byModel": {
+          "codex-auto-review": {
+            "in": 2216,
+            "out": 117,
+            "cache_read": 42368,
+            "cache_write": 0,
+            "messages": 1
+          }
+        },
+        "attribution": [
+          "explicit-user-path"
+        ]
+      },
+      {
+        "date": "2026-12-12",
+        "projectId": "063",
+        "in": 33713,
+        "out": 1121,
+        "cache_read": 97280,
+        "cache_write": 0,
+        "requests": 4,
+        "byModel": {
+          "gpt-6.2-astra": {
+            "in": 33713,
+            "out": 1121,
+            "cache_read": 97280,
+            "cache_write": 0,
+            "messages": 4
+          }
+        },
+        "attribution": [
+          "same-turn-tool-path-inference"
+        ]
+      },
+      {
+        "date": "2026-12-12",
+        "projectId": "1300",
+        "in": 30368,
+        "out": 9065,
+        "cache_read": 4641792,
+        "cache_write": 0,
+        "requests": 26,
+        "byModel": {
+          "gpt-6.2-astra": {
+            "in": 30368,
+            "out": 9065,
+            "cache_read": 4641792,
+            "cache_write": 0,
+            "messages": 26
+          }
+        },
+        "attribution": [
+          "same-turn-tool-path-inference"
+        ]
+      },
+      {
+        "date": "2026-12-13",
+        "projectId": "02",
+        "in": 23720,
+        "out": 21694,
+        "cache_read": 8927360,
+        "cache_write": 0,
+        "requests": 54,
+        "byModel": {
+          "gpt-6.2-astra": {
+            "in": 19124,
+            "out": 18807,
+            "cache_read": 8336896,
+            "cache_write": 0,
+            "messages": 48
+          },
+          "gpt-6.3-astra": {
+            "in": 4596,
+            "out": 2887,
+            "cache_read": 590464,
+            "cache_write": 0,
+            "messages": 6
+          }
+        },
+        "attribution": [
+          "same-turn-tool-path-inference"
+        ]
+      },
+      {
+        "date": "2026-12-13",
+        "projectId": "03",
+        "in": 60881,
+        "out": 1042,
+        "cache_read": 119808,
+        "cache_write": 0,
+        "requests": 5,
+        "byModel": {
+          "gpt-6.2-astra": {
+            "in": 32907,
+            "out": 829,
+            "cache_read": 113920,
+            "cache_write": 0,
+            "messages": 4
+          },
+          "codex-auto-review": {
+            "in": 27974,
+            "out": 213,
+            "cache_read": 5888,
+            "cache_write": 0,
+            "messages": 1
+          }
+        },
+        "attribution": [
+          "explicit-user-path"
+        ]
+      },
+      {
+        "date": "2026-12-13",
+        "projectId": "091",
+        "in": 8398,
+        "out": 3741,
+        "cache_read": 1174016,
+        "cache_write": 0,
+        "requests": 10,
+        "byModel": {
+          "gpt-6.3-astra": {
+            "in": 8398,
+            "out": 3741,
+            "cache_read": 1174016,
+            "cache_write": 0,
+            "messages": 10
+          }
+        },
+        "attribution": [
+          "same-turn-tool-path-inference"
+        ]
       }
     ],
     "audit": {
-      "response-id": 472,
-      "unassigned": 114,
-      "assigned": 363,
-      "cumulative-delta": 5
+      "response-id": 1651,
+      "unassigned": 947,
+      "assigned": 709,
+      "cumulative-delta": 5,
+      "invalidJSON": 3
     },
     "note": "Codex output includes reasoning; cached input is a subset of input, separated here. Same-turn tool-path attribution is an inference. Claude entry.tokens unchanged. Unassigned usage is not distributed."
   },
@@ -884,81 +1501,96 @@
     "codex": {
       "byModel": {
         "gpt-6.1-sol": {
-          "in": 927417,
-          "cached": 7853568,
-          "out": 56122,
-          "turns": 93,
+          "in": 1093219,
+          "cached": 28719616,
+          "out": 167310,
+          "turns": 166,
+          "costUSD": 0.0
+        },
+        "gpt-6.2-astra": {
+          "in": 3664061,
+          "cached": 140626944,
+          "out": 358336,
+          "turns": 1018,
           "costUSD": 0.0
         },
         "gpt-6-astra": {
-          "in": 592514,
-          "cached": 17266560,
-          "out": 82562,
-          "turns": 115,
-          "costUSD": 27.32
-        },
-        "gpt-6.2-astra": {
-          "in": 1216772,
-          "cached": 39843200,
-          "out": 110072,
-          "turns": 258,
-          "costUSD": 0.0
+          "in": 2307007,
+          "cached": 51094528,
+          "out": 193752,
+          "turns": 318,
+          "costUSD": 83.85
         },
         "codex-auto-review": {
-          "in": 259134,
-          "cached": 603648,
-          "out": 2521,
-          "turns": 11,
+          "in": 981773,
+          "cached": 4898432,
+          "out": 14281,
+          "turns": 102,
+          "costUSD": 0.0
+        },
+        "gpt-6.3-astra": {
+          "in": 119283,
+          "cached": 5531776,
+          "out": 22787,
+          "turns": 52,
           "costUSD": 0.0
         }
       },
-      "costUSD": 27.32,
+      "costUSD": 83.85,
       "costByDay": {
         "2026-12-07": 0.0,
         "2026-12-08": 0.0,
-        "2026-12-09": 27.32
+        "2026-12-09": 80.69,
+        "2026-12-10": 3.16,
+        "2026-12-11": 0.0,
+        "2026-12-12": 0.0,
+        "2026-12-13": 0.0
       },
       "audit": {
-        "response-id": 472,
-        "unassigned": 114,
-        "assigned": 363,
-        "cumulative-delta": 5
+        "response-id": 1651,
+        "unassigned": 947,
+        "assigned": 709,
+        "cumulative-delta": 5,
+        "invalidJSON": 3
       },
       "unpricedModels": [
         "gpt-6.1-sol",
         "gpt-6.2-astra",
-        "codex-auto-review"
+        "codex-auto-review",
+        "gpt-6.3-astra"
       ],
-      "images": 15,
+      "images": 55,
       "imagesByDay": {
         "2026-12-07": 8,
         "2026-12-08": 6,
-        "2026-12-09": 1
+        "2026-12-09": 5,
+        "2026-12-11": 15,
+        "2026-12-12": 21
       }
     },
     "gemini": {
       "byModel": {
         "gemini-4-hydrogen-tiered-high": {
-          "in": 3418827,
-          "cached": 20978324,
-          "out": 291392,
-          "requests": 275,
+          "in": 7441829,
+          "cached": 49868207,
+          "out": 939211,
+          "requests": 553,
           "costUSD": 0.0
         },
         "gemini-4-neon": {
-          "in": 5356943,
-          "cached": 143773652,
-          "out": 1052128,
-          "requests": 559,
+          "in": 9262793,
+          "cached": 204560192,
+          "out": 1529637,
+          "requests": 948,
           "costUSD": 0.0
         }
       },
       "costUSD": 0.0,
       "estimated": true,
       "audit": {
-        "databasesSeen": 88,
+        "databasesSeen": 102,
         "olderThanWeek": 71,
-        "requestsDecoded": 834,
+        "requestsDecoded": 1501,
         "outsideOrAmbiguousWeek": 1
       },
       "projectAttribution": "unavailable",
@@ -967,8 +1599,8 @@
         "gemini-4-neon"
       ]
     },
-    "totalUSD": 27.32,
-    "totalKRW": 38464,
+    "totalUSD": 83.85,
+    "totalKRW": 118052,
     "note": "단가는 기존 2026-09-28 표 유지·미재검증. 미등록 모델 비용 제외(0원 의미 아님). Gemini 교차 주간 대화 제외·프로젝트 귀속 미확인. API 정가 환산(구독 요금 아님). Gemini 필드 해석은 추정. 이미지 장당 단가 미확인이라 장수만 표기.",
     "pricingSource": "developers.openai.com/api/docs/pricing · ai.google.dev/gemini-api/docs/pricing (2026-09-28 확인)",
     "costCoverage": "partial-historical-price-table-not-reverified",

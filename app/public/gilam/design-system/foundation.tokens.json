@@ -1,0 +1,288 @@
+{
+  "color": {
+    "brand": {
+      "primary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3137254901960784,
+            0.09019607843137255,
+            0.5019607843137255
+          ],
+          "hex": "#501780"
+        },
+        "$description": "프로젝트 제안값"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.28627450980392155,
+            0.23921568627450981,
+            0.5490196078431373
+          ],
+          "hex": "#493D8C"
+        },
+        "$description": "프로젝트 제안값"
+      },
+      "logoReference": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.21176470588235294,
+            0.19215686274509805,
+            0.5568627450980392
+          ],
+          "hex": "#36318E"
+        },
+        "$description": "로고 화면 근사색"
+      }
+    },
+    "surface": {
+      "base": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#FFFFFF"
+        },
+        "$description": "프로젝트 제안값"
+      },
+      "soft": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9803921568627451,
+            0.9725490196078431,
+            0.9607843137254902
+          ],
+          "hex": "#FAF8F5"
+        },
+        "$description": "프로젝트 제안값"
+      },
+      "lavender": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9333333333333333,
+            0.9098039215686274,
+            0.9529411764705882
+          ],
+          "hex": "#EEE8F3"
+        },
+        "$description": "프로젝트 제안값"
+      }
+    },
+    "text": {
+      "heading": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.12549019607843137,
+            0.09803921568627451,
+            0.1450980392156863
+          ],
+          "hex": "#201925"
+        },
+        "$description": "프로젝트 제안값"
+      },
+      "body": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3176470588235294,
+            0.2784313725490196,
+            0.3333333333333333
+          ],
+          "hex": "#514755"
+        },
+        "$description": "프로젝트 제안값"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.42745098039215684,
+            0.38823529411764707,
+            0.49019607843137253
+          ],
+          "hex": "#6D637D"
+        },
+        "$description": "프로젝트 제안값"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8627450980392157,
+            0.8313725490196079,
+            0.8901960784313725
+          ],
+          "hex": "#DCD4E3"
+        },
+        "$description": "프로젝트 제안값"
+      }
+    },
+    "status": {
+      "alert": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.788235294117647,
+            0.1843137254901961,
+            0.29411764705882354
+          ],
+          "hex": "#C92F4B"
+        },
+        "$description": "프로젝트 제안값"
+      }
+    },
+    "diagram": {
+      "lidarField": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1450980392156863,
+            0.47058823529411764,
+            0.6078431372549019
+          ],
+          "hex": "#25789B"
+        },
+        "$description": "프로젝트 제안값"
+      }
+    }
+  },
+  "space": {
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    },
+    "96": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      }
+    }
+  },
+  "type": {
+    "display": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "heading": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "subheading": {
+      "$type": "dimension",
+      "$value": {
+        "value": 21,
+        "unit": "px"
+      }
+    },
+    "body": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "caption": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
+    }
+  },
+  "lineHeight": {
+    "heading": {
+      "$type": "number",
+      "$value": 1.2
+    },
+    "webBody": {
+      "$type": "number",
+      "$value": 1.55
+    },
+    "pptBody": {
+      "$type": "number",
+      "$value": 1.3
+    }
+  }
+}

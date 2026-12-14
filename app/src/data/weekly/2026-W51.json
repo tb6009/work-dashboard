@@ -10,13 +10,13 @@
     "activeProjects": 3,
     "sessions": 1,
     "newProjects": 0,
-    "filesChanged": 251
+    "filesChanged": 273
   },
   "daily": [
     {
       "date": "2026-12-14",
       "weekday": "월",
-      "filesChanged": 251,
+      "filesChanged": 273,
       "topProjectIds": [
         "16",
         "063",
@@ -26,24 +26,24 @@
       "entries": [
         {
           "projectId": "03",
-          "did": "[fs scan] 00_APA_레퍼런스_및_원문확보현황.md · 10_Nicol_Macfarlane-Dick_2006.md · 11_Schon_1987.md · 01_제1장_서론_v2.1.md · 02_제2장_디자인크리틱의본질과_AI시대이슈_v2.1.md 외 5건",
+          "did": "[fs scan] 00_APA_레퍼런스_및_원문확보현황.md · 10_Nicol_Macfarlane-Dick_2006.md · 11_Schon_1987.md · 01_제1장_서론_v2.1.md · 02_제2장_디자인크리틱의본질과_AI시대이슈_v2.1.md 외 6건",
           "tokens": {
             "byModel": {
               "claude-opus-5-5": {
-                "in": 24,
-                "out": 15582,
-                "cache_read": 1244789,
-                "cache_write": 109204,
-                "messages": 11,
+                "in": 34,
+                "out": 29196,
+                "cache_read": 1564440,
+                "cache_write": 255665,
+                "messages": 14,
                 "costUSD": 0
               }
             },
             "total": {
-              "in": 24,
-              "out": 15582,
-              "cache_read": 1244789,
-              "cache_write": 109204,
-              "messages": 11
+              "in": 34,
+              "out": 29196,
+              "cache_read": 1564440,
+              "cache_write": 255665,
+              "messages": 14
             },
             "costUSD": 0
           }
@@ -54,44 +54,44 @@
           "tokens": {
             "byModel": {
               "claude-opus-5-5": {
-                "in": 36,
-                "out": 11864,
-                "cache_read": 2475256,
-                "cache_write": 141273,
-                "messages": 18,
+                "in": 58,
+                "out": 16053,
+                "cache_read": 4155662,
+                "cache_write": 312577,
+                "messages": 28,
                 "costUSD": 0
               }
             },
             "total": {
-              "in": 36,
-              "out": 11864,
-              "cache_read": 2475256,
-              "cache_write": 141273,
-              "messages": 18
+              "in": 58,
+              "out": 16053,
+              "cache_read": 4155662,
+              "cache_write": 312577,
+              "messages": 28
             },
             "costUSD": 0
           }
         },
         {
           "projectId": "16",
-          "did": "[fs scan] 00_시작안내.md · 00_프로세스_버전이력.md · 29_지니어스_기업분석_표준프로세스_매뉴얼_v1.0.md · 30_지니어스_컨설팅보고서_포맷및형식_매뉴얼_v1.0.md · 31_케이스별_표준준수_감사현황.md 외 235건",
+          "did": "[fs scan] 00_시작안내.md · 00_프로세스_버전이력.md · 29_지니어스_기업분석_표준프로세스_매뉴얼_v1.0.md · 30_지니어스_컨설팅보고서_포맷및형식_매뉴얼_v1.0.md · 31_케이스별_표준준수_감사현황.md 외 256건",
           "tokens": {
             "byModel": {
               "claude-opus-5-5": {
-                "in": 8,
-                "out": 2486,
-                "cache_read": 497515,
-                "cache_write": 6591,
-                "messages": 4,
+                "in": 18,
+                "out": 5862,
+                "cache_read": 1200919,
+                "cache_write": 21191,
+                "messages": 8,
                 "costUSD": 0
               }
             },
             "total": {
-              "in": 8,
-              "out": 2486,
-              "cache_read": 497515,
-              "cache_write": 6591,
-              "messages": 4
+              "in": 18,
+              "out": 5862,
+              "cache_read": 1200919,
+              "cache_write": 21191,
+              "messages": 8
             },
             "costUSD": 0
           }
@@ -187,48 +187,50 @@
       "projectId": "16",
       "title": "꽁래쉬·에버티 자료 분리 관리",
       "description": "화면 구조만 공유하고 원자료·원장·산출물은 각 케이스 안에서만 관리한다. 배포 전후 격리 검사를 실행한다.",
-      "isMilestone": false
+      "isMilestone": false,
+      "date": "2026-12-14"
     },
     {
       "projectId": "063",
       "title": "꽁래쉬·에버티 보고서 지니어스 공개",
       "description": "메인에 10 꽁래쉬, 11 에버티 카드를 추가했다. 에버티 개인 계정 3개는 별칭과 흐림으로 가렸다.",
-      "isMilestone": true
+      "isMilestone": true,
+      "date": "2026-12-14"
     }
   ],
   "newProjects": [],
   "labelChanges": [],
-  "buildAt": "2026-12-14T00:34:00.109Z",
+  "buildAt": "2026-12-14T04:51:57.780Z",
   "tokens": {
     "total": {
-      "in": 80,
-      "out": 35482,
-      "cache_read": 5000484,
-      "cache_write": 268107
+      "in": 122,
+      "out": 56661,
+      "cache_read": 7703945,
+      "cache_write": 600472
     },
     "costUSD": 0,
     "costKRW": 0
   },
   "usageCoverage": {
     "claude": {
-      "collectedAt": "2026-12-14T00:34:02.683Z",
+      "collectedAt": "2026-12-14T04:52:00.687Z",
       "period": {
         "from": "2026-12-14",
         "to": "2026-12-20"
       },
       "method": "message-id-max-usage",
-      "assignedMessages": 39,
-      "unassignedMessages": 5,
-      "duplicateSnapshots": 66,
+      "assignedMessages": 56,
+      "unassignedMessages": 6,
+      "duplicateSnapshots": 93,
       "missingMessageIds": 0,
       "excludedPrivate": 11,
       "unassignedByDay": {
         "2026-12-14": {
-          "messages": 5,
-          "in": 10,
-          "out": 3120,
-          "cache_read": 461144,
-          "cache_write": 52294
+          "messages": 6,
+          "in": 12,
+          "out": 3693,
+          "cache_read": 625611,
+          "cache_write": 55829
         }
       },
       "unpricedModels": [
@@ -241,31 +243,31 @@
       "source": "local-claude-transcripts"
     },
     "codex": {
-      "collectedAt": "2026-12-14T00:34:47.916738+00:00",
+      "collectedAt": "2026-12-14T04:52:37.690323+00:00",
       "audit": {
         "invalidJSON": 3,
-        "response-id": 395,
-        "unassigned": 255,
-        "assigned": 141,
+        "response-id": 413,
+        "unassigned": 261,
+        "assigned": 153,
         "cumulative-delta": 1
       },
       "source": "local-codex-rollouts",
       "unassignedByDay": {
         "2026-12-14": {
-          "in": 513512,
-          "cached": 30572928,
-          "out": 122020
+          "in": 650580,
+          "cached": 31393024,
+          "out": 122934
         }
       }
     },
     "gemini": {
-      "collectedAt": "2026-12-14T00:34:47.917482+00:00",
+      "collectedAt": "2026-12-14T04:52:37.690679+00:00",
       "status": "estimated-weekly-only",
       "audit": {
-        "databasesSeen": 106,
+        "databasesSeen": 107,
         "olderThanWeek": 103,
         "requestsDecoded": 64,
-        "outsideOrAmbiguousWeek": 1
+        "outsideOrAmbiguousWeek": 2
       },
       "dailyAllocation": null,
       "projectAllocation": null
@@ -276,18 +278,18 @@
       {
         "date": "2026-12-14",
         "projectId": "01",
-        "in": 235575,
-        "out": 48547,
-        "cache_read": 8273792,
+        "in": 394639,
+        "out": 52259,
+        "cache_read": 10117888,
         "cache_write": 0,
-        "requests": 136,
+        "requests": 148,
         "byModel": {
           "gpt-6.3-astra": {
-            "in": 122455,
-            "out": 46319,
-            "cache_read": 7595648,
+            "in": 281519,
+            "out": 50031,
+            "cache_read": 9439744,
             "cache_write": 0,
-            "messages": 121
+            "messages": 133
           },
           "codex-auto-review": {
             "in": 113120,
@@ -347,9 +349,9 @@
     ],
     "audit": {
       "invalidJSON": 3,
-      "response-id": 395,
-      "unassigned": 255,
-      "assigned": 141,
+      "response-id": 413,
+      "unassigned": 261,
+      "assigned": 153,
       "cumulative-delta": 1
     },
     "note": "Codex output includes reasoning; cached input is a subset of input, separated here. Same-turn tool-path attribution is an inference. Claude entry.tokens unchanged. Unassigned usage is not distributed."
@@ -358,17 +360,17 @@
     "codex": {
       "byModel": {
         "gpt-6.3-astra": {
-          "in": 354628,
-          "cached": 35277568,
-          "out": 162987,
-          "turns": 347,
+          "in": 515045,
+          "cached": 37810816,
+          "out": 167287,
+          "turns": 363,
           "costUSD": 0.0
         },
         "codex-auto-review": {
-          "in": 437357,
-          "cached": 3866112,
-          "out": 8178,
-          "turns": 49,
+          "in": 573072,
+          "cached": 3997056,
+          "out": 8504,
+          "turns": 51,
           "costUSD": 0.0
         }
       },
@@ -378,9 +380,9 @@
       },
       "audit": {
         "invalidJSON": 3,
-        "response-id": 395,
-        "unassigned": 255,
-        "assigned": 141,
+        "response-id": 413,
+        "unassigned": 261,
+        "assigned": 153,
         "cumulative-delta": 1
       },
       "unpricedModels": [
@@ -410,10 +412,10 @@
       "costUSD": 0.0,
       "estimated": true,
       "audit": {
-        "databasesSeen": 106,
+        "databasesSeen": 107,
         "olderThanWeek": 103,
         "requestsDecoded": 64,
-        "outsideOrAmbiguousWeek": 1
+        "outsideOrAmbiguousWeek": 2
       },
       "projectAttribution": "unavailable",
       "unpricedModels": [

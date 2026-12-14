@@ -1,0 +1,432 @@
+{
+  "week": "2026-W51",
+  "range": {
+    "from": "2026-12-14",
+    "to": "2026-12-20"
+  },
+  "status": "current",
+  "summary": "주 첫날 꽁래쉬 공개자료 분석본을 개정하고, 에버티를 디자인터칭데이 공동 조사에서 독립 케이스로 옮겼다. 두 회사 최종보고서를 지니어스 사이트에 별도 페이지로 공개했다.",
+  "kpis": {
+    "activeProjects": 3,
+    "sessions": 1,
+    "newProjects": 0,
+    "filesChanged": 251
+  },
+  "daily": [
+    {
+      "date": "2026-12-14",
+      "weekday": "월",
+      "filesChanged": 251,
+      "topProjectIds": [
+        "16",
+        "063",
+        "03",
+        "01"
+      ],
+      "entries": [
+        {
+          "projectId": "03",
+          "did": "[fs scan] 00_APA_레퍼런스_및_원문확보현황.md · 10_Nicol_Macfarlane-Dick_2006.md · 11_Schon_1987.md · 01_제1장_서론_v2.1.md · 02_제2장_디자인크리틱의본질과_AI시대이슈_v2.1.md 외 5건",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 24,
+                "out": 15582,
+                "cache_read": 1244789,
+                "cache_write": 109204,
+                "messages": 11,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 24,
+              "out": 15582,
+              "cache_read": 1244789,
+              "cache_write": 109204,
+              "messages": 11
+            },
+            "costUSD": 0
+          }
+        },
+        {
+          "projectId": "063",
+          "did": "[fs scan] 2026-W51.status.json",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 36,
+                "out": 11864,
+                "cache_read": 2475256,
+                "cache_write": 141273,
+                "messages": 18,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 36,
+              "out": 11864,
+              "cache_read": 2475256,
+              "cache_write": 141273,
+              "messages": 18
+            },
+            "costUSD": 0
+          }
+        },
+        {
+          "projectId": "16",
+          "did": "[fs scan] 00_시작안내.md · 00_프로세스_버전이력.md · 29_지니어스_기업분석_표준프로세스_매뉴얼_v1.0.md · 30_지니어스_컨설팅보고서_포맷및형식_매뉴얼_v1.0.md · 31_케이스별_표준준수_감사현황.md 외 235건",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 8,
+                "out": 2486,
+                "cache_read": 497515,
+                "cache_write": 6591,
+                "messages": 4,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 8,
+              "out": 2486,
+              "cache_read": 497515,
+              "cache_write": 6591,
+              "messages": 4
+            },
+            "costUSD": 0
+          }
+        },
+        {
+          "projectId": "01",
+          "did": "[ai] (no file changes)",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 12,
+                "out": 5550,
+                "cache_read": 782924,
+                "cache_write": 11039,
+                "messages": 6,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 12,
+              "out": 5550,
+              "cache_read": 782924,
+              "cache_write": 11039,
+              "messages": 6
+            },
+            "costUSD": 0
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "weekday": "화",
+      "filesChanged": 0,
+      "topProjectIds": []
+    },
+    {
+      "date": "2026-12-16",
+      "weekday": "수",
+      "filesChanged": 0,
+      "topProjectIds": []
+    },
+    {
+      "date": "2026-12-17",
+      "weekday": "목",
+      "filesChanged": 0,
+      "topProjectIds": []
+    },
+    {
+      "date": "2026-12-18",
+      "weekday": "금",
+      "filesChanged": 0,
+      "topProjectIds": []
+    },
+    {
+      "date": "2026-12-19",
+      "weekday": "토",
+      "filesChanged": 0,
+      "topProjectIds": []
+    },
+    {
+      "date": "2026-12-20",
+      "weekday": "일",
+      "filesChanged": 0,
+      "topProjectIds": []
+    }
+  ],
+  "projects": [
+    {
+      "id": "16",
+      "pct": 0,
+      "filesChanged": 324,
+      "imp": 5,
+      "nextAction": "꽁래쉬 광고 전수·월간 검색량 확보 후 보고서 갱신"
+    },
+    {
+      "id": "063",
+      "pct": 0,
+      "filesChanged": 74,
+      "imp": 4,
+      "nextAction": "지니어스 새 케이스 페이지 실사이트 확인"
+    },
+    {
+      "id": "03",
+      "pct": 0,
+      "filesChanged": 11,
+      "imp": 2,
+      "nextAction": "정책연구 보고서 초안 이어서 작성"
+    }
+  ],
+  "decisions": [
+    {
+      "projectId": "16",
+      "title": "꽁래쉬·에버티 자료 분리 관리",
+      "description": "화면 구조만 공유하고 원자료·원장·산출물은 각 케이스 안에서만 관리한다. 배포 전후 격리 검사를 실행한다.",
+      "isMilestone": false
+    },
+    {
+      "projectId": "063",
+      "title": "꽁래쉬·에버티 보고서 지니어스 공개",
+      "description": "메인에 10 꽁래쉬, 11 에버티 카드를 추가했다. 에버티 개인 계정 3개는 별칭과 흐림으로 가렸다.",
+      "isMilestone": true
+    }
+  ],
+  "newProjects": [],
+  "labelChanges": [],
+  "buildAt": "2026-12-14T00:34:00.109Z",
+  "tokens": {
+    "total": {
+      "in": 80,
+      "out": 35482,
+      "cache_read": 5000484,
+      "cache_write": 268107
+    },
+    "costUSD": 0,
+    "costKRW": 0
+  },
+  "usageCoverage": {
+    "claude": {
+      "collectedAt": "2026-12-14T00:34:02.683Z",
+      "period": {
+        "from": "2026-12-14",
+        "to": "2026-12-20"
+      },
+      "method": "message-id-max-usage",
+      "assignedMessages": 39,
+      "unassignedMessages": 5,
+      "duplicateSnapshots": 66,
+      "missingMessageIds": 0,
+      "excludedPrivate": 11,
+      "unassignedByDay": {
+        "2026-12-14": {
+          "messages": 5,
+          "in": 10,
+          "out": 3120,
+          "cache_read": 461144,
+          "cache_write": 52294
+        }
+      },
+      "unpricedModels": [
+        "claude-opus-5-5"
+      ],
+      "costStatus": "partial-historical-prices-not-invoice",
+      "actualCostUSD": null,
+      "apiCostEstimateUSD": null,
+      "sourceStatus": "observed-partial",
+      "source": "local-claude-transcripts"
+    },
+    "codex": {
+      "collectedAt": "2026-12-14T00:34:47.916738+00:00",
+      "audit": {
+        "invalidJSON": 3,
+        "response-id": 395,
+        "unassigned": 255,
+        "assigned": 141,
+        "cumulative-delta": 1
+      },
+      "source": "local-codex-rollouts",
+      "unassignedByDay": {
+        "2026-12-14": {
+          "in": 513512,
+          "cached": 30572928,
+          "out": 122020
+        }
+      }
+    },
+    "gemini": {
+      "collectedAt": "2026-12-14T00:34:47.917482+00:00",
+      "status": "estimated-weekly-only",
+      "audit": {
+        "databasesSeen": 106,
+        "olderThanWeek": 103,
+        "requestsDecoded": 64,
+        "outsideOrAmbiguousWeek": 1
+      },
+      "dailyAllocation": null,
+      "projectAllocation": null
+    }
+  },
+  "projectTokenUsage": {
+    "codex": [
+      {
+        "date": "2026-12-14",
+        "projectId": "01",
+        "in": 235575,
+        "out": 48547,
+        "cache_read": 8273792,
+        "cache_write": 0,
+        "requests": 136,
+        "byModel": {
+          "gpt-6.3-astra": {
+            "in": 122455,
+            "out": 46319,
+            "cache_read": 7595648,
+            "cache_write": 0,
+            "messages": 121
+          },
+          "codex-auto-review": {
+            "in": 113120,
+            "out": 2228,
+            "cache_read": 678144,
+            "cache_write": 0,
+            "messages": 15
+          }
+        },
+        "attribution": [
+          "same-turn-tool-path-inference",
+          "explicit-user-path"
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "projectId": "02",
+        "in": 12051,
+        "out": 118,
+        "cache_read": 59136,
+        "cache_write": 0,
+        "requests": 1,
+        "byModel": {
+          "codex-auto-review": {
+            "in": 12051,
+            "out": 118,
+            "cache_read": 59136,
+            "cache_write": 0,
+            "messages": 1
+          }
+        },
+        "attribution": [
+          "explicit-user-path"
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "projectId": "16",
+        "in": 30847,
+        "out": 480,
+        "cache_read": 237824,
+        "cache_write": 0,
+        "requests": 4,
+        "byModel": {
+          "codex-auto-review": {
+            "in": 30847,
+            "out": 480,
+            "cache_read": 237824,
+            "cache_write": 0,
+            "messages": 4
+          }
+        },
+        "attribution": [
+          "explicit-user-path"
+        ]
+      }
+    ],
+    "audit": {
+      "invalidJSON": 3,
+      "response-id": 395,
+      "unassigned": 255,
+      "assigned": 141,
+      "cumulative-delta": 1
+    },
+    "note": "Codex output includes reasoning; cached input is a subset of input, separated here. Same-turn tool-path attribution is an inference. Claude entry.tokens unchanged. Unassigned usage is not distributed."
+  },
+  "externalAI": {
+    "codex": {
+      "byModel": {
+        "gpt-6.3-astra": {
+          "in": 354628,
+          "cached": 35277568,
+          "out": 162987,
+          "turns": 347,
+          "costUSD": 0.0
+        },
+        "codex-auto-review": {
+          "in": 437357,
+          "cached": 3866112,
+          "out": 8178,
+          "turns": 49,
+          "costUSD": 0.0
+        }
+      },
+      "costUSD": 0.0,
+      "costByDay": {
+        "2026-12-14": 0.0
+      },
+      "audit": {
+        "invalidJSON": 3,
+        "response-id": 395,
+        "unassigned": 255,
+        "assigned": 141,
+        "cumulative-delta": 1
+      },
+      "unpricedModels": [
+        "gpt-6.3-astra",
+        "codex-auto-review"
+      ],
+      "images": 0,
+      "imagesByDay": {}
+    },
+    "gemini": {
+      "byModel": {
+        "gemini-4-neon": {
+          "in": 321961,
+          "cached": 6760112,
+          "out": 105828,
+          "requests": 51,
+          "costUSD": 0.0
+        },
+        "gemini-4-hydrogen-tiered-high": {
+          "in": 110652,
+          "cached": 619541,
+          "out": 8113,
+          "requests": 13,
+          "costUSD": 0.0
+        }
+      },
+      "costUSD": 0.0,
+      "estimated": true,
+      "audit": {
+        "databasesSeen": 106,
+        "olderThanWeek": 103,
+        "requestsDecoded": 64,
+        "outsideOrAmbiguousWeek": 1
+      },
+      "projectAttribution": "unavailable",
+      "unpricedModels": [
+        "gemini-4-neon",
+        "gemini-4-hydrogen-tiered-high"
+      ]
+    },
+    "totalUSD": 0.0,
+    "totalKRW": 0,
+    "note": "단가는 기존 2026-09-28 표 유지·미재검증. 미등록 모델 비용 제외(0원 의미 아님). Gemini 교차 주간 대화 제외·프로젝트 귀속 미확인. API 정가 환산(구독 요금 아님). Gemini 필드 해석은 추정. 이미지 장당 단가 미확인이라 장수만 표기.",
+    "pricingSource": "developers.openai.com/api/docs/pricing · ai.google.dev/gemini-api/docs/pricing (2026-09-28 확인)",
+    "costCoverage": "partial-historical-price-table-not-reverified",
+    "actualCostUSD": null,
+    "completeApiCostEstimateUSD": null
+  }
+}

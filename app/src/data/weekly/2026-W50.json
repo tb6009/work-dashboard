@@ -10,7 +10,7 @@
     "activeProjects": 15,
     "sessions": 0,
     "newProjects": 3,
-    "filesChanged": 630
+    "filesChanged": 681
   },
   "daily": [
     {
@@ -669,10 +669,12 @@
     {
       "date": "2026-12-13",
       "weekday": "일",
-      "filesChanged": 21,
+      "filesChanged": 72,
       "topProjectIds": [
         "03",
-        "063"
+        "063",
+        "16",
+        "04"
       ],
       "entries": [
         {
@@ -701,28 +703,56 @@
           }
         },
         {
+          "projectId": "04",
+          "did": "[ai] (no file changes)",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 72,
+                "out": 31868,
+                "cache_read": 8866561,
+                "cache_write": 162885,
+                "messages": 32,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 72,
+              "out": 31868,
+              "cache_read": 8866561,
+              "cache_write": 162885,
+              "messages": 32
+            },
+            "costUSD": 0
+          }
+        },
+        {
           "projectId": "063",
           "did": "[fs scan] 2026-W50.status.json",
           "tokens": {
             "byModel": {
               "claude-opus-5-5": {
-                "in": 18,
-                "out": 6463,
-                "cache_read": 2294440,
-                "cache_write": 13687,
-                "messages": 9,
+                "in": 28,
+                "out": 8047,
+                "cache_read": 3097552,
+                "cache_write": 267884,
+                "messages": 13,
                 "costUSD": 0
               }
             },
             "total": {
-              "in": 18,
-              "out": 6463,
-              "cache_read": 2294440,
-              "cache_write": 13687,
-              "messages": 9
+              "in": 28,
+              "out": 8047,
+              "cache_read": 3097552,
+              "cache_write": 267884,
+              "messages": 13
             },
             "costUSD": 0
           }
+        },
+        {
+          "projectId": "16",
+          "did": "[fs scan] 00_시작안내.md · 29_지니어스_기업분석_표준프로세스_매뉴얼_v1.0.md · 30_지니어스_컨설팅보고서_포맷및형식_매뉴얼_v1.0.md · 31_케이스별_표준준수_감사현황.md · 32_지니어스_크롤링_3단계_표준프로세스_매뉴얼_v1.0.md 외 42건"
         }
       ]
     }
@@ -785,7 +815,7 @@
     "03"
   ],
   "labelChanges": [],
-  "buildAt": "2026-12-13T05:26:11.829Z",
+  "buildAt": "2026-12-13T13:52:32.449Z",
   "_meta": {
     "extractedBy": "extract-week.mjs",
     "extractedAt": "2026-12-07T09:24:03.094Z",
@@ -799,25 +829,25 @@
   },
   "tokens": {
     "total": {
-      "in": 1924,
-      "out": 705018,
-      "cache_read": 137800093,
-      "cache_write": 5943229
+      "in": 2006,
+      "out": 738470,
+      "cache_read": 147469766,
+      "cache_write": 6360311
     },
     "costUSD": 0,
     "costKRW": 0
   },
   "usageCoverage": {
     "claude": {
-      "collectedAt": "2026-12-13T05:26:14.707Z",
+      "collectedAt": "2026-12-13T13:52:35.204Z",
       "period": {
         "from": "2026-12-07",
         "to": "2026-12-13"
       },
       "method": "message-id-max-usage",
-      "assignedMessages": 852,
-      "unassignedMessages": 402,
-      "duplicateSnapshots": 1347,
+      "assignedMessages": 888,
+      "unassignedMessages": 407,
+      "duplicateSnapshots": 1401,
       "missingMessageIds": 0,
       "excludedPrivate": 0,
       "unassignedByDay": {
@@ -850,11 +880,11 @@
           "cache_write": 243291
         },
         "2026-12-13": {
-          "messages": 1,
-          "in": 2,
-          "out": 512,
-          "cache_read": 11008,
-          "cache_write": 206838
+          "messages": 6,
+          "in": 12,
+          "out": 8682,
+          "cache_read": 979745,
+          "cache_write": 797059
         },
         "2026-12-08": {
           "messages": 15,
@@ -882,11 +912,11 @@
       "source": "local-claude-transcripts"
     },
     "codex": {
-      "collectedAt": "2026-12-13T05:26:50.915173+00:00",
+      "collectedAt": "2026-12-13T13:53:09.904045+00:00",
       "audit": {
-        "response-id": 1651,
-        "unassigned": 947,
-        "assigned": 709,
+        "response-id": 1676,
+        "unassigned": 948,
+        "assigned": 733,
         "cumulative-delta": 5,
         "invalidJSON": 3
       },
@@ -923,19 +953,19 @@
           "out": 86587
         },
         "2026-12-13": {
-          "in": 334855,
+          "in": 379057,
           "cached": 8370688,
-          "out": 38563
+          "out": 38694
         }
       }
     },
     "gemini": {
-      "collectedAt": "2026-12-13T05:26:50.917211+00:00",
+      "collectedAt": "2026-12-13T13:53:09.906607+00:00",
       "status": "estimated-weekly-only",
       "audit": {
-        "databasesSeen": 102,
+        "databasesSeen": 104,
         "olderThanWeek": 71,
-        "requestsDecoded": 1501,
+        "requestsDecoded": 1670,
         "outsideOrAmbiguousWeek": 1
       },
       "dailyAllocation": null,
@@ -1412,6 +1442,27 @@
       },
       {
         "date": "2026-12-13",
+        "projectId": "01",
+        "in": 242834,
+        "out": 1085,
+        "cache_read": 241920,
+        "cache_write": 0,
+        "requests": 2,
+        "byModel": {
+          "gpt-6.3-astra": {
+            "in": 242834,
+            "out": 1085,
+            "cache_read": 241920,
+            "cache_write": 0,
+            "messages": 2
+          }
+        },
+        "attribution": [
+          "same-turn-tool-path-inference"
+        ]
+      },
+      {
+        "date": "2026-12-13",
         "projectId": "02",
         "in": 23720,
         "out": 21694,
@@ -1441,12 +1492,19 @@
       {
         "date": "2026-12-13",
         "projectId": "03",
-        "in": 60881,
-        "out": 1042,
-        "cache_read": 119808,
+        "in": 171328,
+        "out": 9690,
+        "cache_read": 2985344,
         "cache_write": 0,
-        "requests": 5,
+        "requests": 27,
         "byModel": {
+          "gpt-6.3-astra": {
+            "in": 110447,
+            "out": 8648,
+            "cache_read": 2865536,
+            "cache_write": 0,
+            "messages": 22
+          },
           "gpt-6.2-astra": {
             "in": 32907,
             "out": 829,
@@ -1463,6 +1521,7 @@
           }
         },
         "attribution": [
+          "same-turn-tool-path-inference",
           "explicit-user-path"
         ]
       },
@@ -1489,9 +1548,9 @@
       }
     ],
     "audit": {
-      "response-id": 1651,
-      "unassigned": 947,
-      "assigned": 709,
+      "response-id": 1676,
+      "unassigned": 948,
+      "assigned": 733,
       "cumulative-delta": 5,
       "invalidJSON": 3
     },
@@ -1521,18 +1580,18 @@
           "turns": 318,
           "costUSD": 83.85
         },
-        "codex-auto-review": {
-          "in": 981773,
-          "cached": 4898432,
-          "out": 14281,
-          "turns": 102,
+        "gpt-6.3-astra": {
+          "in": 472564,
+          "cached": 8639232,
+          "out": 32520,
+          "turns": 76,
           "costUSD": 0.0
         },
-        "gpt-6.3-astra": {
-          "in": 119283,
-          "cached": 5531776,
-          "out": 22787,
-          "turns": 52,
+        "codex-auto-review": {
+          "in": 1025975,
+          "cached": 4898432,
+          "out": 14412,
+          "turns": 103,
           "costUSD": 0.0
         }
       },
@@ -1547,50 +1606,51 @@
         "2026-12-13": 0.0
       },
       "audit": {
-        "response-id": 1651,
-        "unassigned": 947,
-        "assigned": 709,
+        "response-id": 1676,
+        "unassigned": 948,
+        "assigned": 733,
         "cumulative-delta": 5,
         "invalidJSON": 3
       },
       "unpricedModels": [
         "gpt-6.1-sol",
         "gpt-6.2-astra",
-        "codex-auto-review",
-        "gpt-6.3-astra"
+        "gpt-6.3-astra",
+        "codex-auto-review"
       ],
-      "images": 55,
+      "images": 57,
       "imagesByDay": {
         "2026-12-07": 8,
         "2026-12-08": 6,
         "2026-12-09": 5,
         "2026-12-11": 15,
-        "2026-12-12": 21
+        "2026-12-12": 21,
+        "2026-12-13": 2
       }
     },
     "gemini": {
       "byModel": {
         "gemini-4-hydrogen-tiered-high": {
-          "in": 7441829,
-          "cached": 49868207,
-          "out": 939211,
-          "requests": 553,
+          "in": 7562332,
+          "cached": 50385373,
+          "out": 952789,
+          "requests": 564,
           "costUSD": 0.0
         },
         "gemini-4-neon": {
-          "in": 9262793,
-          "cached": 204560192,
-          "out": 1529637,
-          "requests": 948,
+          "in": 10519570,
+          "cached": 236821889,
+          "out": 1779008,
+          "requests": 1106,
           "costUSD": 0.0
         }
       },
       "costUSD": 0.0,
       "estimated": true,
       "audit": {
-        "databasesSeen": 102,
+        "databasesSeen": 104,
         "olderThanWeek": 71,
-        "requestsDecoded": 1501,
+        "requestsDecoded": 1670,
         "outsideOrAmbiguousWeek": 1
       },
       "projectAttribution": "unavailable",

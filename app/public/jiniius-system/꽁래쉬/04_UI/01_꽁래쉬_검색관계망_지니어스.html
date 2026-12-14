@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>꽁래쉬(KKONGLASH) 전체 검색관계망 (Depth 0→2 · 언어별 서브군집) — 지니어스 UI v1.1</title>
+  
+  
+  
+  
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #fafafa; --fg: #111111; --mute: #767676;
+      --line: #e4e4e7; --line-strong: #111111; --accent: #ffd900;
+      --in-color: #2563eb; --out-color: #ea580c; --cycle-color: #9333ea; --sel-color: #ca8a04;
+      --ko: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+    * { box-sizing: border-box; font-style: normal !important; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--ko); }
+
+    .app { display: flex; flex-direction: column; width: 100vw; height: 100vh; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding: 10px 16px; border-bottom: 1px solid var(--line-strong); background: var(--bg); z-index: 20;
+    }
+    .brand-title { display: flex; align-items: baseline; gap: 10px; }
+    .brand-title h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    .mono { font-family: var(--mono); font-size: 11px; color: var(--mute); letter-spacing: 0.04em; }
+
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .tab-grp { display: inline-flex; }
+    .btn {
+      border: 1px solid var(--line-strong); background: var(--bg); color: var(--fg);
+      padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer; margin-left: -1px; font-family: var(--ko);
+    }
+    .btn:first-child { margin-left: 0; }
+    .btn.active { background: var(--fg); color: var(--bg); }
+    .btn:hover:not(.active) { background: #f3f4f6; }
+    .sep { width: 1px; height: 20px; background: var(--line); margin: 0 3px; }
+    select.sel { border: 1px solid var(--line-strong); background: var(--bg); color: var(--fg); padding: 4px 8px; font-size: 12px; font-family: var(--ko); }
+
+    .legend-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 6px 16px; border-bottom: 1px solid var(--line); background: var(--surface); font-size: 11.5px; color: var(--mute);
+    }
+    .legend-items { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .leg { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .swatch-line { width: 16px; height: 2.5px; display: inline-block; }
+
+    .workspace { display: flex; flex: 1; min-height: 0; position: relative; }
+    .canvas-wrap { flex: 1; position: relative; overflow: hidden; background: #ffffff; cursor: grab; display: flex; flex-direction: column; }
+    .canvas-wrap.dragging { cursor: grabbing; }
+    svg#graph { width: 100%; flex: 1; display: block; }
+
+    /* Subcluster Hub & Gap Strip (shown in view === 'cluster') */
+    .sub-strip {
+      display: none; border-bottom: 1px solid var(--line-strong); background: var(--surface);
+      padding: 10px 16px; max-height: 200px; overflow-y: auto; z-index: 12;
+    }
+    .sub-strip.active { display: block; }
+    .sub-strip-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; }
+    .sub-cards { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sub-pill {
+      border: 1px solid var(--line); background: var(--bg); padding: 5px 9px; font-size: 11.5px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .sub-pill:hover { border-color: var(--fg); }
+    .sub-pill.active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .sub-pill.gap { border-color: var(--fg); background: rgba(255,217,0,0.28); }
+    .sub-pill.gap.active { background: var(--fg); color: var(--accent); }
+    .sub-badge { font-family: var(--mono); font-size: 10px; padding: 1px 4px; border: 1px solid currentColor; }
+
+    .col-header { font-family: var(--mono); font-size: 12px; font-weight: 700; fill: #111111; }
+    .col-sub { font-family: var(--ko); font-size: 11px; fill: #767676; }
+    .edge-vis { fill: none; pointer-events: none; transition: opacity 0.12s; }
+    .edge-hit { fill: none; stroke: transparent; stroke-width: 13px; cursor: pointer; }
+    .node-g { cursor: pointer; }
+    .node-label { font-family: var(--ko); fill: #111111; user-select: none; }
+
+    .hover-card {
+      position: fixed; pointer-events: none; z-index: 100; display: none;
+      background: rgba(255,255,255,0.97); border: 1px solid #111111; padding: 10px 12px;
+      max-width: 310px; font-size: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+    .hover-card strong { font-size: 13px; display: block; margin-bottom: 4px; }
+    .hover-kv { display: grid; grid-template-columns: 78px 1fr; gap: 2px 8px; font-size: 11.5px; color: #333; }
+    .hover-kv span:nth-child(odd) { color: var(--mute); }
+
+    .drawer {
+      width: 390px; border-left: 1px solid var(--line-strong); background: var(--bg);
+      display: flex; flex-direction: column; overflow: hidden; transition: width 0.2s ease;
+    }
+    .drawer.collapsed { width: 0; border-left: none; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px; font-size: 13px; }
+    .drawer-toggle-float {
+      position: absolute; right: 12px; top: 12px; z-index: 15; display: none;
+      border: 1px solid var(--line-strong); background: var(--bg); padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .drawer.collapsed + .drawer-toggle-float { display: block; }
+
+    .ev-block { border: 1px solid var(--line); padding: 12px 14px; margin-bottom: 14px; background: var(--bg); }
+    .ev-block.key { border-color: var(--fg); }
+    .ev-k { font-family: var(--mono); font-size: 10.5px; color: var(--mute); margin-bottom: 6px; display: block; text-transform: uppercase; }
+    .ev-title { font-size: 16px; font-weight: 700; margin: 0 0 6px; }
+    .chip { display: inline-block; padding: 2px 6px; font-size: 11px; border: 1px solid var(--line); background: var(--surface); margin: 2px 4px 2px 0; }
+    .chip.in { border-color: var(--in-color); color: var(--in-color); }
+    .chip.out { border-color: var(--out-color); color: var(--out-color); }
+    .chip.hl { background: var(--accent); border-color: var(--fg); color: var(--fg); font-weight: 600; }
+    .chip.dark { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+
+    .sku-item { border-top: 1px solid var(--line); padding: 8px 0; font-size: 12.5px; }
+    .sku-item:first-of-type { border-top: none; padding-top: 2px; }
+    .ref-thumb { width: 100%; border: 1px solid var(--line); margin-top: 6px; cursor: zoom-in; display: block; }
+
+    .summary-view { position: absolute; inset: 0; background: var(--bg); overflow-y: auto; padding: 26px 34px; display: none; z-index: 14; }
+    .summary-view.active { display: block; }
+    .sum-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1140px; }
+    .sum-card { border: 1px solid var(--line-strong); padding: 18px 20px; }
+    .sum-bar { display: grid; grid-template-columns: 165px 1fr 110px; gap: 10px; align-items: center; margin: 8px 0; font-size: 13px; }
+    .sum-track { height: 14px; background: #f2f2f2; border: 1px solid #e0e0e0; display: flex; }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 9999; cursor: zoom-out; padding: 24px; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95%; max-height: 92vh; border: 1px solid #fff; }
+  .canvas-wrap{min-width:0}#graph{min-height:0}.workspace{min-height:390px}body,html{overflow:auto}.controls{flex-wrap:wrap}.tab-grp{flex-wrap:wrap}.topbar{flex-wrap:wrap}
+@media(max-width:950px){.workspace{flex-direction:column;min-height:650px}.drawer{width:100%;height:200px}.drawer.collapsed{height:0}.app{min-height:100vh;height:auto}.canvas-wrap{min-height:440px}.topbar,.controls,.legend-bar{max-width:100%;flex-wrap:wrap}.legend-items{flex-wrap:wrap}}
+#branches{flex:1;overflow:auto;padding:14px;cursor:auto;font-size:16px;line-height:1.55}
+#branches button,#branches select{font:inherit;color:#111;background:white;border:1px solid #bbb;padding:7px 10px;cursor:pointer;max-width:100%}
+#branches .root{background:#ffd900;border-color:#111;font-weight:800}
+#branches .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 0 5px 14px;border-left:2px solid #222}
+#branches .row:before{content:"→";margin-left:-14px}
+#branches .row .detail{font-size:.8em;background:#f6f6f6}
+#branches .row .go{background:#111;color:white;font-size:.85em}
+#branches button:hover{outline:2px solid #111}
+#branches header{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#graph text{paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
+.brand-title,.legend-bar{flex-wrap:wrap}
+@media(max-width:950px){.canvas-wrap{flex:none;height:68dvh}.drawer{height:340px}.sum-grid{display:block}.summary-view{padding:12px}.sum-bar{grid-template-columns:1fr}.legend-items{gap:5px}.brand-title{display:block}.sub-strip{max-height:155px}}
+</style>
+<style>#branches[hidden]{display:none!important}#appRoot:has([data-view="cluster"].active) .sub-strip{max-height:112px}#appRoot:has([data-view="cluster"].active) .workspace{min-height:330px}</style></head>
+<body><style>
+.ki,.ki *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;text-align:left;white-space:normal}.ki{display:block;max-width:1120px;margin:0 auto 16px;background:white;border:1px solid #dddcd6;color:#191917;font-size:14px;line-height:1.55;position:relative;z-index:2}.ki a,.ki summary{font-size:14px;color:#161615;text-decoration:none;cursor:pointer;font-weight:550;line-height:1.5}.ki a:hover,.ki a:focus-visible,.ki summary:hover{background:#fff2a0;text-decoration:underline}.ki .kirow{display:flex;align-items:center;gap:10px 18px;padding:10px 18px;flex-wrap:wrap}.ki .kirow>a:first-child{font-weight:800}.ki .kirow span{color:#53534e;font-size:13px;flex:1}.ki details{margin:0;padding:0;border:0;background:white}.ki summary{background:#ffd900;padding:8px 14px;display:list-item;width:fit-content;margin:-47px 12px 10px auto;position:relative}.ki .kirow{min-height:57px;padding-right:138px}.ki .kimap{display:grid;grid-template-columns:repeat(5,1fr);padding:16px;gap:15px;border-top:1px solid #ddd}.ki .kigroup{min-width:0}.ki .kigroup strong{display:block;border-top:2px solid #222;padding:10px 6px}.ki .kigroup a{display:block;padding:6px;font-size:13px}.ki a[aria-current]{background:#fff0a2;font-weight:750}.ki .kigroup:last-child{color:#666}.ki .kinote{padding:12px 18px;background:#f7f6f1;font-size:14px;line-height:1.65}.ki .kinote a{display:inline-block;text-decoration:underline;margin-left:10px}.ki.kiend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px;margin:18px auto}.ki .kigroup a.kisub{padding:3px 6px;color:#484842}.ki .kigroup a.kisub:hover{color:black}
+@media(max-width:900px){.ki .kimap{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.ki .kimap{grid-template-columns:1fr 1fr;gap:12px;padding:12px}.ki .kirow{display:block;padding:10px 114px 10px 12px}.ki .kirow span{display:block}.ki summary{margin-top:-47px;margin-right:8px;padding:8px}.ki .kigroup a{padding:8px 3px}.ki .kinote{padding:10px 12px}.ki.kiend{display:grid}.ki .kigroup:first-child{grid-column:1/-1}.ki .kigroup a.kisub{display:inline-block;margin-right:5px}}
+@media print{.ki{display:none!important}}</style><nav class="ki" id="guide-k" aria-label="보고서 전체 목차"><div class="kirow"><a  href="../index.html">꽁래쉬 홈</a><span>검색 분석　/　검색관계망 지도</span></div><details ><summary>전체 목차</summary><div class="kimap"><div class="kigroup"><strong>01　종합 보고서</strong><a  href="../index.html">꽁래쉬 종합 보고서</a><a class="kisub" href="../index.html#strategy">1. 전략과 실행</a><a class="kisub" href="../index.html#design">2. 디자인 진단</a><a class="kisub" href="../index.html#cases">3. 화면 개선</a><a class="kisub" href="../index.html#search">4. 검색어 비교</a><a class="kisub" href="../index.html#market">5. 시장과 포지셔닝</a><a class="kisub" href="../index.html#sources">6. 근거와 출처</a></div><div class="kigroup"><strong>02　검색 분석</strong><a  href="../02_관찰원장/주차별/01_자동완성_1차보고서.html">검색관계망 1차 보고서</a><a aria-current="page" href="01_꽁래쉬_검색관계망_지니어스.html">검색관계망 지도</a><a class="kisub" href="01_꽁래쉬_검색관계망_지니어스.html#cluster">↳ 전체 군집 보기</a><a class="kisub" href="01_꽁래쉬_검색관계망_지니어스.html#intent">↳ 검색 의도 5단계</a><a  href="02_꽁래쉬_5대군집_공백_심화보드.html">군집과 공백 V1–V5</a><a  href="../03_분석/03_꽁래쉬_EDA_foundation2.html">EDA분석</a><a  href="../03_분석/04_꽁래쉬_Depth5_주변행동_연관콘텐츠_foundation2.html">검색 경로 5단계</a></div><div class="kigroup"><strong>03　상품·고객 분석</strong><a  href="../02_관찰원장/주차별/daiso.html">다이소몰 상품 비교</a><a  href="../03_분석/07_꽁래쉬_SNS_커뮤니티_별점리뷰_foundation2.html">후기와 공식 SNS</a><a  href="../03_분석/06_꽁래쉬_8관점_디자인진단_foundation2.html">디자인 실물 점검표</a><a href="../03_분석/08_꽁래쉬_디자인전략_심층진단.html">디자인 전략 심층 보고서</a><a  href="../02_관찰원장/주차별/insights.html">첫 구매와 재구매</a></div><div class="kigroup"><strong>04　조사 자료</strong><a  href="../02_관찰원장/주차별/2026-W51.html">주차별 자동완성</a><a  href="../02_관찰원장/주차별/status.html">조사 범위와 출처</a></div><div class="kigroup"><strong>05　별도 열람</strong><a  href="../06_보고/02_꽁래쉬_에버티표준_통합심층리서치_foundation2.html">통합본 별도 열람</a></div></div></details><div class="kinote">1번은 전체 단계, 2번은 전체 군집입니다. 탭을 다시 누르면 필터가 풀립니다. 4번에서는 검색 의도를 다섯 단계로 봅니다.<a  href="02_꽁래쉬_5대군집_공백_심화보드.html">군집과 공백 V1–V5 →</a></div></nav>
+  <div class="app" id="appRoot"><span id="cluster"></span><span id="intent"></span>
+    <header class="topbar">
+      <div class="brand-title">
+        <h1>꽁래쉬(KKONGLASH) 전체 검색관계망</h1>
+<span class="mono" id="scopeSummary">자동완성 1~2단계</span>
+      </div>
+      <div class="controls">
+        <div class="tab-grp" id="viewTabs">
+          <button class="btn active" data-view="stage">1. 전체 단계 (0→2)</button>
+          <button class="btn" data-view="cluster">2. 문구·언어별 군집</button>
+          <button class="btn" data-view="engine">3. 엔진 비교</button>
+          <button class="btn" data-view="journey">4. 인텐트 5단계·공백</button>
+          <button class="btn" data-view="pruned">5. 오염·간섭</button>
+        </div>
+        <span class="sep"></span>
+        <select class="sel" id="engineFilter">
+          <option value="ALL">엔진: 전체 (NV+GG)</option>
+          <option value="NAVER">NAVER 전용</option>
+          <option value="GOOGLE_KR">GOOGLE KR 전용</option>
+          <option value="BOTH">양 엔진 공통만</option>
+        </select>
+        <select class="sel" id="groupFilter">
+          <option value="ALL">출발 그룹: 전체 (4)</option>
+          <option value="A_자사_브랜드">A 자사 브랜드(꽁래쉬)</option>
+          <option value="B_사용법_우려">B 사용법·지속력·우려</option>
+          <option value="C_카테고리_비교">C 카테고리 추천·비교</option>
+          <option value="D_경쟁_브랜드">D 경쟁 브랜드 5개사</option>
+        </select>
+        <span class="sep"></span>
+        <button class="btn" id="mapSwitch">전체 지도</button><button class="btn" id="btnZoomOut">−</button>
+        <button class="btn" id="btnZoomIn">+</button>
+        <button class="btn" id="btnFit">전체 맞춤</button>
+        <button class="btn" id="btnClear">선택 해제</button>
+        <button class="btn" id="btnFull">전체 화면</button>
+        <a class="btn" href="../03_분석/03_꽁래쉬_EDA_foundation2.html" style="text-decoration:none;">EDA분석 ↗</a>
+      </div>
+    </header>
+
+    <div class="legend-bar">
+      <div class="legend-items">
+        <span class="leg"><span class="swatch-line" style="background:#2563eb;"></span>앞(들어오는 추천)</span>
+        <span class="leg"><span class="swatch-line" style="background:#ea580c;"></span>뒤(이어지는 추천)</span>
+        <span class="leg"><span class="swatch-line" style="background:#9333ea;"></span>순환 중복</span>
+        <span class="leg"><span class="swatch-line" style="background:#ca8a04;"></span>선택 선</span>
+        <span class="leg"><span class="dot" style="background:#ffd900;border:1px solid #111;"></span>양 엔진 공통 / 꽁래쉬 공백 강조</span>
+        <span class="leg">원 크기 = 연결 수 (월간 검색량 미확보)</span>
+      </div>
+<div class="mono">12월 13일 · 1단계 115건 → 2단계 27건</div>
+    </div>
+
+    <div class="workspace">
+      <div class="canvas-wrap" id="canvasWrap">
+        <div class="sub-strip" id="subStrip">
+          <div class="sub-strip-head">
+            <strong>문구 하위 언어별 서브군집 — 연결 허브(엣지 순) 및 꽁래쉬 공백(노란 강조) 클릭 필터</strong>
+            <button class="btn" id="btnResetSub" style="padding:2px 8px;font-size:11px;">서브군집 전체 보기</button>
+          </div>
+          <div class="sub-cards" id="subCards"></div>
+        </div>
+
+        <section id="branches"></section><svg id="graph">
+          <defs>
+            <marker id="arr-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/></marker>
+            <marker id="arr-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/></marker>
+            <marker id="arr-sel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#ca8a04"/></marker>
+          </defs>
+          <g id="viewport"></g>
+        </svg>
+
+        <div class="summary-view" id="summaryView"></div>
+      </div>
+
+      <aside class="drawer collapsed" id="drawer">
+        <div class="drawer-head">
+          <strong style="font-size:13px;">근거 · 실물 대조 패널</strong>
+          <button class="btn" id="btnCollapseDrawer" style="padding:3px 8px;">접기 →</button>
+        </div>
+        <div class="drawer-body" id="drawerBody">
+          <div class="ev-block key">
+            <span class="ev-k">GUIDE · DEPTH 0→2 &amp; LANGUAGE SUB-CLUSTERS</span>
+<p>문구를 선택하면 바로 앞과 뒤의 추천어를 볼 수 있습니다. 단계는 가장 먼저 나타난 위치입니다.</p>
+          </div>
+<a href="../02_관찰원장/주차별/01_자동완성_1차보고서.html">전체 연결을 글로 보기</a> · <a href="../index.html">메인</a>
+<p>2026년 12월 13일</p>
+<p>네이버 78건, 구글 64건입니다. <a href="../02_관찰원장/주차별/2026-W51.html">12월 14일 동일 조건 3사 비교</a></p>
+          </div>
+        </div>
+      </aside>
+      <button class="drawer-toggle-float" id="btnExpandDrawer">← 근거 패널 열기</button>
+    </div>
+  </div>
+
+  <div class="hover-card" id="hoverCard"></div>
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lightboxImg" src="" alt="확대"></div>
+
+  <script>
+    const DATA = {"meta": {"collected_at": "2026-12-13", "total_edges": 142, "valid_edges": 142, "pruned_edges": 0, "total_nodes": 131, "valid_nodes": 131, "depth_counts": {"1": 115, "2": 27, "3": 0, "4": 0, "5": 0, "6": 0}}, "nodes": [{"id": "꽁래쉬", "label": "꽁래쉬", "depth": 0, "groups": ["A_자사_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 0, "out_deg": 18, "deg": 18}, {"id": "다이소 꽁래쉬", "label": "다이소 꽁래쉬", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 2, "deg": 3}, {"id": "꽁래쉬 언더", "label": "꽁래쉬 언더", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 2, "out_deg": 1, "deg": 3}, {"id": "꽁래쉬 노글루", "label": "꽁래쉬 노글루", "depth": 0, "groups": ["A_자사_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 2, "out_deg": 9, "deg": 11}, {"id": "꽁래쉬 속눈썹", "label": "꽁래쉬 속눈썹", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "꽁래쉬 대용량", "label": "꽁래쉬 대용량", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "다이소 꽁래쉬 5호", "label": "다이소 꽁래쉬 5호", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "꽁래쉬 5호", "label": "꽁래쉬 5호", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "다이소 꽁래쉬 6호", "label": "다이소 꽁래쉬 6호", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "꽁래쉬 세럼", "label": "꽁래쉬 세럼", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "다이소 꽁래쉬 속눈썹", "label": "다이소 꽁래쉬 속눈썹", "depth": 2, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "다이소 꽁래쉬 뷰러", "label": "다이소 꽁래쉬 뷰러", "depth": 2, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "꽁래쉬 언더 속눈썹", "label": "꽁래쉬 언더 속눈썹", "depth": 2, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "꽁래쉬 노글루 속눈썹", "label": "꽁래쉬 노글루 속눈썹", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 4, "out_deg": 1, "deg": 5}, {"id": "꽁래쉬 노글루 언더", "label": "꽁래쉬 노글루 언더", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 2, "out_deg": 0, "deg": 2}, {"id": "꽁래쉬 노글루 속눈썹 비교", "label": "꽁래쉬 노글루 속눈썹 비교", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 2, "out_deg": 0, "deg": 2}, {"id": "꽁래쉬 노글루 붙이는법", "label": "꽁래쉬 노글루 붙이는법", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 2, "out_deg": 0, "deg": 2}, {"id": "꽁래쉬 노글루 속눈썹 05 붙이는법", "label": "꽁래쉬 노글루 속눈썹 05 붙이는법", "depth": 2, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "꽁래쉬 올리브영", "label": "꽁래쉬 올리브영", "depth": 0, "groups": ["A_자사_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 0, "out_deg": 2, "deg": 2}, {"id": "꽁래쉬 올리브영 비교", "label": "꽁래쉬 올리브영 비교", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "노글루 속눈썹 추천", "label": "노글루 속눈썹 추천", "depth": 0, "groups": ["C_카테고리_비교"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C07", "cluster_name": "카테고리·직구·우려", "subcluster": "S07-1", "subcluster_name": "카테고리_추천·부작용", "valid": true, "in_deg": 0, "out_deg": 11, "deg": 11}, {"id": "다이소 노글루 속눈썹 추천", "label": "다이소 노글루 속눈썹 추천", "depth": 1, "groups": ["C_카테고리_비교"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C07", "cluster_name": "카테고리·직구·우려", "subcluster": "S07-1", "subcluster_name": "카테고리_추천·부작용", "valid": true, "in_deg": 2, "out_deg": 1, "deg": 3}, {"id": "노글루 속눈썹 추천 내돈내산", "label": "노글루 속눈썹 추천 내돈내산", "depth": 1, "groups": ["C_카테고리_비교"], "engines": ["NAVER"], "both_engines": false, "cluster": "C07", "cluster_name": "카테고리·직구·우려", "subcluster": "S07-1", "subcluster_name": "카테고리_추천·부작용", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "다이소 노글루 속눈썹 추천 비교", "label": "다이소 노글루 속눈썹 추천 비교", "depth": 2, "groups": ["C_카테고리_비교"], "engines": ["NAVER"], "both_engines": false, "cluster": "C07", "cluster_name": "카테고리·직구·우려", "subcluster": "S07-1", "subcluster_name": "카테고리_추천·부작용", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루", "label": "코링코 노글루", "depth": 0, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 0, "out_deg": 18, "deg": 18}, {"id": "코링코 노글루 속눈썹", "label": "코링코 노글루 속눈썹", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 2, "out_deg": 3, "deg": 5}, {"id": "코링코 노글루 퓨어", "label": "코링코 노글루 퓨어", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 2, "out_deg": 4, "deg": 6}, {"id": "코링코 노글루 뮤즈", "label": "코링코 노글루 뮤즈", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 1, "deg": 2}, {"id": "코링코 노글루 테일", "label": "코링코 노글루 테일", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 블라썸", "label": "코링코 노글루 블라썸", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 추천", "label": "코링코 노글루 추천", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 속눈썹 테일", "label": "코링코 노글루 속눈썹 테일", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 언더", "label": "코링코 노글루 언더", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 무쌍", "label": "코링코 노글루 무쌍", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 속눈썹 뮤즈", "label": "코링코 노글루 속눈썹 뮤즈", "depth": 2, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 속눈썹 체리콕", "label": "코링코 노글루 속눈썹 체리콕", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 2, "out_deg": 0, "deg": 2}, {"id": "코링코 노글루 속눈썹 메이플", "label": "코링코 노글루 속눈썹 메이플", "depth": 2, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 퓨어 9mm", "label": "코링코 노글루 퓨어 9mm", "depth": 2, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 퓨어 뮤즈", "label": "코링코 노글루 퓨어 뮤즈", "depth": 2, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 퓨어 라이트", "label": "코링코 노글루 퓨어 라이트", "depth": 2, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 퓨어 10mm", "label": "코링코 노글루 퓨어 10mm", "depth": 2, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 뮤즈 방법", "label": "코링코 노글루 뮤즈 방법", "depth": 2, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루", "label": "올리오 노글루", "depth": 0, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 0, "out_deg": 16, "deg": 16}, {"id": "올리오 노글루 속눈썹", "label": "올리오 노글루 속눈썹", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 2, "out_deg": 3, "deg": 5}, {"id": "올리오 노글루 클리어", "label": "올리오 노글루 클리어", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 1, "deg": 2}, {"id": "올리오 노글루 볼드", "label": "올리오 노글루 볼드", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루 언더", "label": "올리오 노글루 언더", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루 내추럴", "label": "올리오 노글루 내추럴", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루 트위저", "label": "올리오 노글루 트위저", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루 속눈썹 8mm", "label": "올리오 노글루 속눈썹 8mm", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루 멀티팩", "label": "올리오 노글루 멀티팩", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루 재사용", "label": "올리오 노글루 재사용", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루 속눈썹 클리어", "label": "올리오 노글루 속눈썹 클리어", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 2, "out_deg": 0, "deg": 2}, {"id": "올리오 노글루 속눈썹 트위저", "label": "올리오 노글루 속눈썹 트위저", "depth": 2, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루 속눈썹 믹스팩", "label": "올리오 노글루 속눈썹 믹스팩", "depth": 2, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루 클리어 내추럴 비교", "label": "올리오 노글루 클리어 내추럴 비교", "depth": 2, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루", "label": "필리밀리 노글루", "depth": 0, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 0, "out_deg": 18, "deg": 18}, {"id": "필리밀리 노글루 속눈썹", "label": "필리밀리 노글루 속눈썹", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 2, "out_deg": 2, "deg": 4}, {"id": "필리밀리 노글루 언더", "label": "필리밀리 노글루 언더", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 퓨어데일리", "label": "필리밀리 노글루 퓨어데일리", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 속눈썹 08", "label": "필리밀리 노글루 속눈썹 08", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 언더 속눈썹", "label": "필리밀리 노글루 언더 속눈썹", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 속눈썹 04", "label": "필리밀리 노글루 속눈썹 04", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 속눈썹 03", "label": "필리밀리 노글루 속눈썹 03", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 속눈썹 05", "label": "필리밀리 노글루 속눈썹 05", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 속눈썹 추천", "label": "필리밀리 노글루 속눈썹 추천", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 속눈썹 트리플", "label": "필리밀리 노글루 속눈썹 트리플", "depth": 2, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 2, "out_deg": 0, "deg": 2}, {"id": "깜빡 노글루", "label": "깜빡 노글루", "depth": 0, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 0, "out_deg": 16, "deg": 16}, {"id": "깜빡 노글루 속눈썹", "label": "깜빡 노글루 속눈썹", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 2, "out_deg": 2, "deg": 4}, {"id": "깜빡 노글루 샤벳", "label": "깜빡 노글루 샤벳", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 2, "out_deg": 1, "deg": 3}, {"id": "깜빡 노글루 언더", "label": "깜빡 노글루 언더", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "깜빡 노글루 언더 속눈썹", "label": "깜빡 노글루 언더 속눈썹", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "깜빡 노글루 속눈썹 언더", "label": "깜빡 노글루 속눈썹 언더", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "깜빡 노글루 비교", "label": "깜빡 노글루 비교", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "깜빡 노글루 속눈썹 비교", "label": "깜빡 노글루 속눈썹 비교", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "깜빡 노글루 내추럴", "label": "깜빡 노글루 내추럴", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "깜빡 노글루 유통기한", "label": "깜빡 노글루 유통기한", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "깜빡 노글루 속눈썹 6개", "label": "깜빡 노글루 속눈썹 6개", "depth": 2, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "깜빡 노글루 속눈썹 붙이는법", "label": "깜빡 노글루 속눈썹 붙이는법", "depth": 2, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "깜빡 노글루 샤벳 대용량", "label": "깜빡 노글루 샤벳 대용량", "depth": 2, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "피카소 속눈썹", "label": "피카소 속눈썹", "depth": 0, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR", "NAVER"], "both_engines": true, "cluster": "C06", "cluster_name": "간접경쟁_피카소", "subcluster": "S06-1", "subcluster_name": "피카소_글루형", "valid": true, "in_deg": 0, "out_deg": 8, "deg": 8}, {"id": "피카소속눈썹풀", "label": "피카소속눈썹풀", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["NAVER"], "both_engines": false, "cluster": "C06", "cluster_name": "간접경쟁_피카소", "subcluster": "S06-1", "subcluster_name": "피카소_글루형", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "꽁래쉬 트위저", "label": "꽁래쉬 트위저", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 1, "deg": 2}, {"id": "꽁래쉬 다이소", "label": "꽁래쉬 다이소", "depth": 0, "groups": ["A_자사_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 2, "deg": 3}, {"id": "꽁래쉬 더쿠", "label": "꽁래쉬 더쿠", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "꽁래쉬 뷰러", "label": "꽁래쉬 뷰러", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "꽁래쉬 이지넌스틱 프로 트위저", "label": "꽁래쉬 이지넌스틱 프로 트위저", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "꽁래쉬 슈가", "label": "꽁래쉬 슈가", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "다이소 꽁래쉬 트위저", "label": "다이소 꽁래쉬 트위저", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 2, "out_deg": 0, "deg": 2}, {"id": "다이소 꽁래쉬 더쿠", "label": "다이소 꽁래쉬 더쿠", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리브영 꽁래쉬", "label": "올리브영 꽁래쉬", "depth": 1, "groups": ["A_자사_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C01", "cluster_name": "자사_꽁래쉬", "subcluster": "S01-1", "subcluster_name": "꽁래쉬_브랜드·채널", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "노글루 속눈썹 부작용", "label": "노글루 속눈썹 부작용", "depth": 0, "groups": ["B_사용법_우려"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C07", "cluster_name": "카테고리·직구·우려", "subcluster": "S07-1", "subcluster_name": "카테고리_추천·부작용", "valid": true, "in_deg": 0, "out_deg": 1, "deg": 1}, {"id": "테무 노글루 속눈썹 부작용", "label": "테무 노글루 속눈썹 부작용", "depth": 1, "groups": ["B_사용법_우려"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C07", "cluster_name": "카테고리·직구·우려", "subcluster": "S07-1", "subcluster_name": "카테고리_추천·부작용", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "노글루 속눈썹 추천 더쿠", "label": "노글루 속눈썹 추천 더쿠", "depth": 1, "groups": ["C_카테고리_비교"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C07", "cluster_name": "카테고리·직구·우려", "subcluster": "S07-1", "subcluster_name": "카테고리_추천·부작용", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "테무 노글루 속눈썹 추천", "label": "테무 노글루 속눈썹 추천", "depth": 1, "groups": ["C_카테고리_비교"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C07", "cluster_name": "카테고리·직구·우려", "subcluster": "S07-1", "subcluster_name": "카테고리_추천·부작용", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "알리 노글루 속눈썹 추천", "label": "알리 노글루 속눈썹 추천", "depth": 1, "groups": ["C_카테고리_비교"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C07", "cluster_name": "카테고리·직구·우려", "subcluster": "S07-1", "subcluster_name": "카테고리_추천·부작용", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 속눈썹 추천", "label": "코링코 노글루 속눈썹 추천", "depth": 1, "groups": ["C_카테고리_비교", "D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 2, "out_deg": 0, "deg": 2}, {"id": "올리브영 노글루 속눈썹 추천", "label": "올리브영 노글루 속눈썹 추천", "depth": 1, "groups": ["C_카테고리_비교"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C07", "cluster_name": "카테고리·직구·우려", "subcluster": "S07-1", "subcluster_name": "카테고리_추천·부작용", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "쿠팡 노글루 속눈썹 추천", "label": "쿠팡 노글루 속눈썹 추천", "depth": 1, "groups": ["C_카테고리_비교"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C07", "cluster_name": "카테고리·직구·우려", "subcluster": "S07-1", "subcluster_name": "카테고리_추천·부작용", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "무쌍 노글루 속눈썹 추천", "label": "무쌍 노글루 속눈썹 추천", "depth": 1, "groups": ["C_카테고리_비교"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C07", "cluster_name": "카테고리·직구·우려", "subcluster": "S07-1", "subcluster_name": "카테고리_추천·부작용", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "쉬인 노글루 속눈썹 추천", "label": "쉬인 노글루 속눈썹 추천", "depth": 1, "groups": ["C_카테고리_비교"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C07", "cluster_name": "카테고리·직구·우려", "subcluster": "S07-1", "subcluster_name": "카테고리_추천·부작용", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 속눈썹 재사용", "label": "코링코 노글루 속눈썹 재사용", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 속눈썹 더쿠", "label": "코링코 노글루 속눈썹 더쿠", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 더쿠", "label": "코링코 노글루 더쿠", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 속눈썹 퓨어", "label": "코링코 노글루 속눈썹 퓨어", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "코링코 노글루 속눈썹 후기", "label": "코링코 노글루 속눈썹 후기", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C02", "cluster_name": "경쟁_코링코", "subcluster": "S02-1", "subcluster_name": "코링코_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루 더쿠", "label": "올리오 노글루 더쿠", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루 속눈썹 클리어 싱글팩 플러스", "label": "올리오 노글루 속눈썹 클리어 싱글팩 플러스", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루 속눈썹 멀티팩 내추럴", "label": "올리오 노글루 속눈썹 멀티팩 내추럴", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루 속눈썹 멀티팩", "label": "올리오 노글루 속눈썹 멀티팩", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "올리오 노글루 속눈썹 더쿠", "label": "올리오 노글루 속눈썹 더쿠", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C03", "cluster_name": "경쟁_올리오", "subcluster": "S03-1", "subcluster_name": "올리오_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 포인트 가닥 속눈썹", "label": "필리밀리 노글루 포인트 가닥 속눈썹", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 속눈썹 더쿠", "label": "필리밀리 노글루 속눈썹 더쿠", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 더쿠", "label": "필리밀리 노글루 더쿠", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 속눈썹 후기", "label": "필리밀리 노글루 속눈썹 후기", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 또렷 데일리", "label": "필리밀리 노글루 또렷 데일리", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 트리플", "label": "필리밀리 노글루 트리플", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리 노글루 속눈썹 붙이기", "label": "필리밀리 노글루 속눈썹 붙이기", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "필리밀리.노글루 가닥속눈썹", "label": "필리밀리.노글루 가닥속눈썹", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C04", "cluster_name": "경쟁_필리밀리", "subcluster": "S04-1", "subcluster_name": "필리밀리_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "깜빡 노글루 이브", "label": "깜빡 노글루 이브", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "깜빡 노글루 더쿠", "label": "깜빡 노글루 더쿠", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "깜빡 노글루 속눈썹 샤벳", "label": "깜빡 노글루 속눈썹 샤벳", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "깜빡 노글루 포니", "label": "깜빡 노글루 포니", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "깜빡 노글루 베일", "label": "깜빡 노글루 베일", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C05", "cluster_name": "경쟁_깜빡", "subcluster": "S05-1", "subcluster_name": "깜빡_노글루", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "피카소 속눈썹빗", "label": "피카소 속눈썹빗", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C06", "cluster_name": "간접경쟁_피카소", "subcluster": "S06-1", "subcluster_name": "피카소_글루형", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "피카소 속눈썹 풀", "label": "피카소 속눈썹 풀", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C06", "cluster_name": "간접경쟁_피카소", "subcluster": "S06-1", "subcluster_name": "피카소_글루형", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "피카소 속눈썹 집게", "label": "피카소 속눈썹 집게", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C06", "cluster_name": "간접경쟁_피카소", "subcluster": "S06-1", "subcluster_name": "피카소_글루형", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "피카소 속눈썹 더쿠", "label": "피카소 속눈썹 더쿠", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C06", "cluster_name": "간접경쟁_피카소", "subcluster": "S06-1", "subcluster_name": "피카소_글루형", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "피카소 아이미 속눈썹", "label": "피카소 아이미 속눈썹", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C06", "cluster_name": "간접경쟁_피카소", "subcluster": "S06-1", "subcluster_name": "피카소_글루형", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "피카소 상은 언니 속눈썹", "label": "피카소 상은 언니 속눈썹", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C06", "cluster_name": "간접경쟁_피카소", "subcluster": "S06-1", "subcluster_name": "피카소_글루형", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}, {"id": "피카소 아이미 가닥 속눈썹", "label": "피카소 아이미 가닥 속눈썹", "depth": 1, "groups": ["D_경쟁_브랜드"], "engines": ["GOOGLE_KR"], "both_engines": false, "cluster": "C06", "cluster_name": "간접경쟁_피카소", "subcluster": "S06-1", "subcluster_name": "피카소_글루형", "valid": true, "in_deg": 1, "out_deg": 0, "deg": 1}], "edges": [{"id": "E001", "source": "꽁래쉬", "target": "다이소 꽁래쉬", "depth": 1, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E002", "source": "꽁래쉬", "target": "꽁래쉬 언더", "depth": 1, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E003", "source": "꽁래쉬", "target": "꽁래쉬 노글루", "depth": 1, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E004", "source": "꽁래쉬", "target": "꽁래쉬 속눈썹", "depth": 1, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E005", "source": "꽁래쉬", "target": "꽁래쉬 대용량", "depth": 1, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E006", "source": "꽁래쉬", "target": "다이소 꽁래쉬 5호", "depth": 1, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E007", "source": "꽁래쉬", "target": "꽁래쉬 5호", "depth": 1, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E008", "source": "꽁래쉬", "target": "다이소 꽁래쉬 6호", "depth": 1, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E009", "source": "꽁래쉬", "target": "꽁래쉬 세럼", "depth": 1, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E010", "source": "다이소 꽁래쉬", "target": "다이소 꽁래쉬 속눈썹", "depth": 2, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E011", "source": "다이소 꽁래쉬", "target": "다이소 꽁래쉬 뷰러", "depth": 2, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E012", "source": "꽁래쉬 언더", "target": "꽁래쉬 언더 속눈썹", "depth": 2, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E013", "source": "꽁래쉬 노글루", "target": "꽁래쉬 노글루 속눈썹", "depth": 2, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E014", "source": "꽁래쉬 노글루", "target": "꽁래쉬 노글루 언더", "depth": 2, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E015", "source": "꽁래쉬 노글루", "target": "꽁래쉬 노글루 속눈썹 비교", "depth": 2, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E016", "source": "꽁래쉬 노글루", "target": "꽁래쉬 노글루 붙이는법", "depth": 2, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E017", "source": "꽁래쉬 노글루", "target": "꽁래쉬 노글루 속눈썹", "depth": 1, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬 노글루", "valid": true}, {"id": "E018", "source": "꽁래쉬 노글루", "target": "꽁래쉬 노글루 언더", "depth": 1, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬 노글루", "valid": true}, {"id": "E019", "source": "꽁래쉬 노글루", "target": "꽁래쉬 노글루 속눈썹 비교", "depth": 1, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬 노글루", "valid": true}, {"id": "E020", "source": "꽁래쉬 노글루", "target": "꽁래쉬 노글루 붙이는법", "depth": 1, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬 노글루", "valid": true}, {"id": "E021", "source": "꽁래쉬 노글루 속눈썹", "target": "꽁래쉬 노글루 속눈썹 05 붙이는법", "depth": 2, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬 노글루", "valid": true}, {"id": "E022", "source": "꽁래쉬 올리브영", "target": "꽁래쉬 올리브영 비교", "depth": 1, "engine": "NAVER", "group": "A_자사_브랜드", "seed": "꽁래쉬 올리브영", "valid": true}, {"id": "E023", "source": "노글루 속눈썹 추천", "target": "다이소 노글루 속눈썹 추천", "depth": 1, "engine": "NAVER", "group": "C_카테고리_비교", "seed": "노글루 속눈썹 추천", "valid": true}, {"id": "E024", "source": "노글루 속눈썹 추천", "target": "노글루 속눈썹 추천 내돈내산", "depth": 1, "engine": "NAVER", "group": "C_카테고리_비교", "seed": "노글루 속눈썹 추천", "valid": true}, {"id": "E025", "source": "다이소 노글루 속눈썹 추천", "target": "다이소 노글루 속눈썹 추천 비교", "depth": 2, "engine": "NAVER", "group": "C_카테고리_비교", "seed": "노글루 속눈썹 추천", "valid": true}, {"id": "E026", "source": "코링코 노글루", "target": "코링코 노글루 속눈썹", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E027", "source": "코링코 노글루", "target": "코링코 노글루 퓨어", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E028", "source": "코링코 노글루", "target": "코링코 노글루 뮤즈", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E029", "source": "코링코 노글루", "target": "코링코 노글루 테일", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E030", "source": "코링코 노글루", "target": "코링코 노글루 블라썸", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E031", "source": "코링코 노글루", "target": "코링코 노글루 추천", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E032", "source": "코링코 노글루", "target": "코링코 노글루 속눈썹 테일", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E033", "source": "코링코 노글루", "target": "코링코 노글루 언더", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E034", "source": "코링코 노글루", "target": "코링코 노글루 무쌍", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E035", "source": "코링코 노글루 속눈썹", "target": "코링코 노글루 속눈썹 뮤즈", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E036", "source": "코링코 노글루 속눈썹", "target": "코링코 노글루 속눈썹 체리콕", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E037", "source": "코링코 노글루 속눈썹", "target": "코링코 노글루 속눈썹 메이플", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E038", "source": "코링코 노글루 퓨어", "target": "코링코 노글루 퓨어 9mm", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E039", "source": "코링코 노글루 퓨어", "target": "코링코 노글루 퓨어 뮤즈", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E040", "source": "코링코 노글루 퓨어", "target": "코링코 노글루 퓨어 라이트", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E041", "source": "코링코 노글루 퓨어", "target": "코링코 노글루 퓨어 10mm", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E042", "source": "코링코 노글루 뮤즈", "target": "코링코 노글루 뮤즈 방법", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E043", "source": "올리오 노글루", "target": "올리오 노글루 속눈썹", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E044", "source": "올리오 노글루", "target": "올리오 노글루 클리어", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E045", "source": "올리오 노글루", "target": "올리오 노글루 볼드", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E046", "source": "올리오 노글루", "target": "올리오 노글루 언더", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E047", "source": "올리오 노글루", "target": "올리오 노글루 내추럴", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E048", "source": "올리오 노글루", "target": "올리오 노글루 트위저", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E049", "source": "올리오 노글루", "target": "올리오 노글루 속눈썹 8mm", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E050", "source": "올리오 노글루", "target": "올리오 노글루 멀티팩", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E051", "source": "올리오 노글루", "target": "올리오 노글루 재사용", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E052", "source": "올리오 노글루 속눈썹", "target": "올리오 노글루 속눈썹 클리어", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E053", "source": "올리오 노글루 속눈썹", "target": "올리오 노글루 속눈썹 트위저", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E054", "source": "올리오 노글루 속눈썹", "target": "올리오 노글루 속눈썹 믹스팩", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E055", "source": "올리오 노글루 클리어", "target": "올리오 노글루 클리어 내추럴 비교", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E056", "source": "필리밀리 노글루", "target": "필리밀리 노글루 속눈썹", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E057", "source": "필리밀리 노글루", "target": "필리밀리 노글루 언더", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E058", "source": "필리밀리 노글루", "target": "필리밀리 노글루 퓨어데일리", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E059", "source": "필리밀리 노글루", "target": "필리밀리 노글루 속눈썹 08", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E060", "source": "필리밀리 노글루", "target": "필리밀리 노글루 언더 속눈썹", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E061", "source": "필리밀리 노글루", "target": "필리밀리 노글루 속눈썹 04", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E062", "source": "필리밀리 노글루", "target": "필리밀리 노글루 속눈썹 03", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E063", "source": "필리밀리 노글루", "target": "필리밀리 노글루 속눈썹 05", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E064", "source": "필리밀리 노글루", "target": "필리밀리 노글루 속눈썹 추천", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E065", "source": "필리밀리 노글루 속눈썹", "target": "필리밀리 노글루 속눈썹 트리플", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E066", "source": "깜빡 노글루", "target": "깜빡 노글루 속눈썹", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E067", "source": "깜빡 노글루", "target": "깜빡 노글루 샤벳", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E068", "source": "깜빡 노글루", "target": "깜빡 노글루 언더", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E069", "source": "깜빡 노글루", "target": "깜빡 노글루 언더 속눈썹", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E070", "source": "깜빡 노글루", "target": "깜빡 노글루 속눈썹 언더", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E071", "source": "깜빡 노글루", "target": "깜빡 노글루 비교", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E072", "source": "깜빡 노글루", "target": "깜빡 노글루 속눈썹 비교", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E073", "source": "깜빡 노글루", "target": "깜빡 노글루 내추럴", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E074", "source": "깜빡 노글루", "target": "깜빡 노글루 유통기한", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E075", "source": "깜빡 노글루 속눈썹", "target": "깜빡 노글루 속눈썹 6개", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E076", "source": "깜빡 노글루 속눈썹", "target": "깜빡 노글루 속눈썹 붙이는법", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E077", "source": "깜빡 노글루 샤벳", "target": "깜빡 노글루 샤벳 대용량", "depth": 2, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E078", "source": "피카소 속눈썹", "target": "피카소속눈썹풀", "depth": 1, "engine": "NAVER", "group": "D_경쟁_브랜드", "seed": "피카소 속눈썹", "valid": true}, {"id": "E079", "source": "꽁래쉬", "target": "꽁래쉬 노글루 속눈썹", "depth": 1, "engine": "GOOGLE_KR", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E080", "source": "꽁래쉬", "target": "꽁래쉬 트위저", "depth": 1, "engine": "GOOGLE_KR", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E081", "source": "꽁래쉬", "target": "꽁래쉬 노글루", "depth": 1, "engine": "GOOGLE_KR", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E082", "source": "꽁래쉬", "target": "꽁래쉬 다이소", "depth": 1, "engine": "GOOGLE_KR", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E083", "source": "꽁래쉬", "target": "꽁래쉬 더쿠", "depth": 1, "engine": "GOOGLE_KR", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E084", "source": "꽁래쉬", "target": "꽁래쉬 언더", "depth": 1, "engine": "GOOGLE_KR", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E085", "source": "꽁래쉬", "target": "꽁래쉬 뷰러", "depth": 1, "engine": "GOOGLE_KR", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E086", "source": "꽁래쉬", "target": "꽁래쉬 이지넌스틱 프로 트위저", "depth": 1, "engine": "GOOGLE_KR", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E087", "source": "꽁래쉬", "target": "꽁래쉬 슈가", "depth": 1, "engine": "GOOGLE_KR", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E088", "source": "꽁래쉬 트위저", "target": "다이소 꽁래쉬 트위저", "depth": 2, "engine": "GOOGLE_KR", "group": "A_자사_브랜드", "seed": "꽁래쉬", "valid": true}, {"id": "E089", "source": "꽁래쉬 노글루", "target": "꽁래쉬 노글루 속눈썹", "depth": 1, "engine": "GOOGLE_KR", "group": "A_자사_브랜드", "seed": "꽁래쉬 노글루", "valid": true}, {"id": "E090", "source": "꽁래쉬 다이소", "target": "다이소 꽁래쉬 더쿠", "depth": 1, "engine": "GOOGLE_KR", "group": "A_자사_브랜드", "seed": "꽁래쉬 다이소", "valid": true}, {"id": "E091", "source": "꽁래쉬 다이소", "target": "다이소 꽁래쉬 트위저", "depth": 1, "engine": "GOOGLE_KR", "group": "A_자사_브랜드", "seed": "꽁래쉬 다이소", "valid": true}, {"id": "E092", "source": "꽁래쉬 올리브영", "target": "올리브영 꽁래쉬", "depth": 1, "engine": "GOOGLE_KR", "group": "A_자사_브랜드", "seed": "꽁래쉬 올리브영", "valid": true}, {"id": "E093", "source": "노글루 속눈썹 부작용", "target": "테무 노글루 속눈썹 부작용", "depth": 1, "engine": "GOOGLE_KR", "group": "B_사용법_우려", "seed": "노글루 속눈썹 부작용", "valid": true}, {"id": "E094", "source": "노글루 속눈썹 추천", "target": "노글루 속눈썹 추천 더쿠", "depth": 1, "engine": "GOOGLE_KR", "group": "C_카테고리_비교", "seed": "노글루 속눈썹 추천", "valid": true}, {"id": "E095", "source": "노글루 속눈썹 추천", "target": "다이소 노글루 속눈썹 추천", "depth": 1, "engine": "GOOGLE_KR", "group": "C_카테고리_비교", "seed": "노글루 속눈썹 추천", "valid": true}, {"id": "E096", "source": "노글루 속눈썹 추천", "target": "테무 노글루 속눈썹 추천", "depth": 1, "engine": "GOOGLE_KR", "group": "C_카테고리_비교", "seed": "노글루 속눈썹 추천", "valid": true}, {"id": "E097", "source": "노글루 속눈썹 추천", "target": "알리 노글루 속눈썹 추천", "depth": 1, "engine": "GOOGLE_KR", "group": "C_카테고리_비교", "seed": "노글루 속눈썹 추천", "valid": true}, {"id": "E098", "source": "노글루 속눈썹 추천", "target": "코링코 노글루 속눈썹 추천", "depth": 1, "engine": "GOOGLE_KR", "group": "C_카테고리_비교", "seed": "노글루 속눈썹 추천", "valid": true}, {"id": "E099", "source": "노글루 속눈썹 추천", "target": "올리브영 노글루 속눈썹 추천", "depth": 1, "engine": "GOOGLE_KR", "group": "C_카테고리_비교", "seed": "노글루 속눈썹 추천", "valid": true}, {"id": "E100", "source": "노글루 속눈썹 추천", "target": "쿠팡 노글루 속눈썹 추천", "depth": 1, "engine": "GOOGLE_KR", "group": "C_카테고리_비교", "seed": "노글루 속눈썹 추천", "valid": true}, {"id": "E101", "source": "노글루 속눈썹 추천", "target": "무쌍 노글루 속눈썹 추천", "depth": 1, "engine": "GOOGLE_KR", "group": "C_카테고리_비교", "seed": "노글루 속눈썹 추천", "valid": true}, {"id": "E102", "source": "노글루 속눈썹 추천", "target": "쉬인 노글루 속눈썹 추천", "depth": 1, "engine": "GOOGLE_KR", "group": "C_카테고리_비교", "seed": "노글루 속눈썹 추천", "valid": true}, {"id": "E103", "source": "코링코 노글루", "target": "코링코 노글루 속눈썹", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E104", "source": "코링코 노글루", "target": "코링코 노글루 속눈썹 재사용", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E105", "source": "코링코 노글루", "target": "코링코 노글루 속눈썹 더쿠", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E106", "source": "코링코 노글루", "target": "코링코 노글루 더쿠", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E107", "source": "코링코 노글루", "target": "코링코 노글루 속눈썹 체리콕", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E108", "source": "코링코 노글루", "target": "코링코 노글루 속눈썹 퓨어", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E109", "source": "코링코 노글루", "target": "코링코 노글루 속눈썹 후기", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E110", "source": "코링코 노글루", "target": "코링코 노글루 속눈썹 추천", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E111", "source": "코링코 노글루", "target": "코링코 노글루 퓨어", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "코링코 노글루", "valid": true}, {"id": "E112", "source": "올리오 노글루", "target": "올리오 노글루 속눈썹", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E113", "source": "올리오 노글루", "target": "올리오 노글루 속눈썹 클리어", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E114", "source": "올리오 노글루", "target": "올리오 노글루 더쿠", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E115", "source": "올리오 노글루", "target": "올리오 노글루 속눈썹 클리어 싱글팩 플러스", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E116", "source": "올리오 노글루", "target": "올리오 노글루 속눈썹 멀티팩 내추럴", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E117", "source": "올리오 노글루", "target": "올리오 노글루 속눈썹 멀티팩", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E118", "source": "올리오 노글루", "target": "올리오 노글루 속눈썹 더쿠", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "올리오 노글루", "valid": true}, {"id": "E119", "source": "필리밀리 노글루", "target": "필리밀리 노글루 속눈썹", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E120", "source": "필리밀리 노글루", "target": "필리밀리 노글루 포인트 가닥 속눈썹", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E121", "source": "필리밀리 노글루", "target": "필리밀리 노글루 속눈썹 더쿠", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E122", "source": "필리밀리 노글루", "target": "필리밀리 노글루 더쿠", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E123", "source": "필리밀리 노글루", "target": "필리밀리 노글루 속눈썹 후기", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E124", "source": "필리밀리 노글루", "target": "필리밀리 노글루 또렷 데일리", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E125", "source": "필리밀리 노글루", "target": "필리밀리 노글루 트리플", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E126", "source": "필리밀리 노글루", "target": "필리밀리 노글루 속눈썹 붙이기", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E127", "source": "필리밀리 노글루", "target": "필리밀리.노글루 가닥속눈썹", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E128", "source": "필리밀리 노글루 속눈썹", "target": "필리밀리 노글루 속눈썹 트리플", "depth": 2, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "필리밀리 노글루", "valid": true}, {"id": "E129", "source": "깜빡 노글루", "target": "깜빡 노글루 속눈썹", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E130", "source": "깜빡 노글루", "target": "깜빡 노글루 이브", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E131", "source": "깜빡 노글루", "target": "깜빡 노글루 샤벳", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E132", "source": "깜빡 노글루", "target": "깜빡 노글루 더쿠", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E133", "source": "깜빡 노글루", "target": "깜빡 노글루 속눈썹 샤벳", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E134", "source": "깜빡 노글루", "target": "깜빡 노글루 포니", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E135", "source": "깜빡 노글루", "target": "깜빡 노글루 베일", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "깜빡 노글루", "valid": true}, {"id": "E136", "source": "피카소 속눈썹", "target": "피카소 속눈썹빗", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "피카소 속눈썹", "valid": true}, {"id": "E137", "source": "피카소 속눈썹", "target": "피카소 속눈썹 풀", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "피카소 속눈썹", "valid": true}, {"id": "E138", "source": "피카소 속눈썹", "target": "피카소 속눈썹 집게", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "피카소 속눈썹", "valid": true}, {"id": "E139", "source": "피카소 속눈썹", "target": "피카소 속눈썹 더쿠", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "피카소 속눈썹", "valid": true}, {"id": "E140", "source": "피카소 속눈썹", "target": "피카소 아이미 속눈썹", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "피카소 속눈썹", "valid": true}, {"id": "E141", "source": "피카소 속눈썹", "target": "피카소 상은 언니 속눈썹", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "피카소 속눈썹", "valid": true}, {"id": "E142", "source": "피카소 속눈썹", "target": "피카소 아이미 가닥 속눈썹", "depth": 1, "engine": "GOOGLE_KR", "group": "D_경쟁_브랜드", "seed": "피카소 속눈썹", "valid": true}], "subclusters": [{"상위코드": "C01", "상위군집": "자사_꽁래쉬", "하위코드": "S01-1", "하위언어군집": "꽁래쉬_브랜드·채널", "고유검색어수": 29, "연결엣지수": 36, "NAVER": 22, "GOOGLE": 14, "꽁래쉬연결수": 29, "공백판정": "자사핵심", "대표키워드": "꽁래쉬 · 꽁래쉬 5호 · 꽁래쉬 노글루 · 꽁래쉬 노글루 붙이는법 · 꽁래쉬 노글루 속눈썹"}, {"상위코드": "C02", "상위군집": "경쟁_코링코", "하위코드": "S02-1", "하위언어군집": "코링코_노글루", "고유검색어수": 24, "연결엣지수": 27, "NAVER": 17, "GOOGLE": 10, "꽁래쉬연결수": 0, "공백판정": "핵심 공백", "대표키워드": "코링코 노글루 · 코링코 노글루 더쿠 · 코링코 노글루 무쌍 · 코링코 노글루 뮤즈 · 코링코 노글루 뮤즈 방법"}, {"상위코드": "C03", "상위군집": "경쟁_올리오", "하위코드": "S03-1", "하위언어군집": "올리오_노글루", "고유검색어수": 19, "연결엣지수": 20, "NAVER": 13, "GOOGLE": 7, "꽁래쉬연결수": 0, "공백판정": "핵심 공백", "대표키워드": "올리오 노글루 · 올리오 노글루 내추럴 · 올리오 노글루 더쿠 · 올리오 노글루 멀티팩 · 올리오 노글루 볼드"}, {"상위코드": "C04", "상위군집": "경쟁_필리밀리", "하위코드": "S04-1", "하위언어군집": "필리밀리_노글루", "고유검색어수": 19, "연결엣지수": 20, "NAVER": 10, "GOOGLE": 10, "꽁래쉬연결수": 0, "공백판정": "경쟁·카테고리", "대표키워드": "필리밀리 노글루 · 필리밀리 노글루 더쿠 · 필리밀리 노글루 또렷 데일리 · 필리밀리 노글루 속눈썹 · 필리밀리 노글루 속눈썹 03"}, {"상위코드": "C05", "상위군집": "경쟁_깜빡", "하위코드": "S05-1", "하위언어군집": "깜빡_노글루", "고유검색어수": 18, "연결엣지수": 19, "NAVER": 12, "GOOGLE": 7, "꽁래쉬연결수": 0, "공백판정": "경쟁·카테고리", "대표키워드": "깜빡 노글루 · 깜빡 노글루 내추럴 · 깜빡 노글루 더쿠 · 깜빡 노글루 베일 · 깜빡 노글루 비교"}, {"상위코드": "C06", "상위군집": "간접경쟁_피카소", "하위코드": "S06-1", "하위언어군집": "피카소_글루형", "고유검색어수": 9, "연결엣지수": 8, "NAVER": 1, "GOOGLE": 7, "꽁래쉬연결수": 0, "공백판정": "경쟁·카테고리", "대표키워드": "피카소 상은 언니 속눈썹 · 피카소 속눈썹 · 피카소 속눈썹 더쿠 · 피카소 속눈썹 집게 · 피카소 속눈썹 풀"}, {"상위코드": "C07", "상위군집": "카테고리·직구·우려", "하위코드": "S07-1", "하위언어군집": "카테고리_추천·부작용", "고유검색어수": 13, "연결엣지수": 12, "NAVER": 3, "GOOGLE": 9, "꽁래쉬연결수": 0, "공백판정": "핵심 공백", "대표키워드": "노글루 속눈썹 부작용 · 노글루 속눈썹 추천 · 노글루 속눈썹 추천 내돈내산 · 노글루 속눈썹 추천 더쿠 · 다이소 노글루 속눈썹 추천"}], "skus": [{"sku_group": "다이소입문", "product_name": "다이소 꽁래쉬 5호 슈가 / 6호 바니", "channel": "다이소", "price_krw": "3000", "reviews": "-", "rating": "-", "review_type": "공개트렌드", "note": "다이소 1~2위 품절 대란"}, {"sku_group": "본품어퍼", "product_name": "꽁래쉬 노글루 Kn1~Kn7", "channel": "올리브영·자사몰", "price_krw": "9900", "reviews": "-", "rating": "-", "review_type": "공개트렌드", "note": "Short/Long/Mix 세분화"}, {"sku_group": "본품언더", "product_name": "꽁래쉬 노글루 대용량 언더래쉬", "channel": "올리브영·무신사", "price_krw": "9900", "reviews": "-", "rating": "-", "review_type": "공개트렌드", "note": "대용량 경제성 호평"}, {"sku_group": "전용툴", "product_name": "이지 넌스틱 프로 트위저", "channel": "올리브영·다이소", "price_krw": "10000", "reviews": "-", "rating": "-", "review_type": "공개트렌드", "note": "끈적임 방지·동반 품절"}], "ads": [{"brand": "꽁래쉬", "page_handle": "@kkonglash_official", "active_ads_approx": "미실측", "longest_ad_start": "-", "main_promoted_products": "노글루 속눈썹·트위저", "key_message_offer": "글루 없이 20초·특허 플랫모", "creator_partnership_ads": "미확인", "ad_formats": "릴스·쇼츠"}, {"brand": "코링코", "page_handle": "coringco.com", "active_ads_approx": "미실측", "longest_ad_start": "-", "main_promoted_products": "톡톡하라 노글루 이지컷", "key_message_offer": "24시간 초슬림 글루·최대 66%", "creator_partnership_ads": "다수", "ad_formats": "릴스·배너"}, {"brand": "올리오", "page_handle": "ollio.kr", "active_ads_approx": "미실측", "longest_ad_start": "-", "main_promoted_products": "노글루 아티스트 래쉬팩", "key_message_offer": "최초 1기둥 한 올 컷팅·무료배송", "creator_partnership_ads": "다수", "ad_formats": "릴스·에디토리얼"}], "refs": []};
+    const state = {
+      view: 'stage',
+      engine: 'ALL',
+      group: 'ALL',
+      subFilter: null,
+      selectedNode: null,
+      selectedEdge: null,
+      hoveredNode: null,
+      tx: 40, ty: 40, scale: 0.58,
+      positions: {},
+    };
+
+    const vp = document.getElementById('viewport');
+    const wrap = document.getElementById('canvasWrap');
+    const hoverCard = document.getElementById('hoverCard');
+    const drawerBody = document.getElementById('drawerBody');
+    const summaryView = document.getElementById('summaryView');
+    const subStrip = document.getElementById('subStrip');
+
+    const CLUSTER_ORDER = ['C01', 'C02', 'C03', 'C04', 'C05', 'C07', 'C06'];
+    const CLUSTER_LABELS = {
+      C01: 'C01 · 자사 꽁래쉬 (브랜드·다이소·툴)',
+      C02: 'C02 · 경쟁 코링코',
+      C03: 'C03 · 경쟁 올리오 (클리어·멀티팩)',
+      C04: 'C04 · 경쟁 필리밀리 (올리브영 PB)',
+      C05: 'C05 · 경쟁 깜빡 (가닥·대용량)',
+      C06: 'C06 · 간접경쟁 피카소 (전통 글루형)',
+      C07: 'C07 · 카테고리·직구(테무/알리)·부작용',
+    };
+
+    function renderSubStrip() {
+      const cards = document.getElementById('subCards');
+      const validSubs = DATA.subclusters.filter(s => s.하위코드 !== 'S06-1');
+      cards.innerHTML = validSubs.map(s => {
+        const isGap = s.공백판정.includes('핵심 공백');
+        const act = state.subFilter === s.하위코드 ? 'active' : '';
+        return `<div class="sub-pill ${isGap ? 'gap' : ''} ${act}" data-sc="${s.하위코드}">
+          <span class="sub-badge">${s.하위코드}</span>
+          <strong>${s.하위언어군집}</strong>
+          <span>연결 ${s.연결엣지수} · 꽁래쉬 ${s.꽁래쉬연결수}</span>
+          ${isGap ? '<span class="sub-badge">공백</span>' : ''}
+        </div>`;
+      }).join('');
+      cards.querySelectorAll('.sub-pill').forEach(el => {
+        el.addEventListener('click', () => {
+          const sc = el.dataset.sc;
+          state.subFilter = (state.subFilter === sc) ? null : sc;
+          renderSubStrip();
+          render(true);
+          showSubEvidence(sc);
+        });
+      });
+    }
+
+    function showSubEvidence(sc) {
+      const s = DATA.subclusters.find(x => x.하위코드 === sc);
+      if (!s) return;
+      const subNodes = DATA.nodes.filter(n => n.subcluster === sc);
+      drawerBody.innerHTML = `
+        <div class="ev-block key">
+          <span class="ev-k">LANGUAGE SUB-CLUSTER · ${s.상위군집}</span>
+          <h3 class="ev-title">${s.하위코드} · ${s.하위언어군집}</h3>
+          <div style="margin-bottom:8px;">
+            <span class="chip dark">연결 ${s.연결엣지수}건</span>
+            <span class="chip">고유 ${s.고유검색어수}개</span>
+            <span class="chip ${s.꽁래쉬연결수 === 0 ? 'hl' : ''}">꽁래쉬 직접연결 ${s.꽁래쉬연결수}건 (${s.공백판정})</span>
+          </div>
+          <div style="font-size:12px;color:#555;margin-bottom:8px;">NAVER ${s.NAVER}건 · GOOGLE KR ${s.GOOGLE}건 · 문구 규칙 분류(추정)</div>
+          <div><strong style="font-size:12px;">소속 검색어 (${subNodes.length}개):</strong><br>
+            ${subNodes.map(n => `<span class="chip" style="cursor:pointer;" onclick="jumpToNode('${n.id.replace(/'/g,"\\'")}')">${n.label}</span>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function getFiltered() {
+      const includePruned = (state.view === 'pruned');
+      const nodeById = Object.fromEntries(DATA.nodes.map(n => [n.id, n]));
+      let edges = DATA.edges.filter(e => {
+        if (!includePruned && !e.valid) return false;
+        if (includePruned && e.valid && !e.target.includes('차지') && !e.source.includes('차지')) return false;
+        if (state.engine === 'NAVER' && e.engine !== 'NAVER') return false;
+        if (state.engine === 'GOOGLE_KR' && e.engine !== 'GOOGLE_KR') return false;
+        if (state.group !== 'ALL' && e.group !== state.group) return false;
+        if (state.view === 'cluster' && state.subFilter) {
+          const s = nodeById[e.source], t = nodeById[e.target];
+          if ((!s || s.subcluster !== state.subFilter) && (!t || t.subcluster !== state.subFilter)) return false;
+        }
+        return true;
+      });
+      const nodeIds = new Set();
+      edges.forEach(e => { nodeIds.add(e.source); nodeIds.add(e.target); });
+      let nodes = DATA.nodes.filter(n => nodeIds.has(n.id));
+      if (state.engine === 'BOTH') {
+        const bothIds = new Set(nodes.filter(n => n.both_engines || n.depth === 0).map(n => n.id));
+        edges = edges.filter(e => bothIds.has(e.source) && bothIds.has(e.target));
+        const used = new Set();
+        edges.forEach(e => { used.add(e.source); used.add(e.target); });
+        nodes = nodes.filter(n => used.has(n.id));
+      }
+      return { nodes, edges };
+    }
+
+    function computeLayout(nodes) {
+      const pos = {};
+      const colHeaders = [];
+      if (state.view === 'cluster') {
+        // 상위 문구 군집별 열 배치 + 내부를 하위 언어별 서브군집 순으로 묶고 서브헤더 표시
+        const cols = CLUSTER_ORDER.filter(c => nodes.some(n => n.cluster === c));
+        const colW = 360;
+        cols.forEach((cid, ci) => {
+          const list = nodes.filter(n => n.cluster === cid).sort((a,b) => a.subcluster.localeCompare(b.subcluster) || b.deg - a.deg);
+          colHeaders.push({ x: ci * colW + 40, y: 24, title: CLUSTER_LABELS[cid] || cid, sub: `고유 ${list.length}개 · 하위 언어별 정렬` });
+          let curY = 66, prevSub = null;
+          list.forEach((n) => {
+            if (n.subcluster !== prevSub) {
+              if (prevSub !== null) curY += 16;
+              colHeaders.push({ x: ci * colW + 40, y: curY, title: `[${n.subcluster}] ${n.subcluster_name}`, sub: '', isSub: true });
+              curY += 18;
+              prevSub = n.subcluster;
+            }
+            pos[n.id] = { x: ci * colW + 40, y: curY };
+            curY += 32;
+          });
+        });
+      } else {
+        const depths = [0, 1, 2];
+        const colW = 350;
+        const dNames = {
+          0: 'DEPTH 0 · 출발 시드', 1: 'DEPTH 1 · 1차 파생어', 2: 'DEPTH 2 · 2차 심화',
+          3: 'DEPTH 3 · 3차 롱테일', 4: 'DEPTH 4 · 4차 심층',
+          5: 'DEPTH 5 · 자연 소진(0)', 6: 'DEPTH 6 · 자연 소진(0)'
+        };
+        depths.forEach((d, ci) => {
+          const list = nodes.filter(n => n.depth === d);
+          const subTxt = d >= 5 ? '자동완성 API 분기 소진' : `관찰 노드 ${list.length}개`;
+          colHeaders.push({ x: ci * colW + 40, y: 24, title: dNames[d], sub: subTxt });
+          const rowH = d === 0 ? 46 : 32;
+          list.forEach((n, ri) => { pos[n.id] = { x: ci * colW + 40, y: 66 + ri * rowH }; });
+        });
+      }
+      state.positions = pos;
+      return colHeaders;
+    }
+
+    function applyTransform() {
+      vp.setAttribute('transform', `translate(${state.tx}, ${state.ty}) scale(${state.scale})`);
+    }
+
+    function fitToView() { if(!asMap){size=16;panel.style.fontSize="16px";return}
+      const pts = Object.values(state.positions);
+      if (!pts.length) return;
+      const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+      const minX = Math.min(...xs) - 30, maxX = Math.max(...xs) + 320;
+      const minY = Math.min(0,Math.min(...ys) - 50), maxY = Math.max(...ys) + 50;
+      const w=graphSvg.clientWidth||wrap.clientWidth||900,h=graphSvg.clientHeight||550;
+      const sx = w / (maxX - minX), sy = h / (maxY - minY);
+      state.scale = Math.max(0.025, Math.min(1.05, Math.min(sx, sy) * 0.93));
+      state.tx = (w - (maxX - minX) * state.scale) / 2 - minX * state.scale;
+      state.ty = (h - (maxY - minY) * state.scale) / 2 - minY * state.scale;
+      applyTransform();
+    }
+
+    function renderSummaryView(nodes, edges) {
+      if (state.view === 'engine') {
+        const grps = ['A_자사_브랜드', 'B_사용법_우려', 'C_카테고리_비교', 'D_경쟁_브랜드'];
+        const nvTot = edges.filter(e => e.engine === 'NAVER').length;
+        const ggTot = edges.filter(e => e.engine === 'GOOGLE_KR').length;
+        const bothNodes = nodes.filter(n => n.both_engines && n.depth > 0);
+        const rowsHtml = grps.map(g => {
+          const nv = edges.filter(e => e.group === g && e.engine === 'NAVER').length;
+          const gg = edges.filter(e => e.group === g && e.engine === 'GOOGLE_KR').length;
+          const tot = nv + gg || 1;
+          return `<div class="sum-bar"><strong>${g}</strong>
+            <div class="sum-track"><div style="width:${(nv/tot*100).toFixed(1)}%;background:#111;"></div><div style="width:${(gg/tot*100).toFixed(1)}%;background:#9ca3af;"></div></div>
+            <span class="mono">NV ${nv} / GG ${gg}</span></div>`;
+        }).join('');
+        summaryView.innerHTML = `<h2 style="margin-top:0;">3. 엔진 비교 (NAVER ${nvTot} vs GOOGLE KR ${ggTot})</h2>
+          <div class="sum-grid">
+            <div class="sum-card"><h3 style="margin-top:0;">출발 그룹별 엔진 비중</h3>${rowsHtml}</div>
+            <div class="sum-card"><h3 style="margin-top:0;">양 엔진 공통 문구 (${bothNodes.length}개)</h3>
+              <div>${bothNodes.map(n => `<span class="chip hl" style="cursor:pointer;" onclick="jumpToNode('${n.id.replace(/'/g,"\\'")}')">${n.label}</span>`).join('')}</div>
+            </div>
+          </div>`;
+        summaryView.classList.add('active');
+        return true;
+      }
+      if (state.view === 'journey') {
+        const tags5={"깜빡 노글루": 0, "깜빡 노글루 내추럴": 0, "깜빡 노글루 더쿠": 1, "깜빡 노글루 베일": 0, "깜빡 노글루 비교": 1, "깜빡 노글루 샤벳": 0, "깜빡 노글루 샤벳 대용량": 2, "깜빡 노글루 속눈썹": 0, "깜빡 노글루 속눈썹 6개": 2, "깜빡 노글루 속눈썹 붙이는법": 3, "깜빡 노글루 속눈썹 비교": 1, "깜빡 노글루 속눈썹 샤벳": 0, "깜빡 노글루 속눈썹 언더": 0, "깜빡 노글루 언더": 0, "깜빡 노글루 언더 속눈썹": 0, "깜빡 노글루 유통기한": 4, "깜빡 노글루 이브": 0, "깜빡 노글루 포니": 0, "꽁래쉬": 0, "꽁래쉬 5호": 0, "꽁래쉬 노글루": 0, "꽁래쉬 노글루 붙이는법": 3, "꽁래쉬 노글루 속눈썹": 0, "꽁래쉬 노글루 속눈썹 05 붙이는법": 3, "꽁래쉬 노글루 속눈썹 비교": 1, "꽁래쉬 노글루 언더": 0, "꽁래쉬 다이소": 2, "꽁래쉬 대용량": 2, "꽁래쉬 더쿠": 1, "꽁래쉬 뷰러": 0, "꽁래쉬 세럼": 0, "꽁래쉬 속눈썹": 0, "꽁래쉬 슈가": 0, "꽁래쉬 언더": 0, "꽁래쉬 언더 속눈썹": 0, "꽁래쉬 올리브영": 2, "꽁래쉬 올리브영 비교": 1, "꽁래쉬 이지넌스틱 프로 트위저": 0, "꽁래쉬 트위저": 0, "노글루 속눈썹 부작용": 4, "노글루 속눈썹 추천": 1, "노글루 속눈썹 추천 내돈내산": 1, "노글루 속눈썹 추천 더쿠": 1, "다이소 꽁래쉬": 2, "다이소 꽁래쉬 5호": 2, "다이소 꽁래쉬 6호": 2, "다이소 꽁래쉬 더쿠": 1, "다이소 꽁래쉬 뷰러": 2, "다이소 꽁래쉬 속눈썹": 2, "다이소 꽁래쉬 트위저": 2, "다이소 노글루 속눈썹 추천": 1, "다이소 노글루 속눈썹 추천 비교": 1, "무쌍 노글루 속눈썹 추천": 1, "쉬인 노글루 속눈썹 추천": 1, "알리 노글루 속눈썹 추천": 1, "올리브영 꽁래쉬": 2, "올리브영 노글루 속눈썹 추천": 1, "올리오 노글루": 0, "올리오 노글루 내추럴": 0, "올리오 노글루 더쿠": 1, "올리오 노글루 멀티팩": 2, "올리오 노글루 볼드": 0, "올리오 노글루 속눈썹": 0, "올리오 노글루 속눈썹 8mm": 0, "올리오 노글루 속눈썹 더쿠": 1, "올리오 노글루 속눈썹 멀티팩": 2, "올리오 노글루 속눈썹 멀티팩 내추럴": 2, "올리오 노글루 속눈썹 믹스팩": 2, "올리오 노글루 속눈썹 클리어": 0, "올리오 노글루 속눈썹 클리어 싱글팩 플러스": 2, "올리오 노글루 속눈썹 트위저": 0, "올리오 노글루 언더": 0, "올리오 노글루 재사용": 4, "올리오 노글루 클리어": 0, "올리오 노글루 클리어 내추럴 비교": 1, "올리오 노글루 트위저": 0, "코링코 노글루": 0, "코링코 노글루 더쿠": 1, "코링코 노글루 무쌍": 0, "코링코 노글루 뮤즈": 0, "코링코 노글루 뮤즈 방법": 3, "코링코 노글루 블라썸": 0, "코링코 노글루 속눈썹": 0, "코링코 노글루 속눈썹 더쿠": 1, "코링코 노글루 속눈썹 메이플": 0, "코링코 노글루 속눈썹 뮤즈": 0, "코링코 노글루 속눈썹 재사용": 4, "코링코 노글루 속눈썹 체리콕": 0, "코링코 노글루 속눈썹 추천": 1, "코링코 노글루 속눈썹 테일": 0, "코링코 노글루 속눈썹 퓨어": 0, "코링코 노글루 속눈썹 후기": 1, "코링코 노글루 언더": 0, "코링코 노글루 추천": 1, "코링코 노글루 테일": 0, "코링코 노글루 퓨어": 0, "코링코 노글루 퓨어 10mm": 0, "코링코 노글루 퓨어 9mm": 0, "코링코 노글루 퓨어 라이트": 0, "코링코 노글루 퓨어 뮤즈": 0, "쿠팡 노글루 속눈썹 추천": 1, "테무 노글루 속눈썹 부작용": 4, "테무 노글루 속눈썹 추천": 1, "피카소 상은 언니 속눈썹": 0, "피카소 속눈썹": 0, "피카소 속눈썹 더쿠": 1, "피카소 속눈썹 집게": 0, "피카소 속눈썹 풀": 0, "피카소 속눈썹빗": 0, "피카소 아이미 가닥 속눈썹": 0, "피카소 아이미 속눈썹": 0, "피카소속눈썹풀": 0, "필리밀리 노글루": 0, "필리밀리 노글루 더쿠": 1, "필리밀리 노글루 또렷 데일리": 0, "필리밀리 노글루 속눈썹": 0, "필리밀리 노글루 속눈썹 03": 0, "필리밀리 노글루 속눈썹 04": 0, "필리밀리 노글루 속눈썹 05": 0, "필리밀리 노글루 속눈썹 08": 0, "필리밀리 노글루 속눈썹 더쿠": 1, "필리밀리 노글루 속눈썹 붙이기": 3, "필리밀리 노글루 속눈썹 추천": 1, "필리밀리 노글루 속눈썹 트리플": 0, "필리밀리 노글루 속눈썹 후기": 1, "필리밀리 노글루 언더": 0, "필리밀리 노글루 언더 속눈썹": 0, "필리밀리 노글루 트리플": 0, "필리밀리 노글루 포인트 가닥 속눈썹": 0, "필리밀리 노글루 퓨어데일리": 0, "필리밀리.노글루 가닥속눈썹": 0},names5=["제품 탐색", "추천·비교", "판매처·구성 선택", "부착·사용", "관리·우려 확인"],qs5=["어떤 제품이 있나요?", "내 눈에 맞는 모양은 무엇인가요?", "어디에서 어떤 묶음으로 살까요?", "어떻게 집고 붙이나요?", "다시 써도 될까요? 무엇을 확인할까요?"],actions5=["첫 화면에서 위·아래 속눈썹과 용도를 보여 줍니다.", "같은 눈에 붙인 사진과 후기의 사용 조건을 함께 보여 줍니다.", "호수·상품명·팩 수량을 판매처 버튼 위에 고정합니다.", "케이스에서 분리하는 장면과 부착 장면을 나눕니다.", "제품별 사용기한과 재사용 안내의 근거를 확인한 뒤 표시합니다."];
+        const cards5=names5.map((name,i)=>{
+         const words=nodes.filter(n=>tags5[n.id]===i).map(n=>n.id),own=words.filter(w=>w.includes('꽁래쉬'));
+         return '<article style="min-width:0;background:#f7f6f1;border-top:4px solid #ffd900;padding:14px;overflow-wrap:anywhere"><b>0'+(i+1)+'　'+name+'</b><div style="font-size:26px;margin:10px 0">'+words.length+'개</div><div style="background:#ddd"><div style="height:7px;background:#111;width:'+100*words.length/Math.max(1,nodes.length)+'%"></div></div><p>꽁래쉬 포함 '+own.length+'개</p><strong>'+qs5[i]+'</strong><p>'+actions5[i]+'</p><details><summary style="cursor:pointer">문구 전체 보기</summary>'+words.map(x=>'<button class="btn" style="margin:4px 0;white-space:normal" onclick="jumpToNode(this.textContent)">'+x+'</button>').join('')+'</details></article>'
+        }).join('');
+        const validSubs = DATA.subclusters.filter(s => s.하위코드 !== 'S06-1');
+        const maxE = Math.max(...validSubs.map(s => s.연결엣지수)) || 1;
+        const tblRows = validSubs.map(s => {
+          const isGap = s.공백판정.includes('핵심 공백');
+          const pct = (s.연결엣지수 / maxE * 100).toFixed(1);
+          return `<tr style="${isGap ? 'background:rgba(255,217,0,0.16);' : ''}">
+            <td><span class="chip dark">${s.하위코드}</span></td>
+            <td><strong>${s.하위언어군집}</strong><br><span class="mono">${s.상위군집}</span></td>
+            <td><div class="sum-track"><div style="width:${pct}%;background:${isGap ? '#ffd900' : '#111'};"></div></div></td>
+            <td style="text-align:right;"><strong>${s.연결엣지수}</strong> (고유 ${s.고유검색어수})</td>
+            <td style="text-align:right;">NV ${s.NAVER} / GG ${s.GOOGLE}</td>
+            <td><span class="chip ${isGap ? 'hl' : ''}">${s.공백판정} (꽁래쉬 ${s.꽁래쉬연결수})</span></td>
+          </tr>`;
+        }).join('');
+        summaryView.innerHTML = `<h2 style="margin-top:0;">4. 검색 의도 5단계</h2><p>선택한 범위의 고유 문구 ${nodes.length}개를 한 번씩 세었습니다. 막대는 그중 각 질문이 차지하는 비중입니다. 다섯 단계는 콘텐츠를 배치하기 위한 분류입니다. 한 고객이 이 순서로 이동했다는 의미와는 구분합니다.</p><div id="intentCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:10px;line-height:1.6;font-size:14px">${cards5}</div>
+        <p>기존 3단계 원장의 문구를 다시 읽고 관리·우려, 부착 방법, 추천·후기, 판매처·구성 순서로 우선 분류했습니다. 나머지는 제품 탐색으로 묶었습니다. ‘다이소 꽁래쉬 비교’는 비교 질문을 우선합니다. 브랜드가 적게 언급된 단계는 추가 조사 후보입니다.</p><a href="../03_분석/08_검색의도_5단계.csv">분류 원장 ↗</a>　<a href="../03_분석/08_꽁래쉬_디자인전략_심층진단.html#intentdesign">단계별 디자인 전략 ↗</a><h2>전체 표본의 주제별 연결과 공백</h2>
+          <p class="mono">아래 표는 필터와 관계없이 전체 추천 연결 142건을 기준으로 합니다. 노란색은 꽁래쉬 연결이 드문 조사 후보입니다.</p>
+          <table style="width:100%;border-collapse:collapse;font-size:13px;">
+            <thead><tr style="border-bottom:1px solid #111;text-align:left;"><th style="padding:8px 6px;">코드</th><th>하위 언어 군집</th><th style="width:180px;">연결 밀도</th><th style="text-align:right;">연결(고유)</th><th style="text-align:right;">엔진</th><th>꽁래쉬 공백 판정</th></tr></thead>
+            <tbody>${tblRows}</tbody>
+          </table>
+          <h3 style="margin:28px 0 6px;font-size:16px;">군집 간 연결고리 — 전체 군집을 아우르는 핵심 연계 검색어 (Bridge Tokens)</h3>
+          <p class="mono">7개 독립 군집(사일로)을 가로질러 여러 브랜드에 동시 출현하는 공통 연계어입니다. 노란 강조는 경쟁사는 연결되어 있으나 꽁래쉬만 빠져 있는 공백 연결고리입니다.</p>
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+            <thead><tr style="border-bottom:1.5px solid #111;text-align:left;"><th style="padding:7px 6px;">연계어</th><th>걸친 군집</th><th>노드</th><th>연결된 군집</th><th>꽁래쉬 연결 상태</th></tr></thead>
+            <tbody>
+              <tr><td><strong>더쿠</strong></td><td>7 / 7 (전 군집)</td><td>11개</td><td>꽁래쉬 · 코링코 · 올리오 · 필리밀리 · 깜빡 · 피카소 · 카테고리</td><td><span class="chip">연결됨 (신뢰검증 허브)</span></td></tr>
+              <tr><td><strong>언더</strong></td><td>5 / 7</td><td>10개</td><td>꽁래쉬 · 코링코 · 올리오 · 필리밀리 · 깜빡</td><td><span class="chip">연결됨 (5사 공통 확장축)</span></td></tr>
+              <tr><td><strong>비교</strong></td><td>4 / 7</td><td>6개</td><td>꽁래쉬 · 올리오 · 깜빡 · 카테고리</td><td><span class="chip">연결됨 (선택 병목)</span></td></tr>
+              <tr style="background:rgba(255,217,0,0.18);"><td><strong>추천</strong></td><td>3 / 7</td><td>14개</td><td>카테고리 · 코링코 · 필리밀리</td><td><span class="chip hl">꽁래쉬 공백 (연결 필요)</span></td></tr>
+              <tr><td><strong>트위저 / 대용량 / 붙이는법</strong></td><td>2 / 7</td><td>5 / 2 / 3개</td><td>꽁래쉬↔올리오(트위저) · 꽁래쉬↔깜빡(대용량·붙이는법)</td><td><span class="chip">연결됨 (업셀·사용법)</span></td></tr>
+              <tr style="background:rgba(255,217,0,0.18);"><td><strong>재사용 / 무쌍</strong></td><td>2 / 7</td><td>각 2개</td><td>코링코·올리오(재사용) · 코링코·카테고리(무쌍)</td><td><span class="chip hl">꽁래쉬 공백 (연결 필요)</span></td></tr>
+            </tbody>
+          </table>`;
+        summaryView.classList.add('active');
+        return true;
+      }
+      if (state.view === 'pruned' && DATA.meta.pruned_edges === 0) {
+        summaryView.innerHTML = `<h2 style="margin-top:0;">5. 오염·동명이인 간섭 점검 결과: 제외 기록 미확인</h2>
+          <div style="border:1.5px solid #111;background:#fafafa;padding:20px 24px;margin-top:14px;font-size:14px;line-height:1.7">
+<strong>원장에 제외 사유가 기록된 범위부터 점검합니다.</strong>
+관찰 대상은 142개 연결입니다. 유효율은 원응답과 제외 기록 대조 후 계산합니다.
+          </div>`;
+        summaryView.classList.add('active');
+        return true;
+      }
+      summaryView.classList.remove('active');
+      return false;
+    }
+
+    window.jumpToNode = function(id) {
+      sourceId=getFiltered().edges.find(e=>e.source===id)?.source||getFiltered().edges.find(e=>e.target===id)?.source||id;state.view = 'stage';
+      state.subFilter = null;
+      document.querySelectorAll('#viewTabs .btn').forEach(b => b.classList.toggle('active', b.dataset.view === 'stage'));
+      state.selectedNode = id; state.selectedEdge = null;
+      render(true); showNodeEvidence(id);
+    };
+
+    const panel=document.querySelector('#branches'),mode=document.querySelector('#mapSwitch'),graphSvg=document.querySelector('#graph');
+    let asMap=true, sourceId='',size=16;
+    mode.onclick=()=>{asMap=!asMap;render(true)};
+    function readBranch(edges){
+      const roots=[...new Set(edges.map(e=>e.source))];
+      panel.replaceChildren(); panel.scrollTop=0;
+      if(!roots.length){panel.textContent='조건에 맞는 연결이 없습니다. 엔진 또는 출발 그룹을 바꿔 보세요.';return}
+      if(!roots.includes(sourceId))sourceId=roots[0];
+      const list=edges.filter(e=>e.source===sourceId);
+      function move(id){sourceId=id;state.selectedNode=id;state.selectedEdge=null;render(false);showNodeEvidence(id)}
+      function button(parent,label,fn,cls=''){
+        const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;parent.append(b)
+      }
+      const h=document.createElement('header'),sel=document.createElement('select');panel.append(h);
+      sel.setAttribute('aria-label','출발 문구');
+      roots.forEach((r,i)=>sel.add(new Option((i+1)+' / '+roots.length+' · '+r,r)));
+      sel.value=sourceId;sel.onchange=()=>move(sel.value);h.append(sel);
+      for(const [d,t] of [[-1,'이전'],[1,'다음']])button(h,t,()=>move(roots[(roots.indexOf(sourceId)+d+roots.length)%roots.length]));
+      button(panel,sourceId,()=>showNodeEvidence(sourceId),'root');
+      const targets=[...new Set(list.map(e=>e.target))];
+      panel.append('  추천어 '+targets.length+'개 · 관찰 '+list.length+'건');
+      for(const t of targets){
+        const row=document.createElement('div');row.className='row';panel.append(row);
+        button(row,t,()=>showNodeEvidence(t));
+        for(const e of list.filter(e=>e.target===t))button(row,(e.engine==='NAVER'?'네이버':'구글')+' · '+e.depth+'단계',()=>showEdgeEvidence(e),'detail');
+        if(roots.includes(t))button(row,'이어 보기 →',()=>move(t),'go')
+      }
+    }
+    function render(shouldFit = false) {
+      mode.hidden=!['stage','cluster'].includes(state.view);
+      mode.textContent=asMap?'가지별 보기':'전체 지도';
+      panel.hidden=asMap||mode.hidden;graphSvg.style.display=panel.hidden?'block':'none';
+      document.querySelector('#btnFit').textContent=asMap?'전체 맞춤':'기본 크기';
+      document.querySelector('.legend-bar').style.display=asMap&&!mode.hidden?'flex':'none';
+
+      subStrip.classList.toggle('active', state.view === 'cluster');
+      const { nodes, edges } = getFiltered();
+      document.getElementById('scopeSummary').textContent =
+        `VIEW: ${state.view.toUpperCase()} · 노드 ${nodes.length}개 · 연결 ${edges.length}건 (자동완성 1~2단계)`;
+
+      if (renderSummaryView(nodes, edges)) return;
+
+      if(!asMap)return readBranch(edges); const headers = computeLayout(nodes);
+      const baseAlpha = state.view === 'cluster' ? 0.22 : 0.10;
+      const focusId = state.hoveredNode || state.selectedNode;
+      const inNodes = new Set(), outNodes = new Set(), cycleNodes = new Set(), inEdges = new Set(), outEdges = new Set();
+
+      if (focusId) {
+        const qIn = [focusId], visIn = new Set([focusId]);
+        while (qIn.length) {
+          const cur = qIn.shift();
+          edges.forEach(e => { if (e.target === cur) { inEdges.add(e.id); if (!visIn.has(e.source)) { visIn.add(e.source); inNodes.add(e.source); qIn.push(e.source); } } });
+        }
+        const qOut = [focusId], visOut = new Set([focusId]);
+        while (qOut.length) {
+          const cur = qOut.shift();
+          edges.forEach(e => { if (e.source === cur) { outEdges.add(e.id); if (!visOut.has(e.target)) { visOut.add(e.target); outNodes.add(e.target); qOut.push(e.target); } } });
+        }
+        inNodes.forEach(id => { if (outNodes.has(id)) cycleNodes.add(id); });
+      }
+
+      let html = '';
+      headers.forEach(h => {
+        if (h.isSub) {
+          html += `<text x="${h.x}" y="${h.y}" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#555555">${h.title}</text>`;
+        } else {
+          html += `<text class="col-header" x="${h.x}" y="${h.y}">${h.title}</text>`;
+          html += `<text class="col-sub" x="${h.x}" y="${h.y + 16}">${h.sub}</text>`;
+        }
+      });
+
+      edges.forEach(e => {
+        const p1 = state.positions[e.source], p2 = state.positions[e.target];
+        if (!p1 || !p2) return;
+        const x1 = p1.x + 12, y1 = p1.y, x2 = p2.x - 10, y2 = p2.y;
+        const dx = Math.max(40, Math.abs(x2 - x1) * 0.45);
+        const d = `M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`;
+        let stroke = '#111111', op = baseAlpha, sw = 1.1, mk = '';
+        if (state.selectedEdge === e.id) { stroke = '#ca8a04'; op = 0.95; sw = 2.6; mk = 'url(#arr-sel)'; }
+        else if (focusId) {
+          const isIn = inEdges.has(e.id), isOut = outEdges.has(e.id);
+          if (isIn && isOut) { stroke = '#9333ea'; op = 0.85; sw = 2; }
+          else if (isIn) { stroke = '#2563eb'; op = 0.82; sw = 1.8; mk = 'url(#arr-in)'; }
+          else if (isOut) { stroke = '#ea580c'; op = 0.82; sw = 1.8; mk = 'url(#arr-out)'; }
+          else { op = 0.02; }
+        }
+        html += `<path class="edge-vis" d="${d}" stroke="${stroke}" stroke-opacity="${op}" stroke-width="${sw}" ${mk ? `marker-end="${mk}"` : ''} />`;
+        html += `<path class="edge-hit" data-eid="${e.id}" d="${d}" />`;
+      });
+
+      nodes.forEach(n => {
+        const p = state.positions[n.id];
+        if (!p) return;
+        const r = Math.min(11, 3.5 + Math.sqrt(n.deg) * 1.35);
+        let fill = n.both_engines ? '#ffd900' : (n.depth === 0 ? '#111111' : '#ffffff');
+        let stroke = '#111111', op = 1;
+        if (focusId) {
+          if (n.id === focusId) { fill = '#ffd900'; stroke = '#111111'; }
+          else if (cycleNodes.has(n.id)) { fill = '#9333ea'; stroke = '#9333ea'; }
+          else if (inNodes.has(n.id)) { fill = '#2563eb'; stroke = '#2563eb'; }
+          else if (outNodes.has(n.id)) { fill = '#ea580c'; stroke = '#ea580c'; }
+          else { op = 0.14; }
+        }
+        const fw = (n.depth === 0 || n.id === focusId) ? 700 : 400;
+        const fs = n.depth === 0 ? 16 : 14;
+        html += `<g class="node-g" data-nid="${n.id.replace(/"/g, '&quot;')}" opacity="${op}">
+          <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.5" />
+          <text class="node-label" x="${p.x + r + 5}" y="${p.y + 4}" font-size="${fs}" font-weight="${fw}">${n.label}</text>
+        </g>`;
+      });
+
+      vp.innerHTML = html;
+      bindGraphEvents(nodes, edges);
+      if (shouldFit) fitToView(); else applyTransform();
+    }
+
+    function bindGraphEvents(nodes, edges) {
+      const nodeById = Object.fromEntries(nodes.map(n => [n.id, n]));
+      const edgeById = Object.fromEntries(edges.map(e => [e.id, e]));
+      vp.querySelectorAll('.node-g').forEach(el => {
+        const nid = el.dataset.nid;
+        el.addEventListener('mouseenter', (ev) => {
+          const n = nodeById[nid];
+          hoverCard.innerHTML = `<strong>${n.label}</strong>
+            <div class="hover-kv">
+              <span>단계 / 군집</span><span>Depth ${n.depth} · ${n.cluster_name}</span>
+              <span>언어 서브군집</span><span>${n.subcluster} · ${n.subcluster_name}</span>
+              <span>엔진 / 연결</span><span>${n.engines.join(', ')} (입 ${n.in_deg} · 출 ${n.out_deg})</span>
+              <span>월간 검색량</span><span>미확보 (PC/모바일 미확보)</span>
+            </div>`;
+          hoverCard.style.display = 'block';
+          hoverCard.style.left = (ev.clientX + 14) + 'px'; hoverCard.style.top = (ev.clientY + 14) + 'px';
+          if (state.hoveredNode !== nid) { state.hoveredNode = nid; render(false); }
+        });
+        el.addEventListener('mousemove', (ev) => { hoverCard.style.left = (ev.clientX + 14) + 'px'; hoverCard.style.top = (ev.clientY + 14) + 'px'; });
+        el.addEventListener('mouseleave', () => { hoverCard.style.display = 'none'; if (state.hoveredNode === nid) { state.hoveredNode = null; render(false); } });
+        el.addEventListener('click', (ev) => { ev.stopPropagation(); state.selectedNode = nid; state.selectedEdge = null; render(false); showNodeEvidence(nid); });
+      });
+      vp.querySelectorAll('.edge-hit').forEach(el => {
+        const eid = el.dataset.eid;
+        el.addEventListener('click', (ev) => { ev.stopPropagation(); state.selectedEdge = eid; state.selectedNode = null; render(false); showEdgeEvidence(edgeById[eid]); });
+      });
+    }
+
+    function showNodeEvidence(nid) { reveal();
+      const n = DATA.nodes.find(x => x.id === nid);
+      if (!n) return;
+      const inE = getFiltered().edges.filter(e => e.target === nid);
+      const outE = getFiltered().edges.filter(e => e.source === nid);
+      drawerBody.innerHTML = `
+        <div class="ev-block key">
+          <span class="ev-k">① DIRECT PATH &amp; SUB-CLUSTER</span>
+          <h3 class="ev-title">${n.label}</h3>
+          <div style="margin-bottom:8px;">
+            <span class="chip dark">Depth ${n.depth}</span>
+            <span class="chip hl">${n.subcluster} · ${n.subcluster_name}</span>
+            <span class="chip">${n.engines.join(' + ')}</span>
+          </div>
+          <div style="font-size:12px;color:#555;margin-bottom:8px;">상위 군집: ${n.cluster_name} (연구자 규칙 분류) · 월간 검색량: 미확보</div>
+          <div style="margin-bottom:6px;"><strong style="font-size:12px;">들어오는 직접 추천 (${inE.length}):</strong><br>
+            ${inE.length ? inE.map(e => `<span class="chip in" style="cursor:pointer;" onclick="jumpToNode('${e.source.replace(/'/g,"\\'")}')">${e.source}</span>`).join('') : '<span class="mono">현재 조건에서 없음</span>'}
+          </div>
+          <div><strong style="font-size:12px;">이어지는 직접 추천 (${outE.length}):</strong><br>
+            ${outE.length ? outE.map(e => `<span class="chip out" style="cursor:pointer;" onclick="jumpToNode('${e.target.replace(/'/g,"\\'")}')">${e.target}</span>`).join('') : '<span class="mono">말단 노드</span>'}
+          </div>
+        </div>
+        <div class="ev-block">자동완성 노출 기록입니다. 고객 이동·상품 구매·게시물 반응은 미확인입니다. <a href="../index.html">근거와 해석</a></div>`;
+    }
+
+    function reveal(){document.querySelector('#drawer').classList.remove('collapsed');drawerBody.scrollTop=0;if(innerWidth<=950)document.querySelector('#drawer').scrollIntoView({block:'nearest'})}
+    function showEdgeEvidence(e) {reveal();
+      if (!e) return;
+      drawerBody.innerHTML = `<div class="ev-block key"><span class="ev-k">EDGE EVIDENCE (${e.id})</span>
+        <h3 class="ev-title">${e.source} → ${e.target}</h3>
+        <div style="font-size:12.5px;line-height:1.7;">• 엔진: ${e.engine}<br>• 단계: Depth ${e.depth} (원시드: ${e.seed})<br>• 출발 그룹: ${e.group}<br>• 유효 여부: ${e.valid ? 'VALID' : '차단(오염)'}<br>• 수집일: ${DATA.meta.collected_at}</div></div>`;
+    }
+
+    window.openLb = function(src) { document.getElementById('lightboxImg').src = src; document.getElementById('lightbox').classList.add('open'); };
+
+    let isDown = false, moved = false, sx = 0, sy = 0;
+    wrap.addEventListener('mousedown', (ev) => {
+      if (!asMap || mode.hidden || ev.target.closest('.node-g') || ev.target.closest('.edge-hit') || ev.target.closest('.sub-strip')) return;
+      isDown = true; moved = false; sx = ev.clientX; sy = ev.clientY; wrap.classList.add('dragging');
+    });
+    window.addEventListener('mousemove', (ev) => {
+      if (!isDown) return;
+      const dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 5) return;
+      moved = true; state.tx += dx * 0.55; state.ty += dy * 0.55; sx = ev.clientX; sy = ev.clientY; applyTransform();
+    });
+    window.addEventListener('mouseup', () => {
+      if (isDown && !moved) { state.selectedNode = null; state.selectedEdge = null; render(false); }
+      isDown = false; wrap.classList.remove('dragging');
+    });
+    wrap.addEventListener('wheel', (ev) => {
+      if (!asMap || summaryView.classList.contains('active') || ev.target.closest('.sub-strip')) return;
+      ev.preventDefault();
+      let dy = ev.deltaY;
+      if (ev.deltaMode === 1) dy *= 16; else if (ev.deltaMode === 2) dy *= 100;
+      dy = Math.max(-60, Math.min(60, dy));
+      const factor = Math.exp(-dy * 0.001);
+      const rect = wrap.getBoundingClientRect();
+      const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+      const newScale = Math.max(0.12, Math.min(3.5, state.scale * factor));
+      state.tx = mx - (mx - state.tx) * (newScale / state.scale);
+      state.ty = my - (my - state.ty) * (newScale / state.scale);
+      state.scale = newScale; applyTransform();
+    }, { passive: false });
+
+    document.getElementById('viewTabs').addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.btn'); if (!btn) return;
+      document.querySelectorAll('#viewTabs .btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); state.view = btn.dataset.view;
+      if(state.view==='journey'){document.getElementById('drawer').classList.add('collapsed');summaryView.scrollTop=0;document.getElementById('appRoot').scrollIntoView({block:'start'})}
+      
+      if(['stage','cluster'].includes(state.view)){
+        asMap=true;
+        state.engine=state.group='ALL';
+        document.getElementById('engineFilter').value=document.getElementById('groupFilter').value='ALL';
+        state.subFilter=state.selectedNode=state.selectedEdge=state.hoveredNode=null;
+        document.getElementById('drawer').classList.add('collapsed');
+        renderSubStrip();
+      }
+      render(true);
+      if(['stage','cluster'].includes(state.view)){document.getElementById('appRoot').scrollIntoView({block:'start'});requestAnimationFrame(fitToView)}
+    });
+    document.getElementById('engineFilter').addEventListener('change', (ev) => { state.engine = ev.target.value; render(true); });
+    document.getElementById('groupFilter').addEventListener('change', (ev) => { state.group = ev.target.value; render(true); });
+    document.getElementById('btnResetSub').addEventListener('click', () => { state.subFilter = null; renderSubStrip(); render(true); });
+    document.getElementById('btnZoomIn').addEventListener('click', () => { if(!asMap){panel.style.fontSize=(size=Math.min(26,size+2))+'px';return}state.scale = Math.min(3.5, state.scale * (1/0.9)); applyTransform(); });
+    document.getElementById('btnZoomOut').addEventListener('click', () => { if(!asMap){panel.style.fontSize=(size=Math.max(14,size-2))+'px';return}state.scale = Math.max(0.12, state.scale * 0.9); applyTransform(); });
+    document.getElementById('btnFit').addEventListener('click', fitToView);
+    document.getElementById('btnClear').addEventListener('click', () => { state.selectedNode = null; state.selectedEdge = null; state.subFilter = null; renderSubStrip(); render(false); });
+    document.getElementById('btnFull').addEventListener('click', () => { if (!document.fullscreenElement) document.getElementById('appRoot').requestFullscreen(); else document.exitFullscreen(); });
+    document.getElementById('btnCollapseDrawer').addEventListener('click', () => { document.getElementById('drawer').classList.add('collapsed'); setTimeout(fitToView, 220); });
+    document.getElementById('btnExpandDrawer').addEventListener('click', () => { document.getElementById('drawer').classList.remove('collapsed'); setTimeout(fitToView, 220); });
+    window.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { state.selectedNode = null; state.selectedEdge = null; render(false); } });
+
+    renderSubStrip();
+    render(true);
+    function goView(){const tab={'#cluster':'cluster','#intent':'journey','#stage':'stage'}[location.hash];if(tab)document.querySelector('[data-view="'+tab+'"]').click()}
+    window.addEventListener('hashchange',goView);goView();
+    new ResizeObserver(()=>{if(!summaryView.classList.contains("active"))fitToView()}).observe(wrap);
+  </script>
+<nav class="ki kiend" aria-label="페이지 이동"><a  href="../02_관찰원장/주차별/01_자동완성_1차보고서.html">← 검색관계망 1차 보고서</a><a href="#guide-k" onclick="document.querySelector('#guide-k details').open=true">전체 목차 ↑</a><a  href="02_꽁래쉬_5대군집_공백_심화보드.html">군집과 공백 V1–V5 →</a></nav></body>
+</html>

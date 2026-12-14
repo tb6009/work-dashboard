@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>3단계 조사 현황 · 2026년 12월 14일</title><style>
+    :root {
+      --bg-desk: #f0eee9;
+      --bg: #ffffff;
+      --fg: #000000;
+      --mute: #8a8a8a;
+      --mute-25: #bfbfbf;
+      --mute-10: #fafafa;
+      --line: #e6e6e6;
+      --line-soft: #f0f0f0;
+      --accent: #ffd900;
+      --ko: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+      --en: 'DM Sans', 'Pretendard Variable', system-ui, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; font-style: normal !important; }
+    html, body { margin: 0; padding: 0; background: var(--bg-desk); color: var(--fg); }
+    body {
+      font-family: var(--ko);
+      font-size: 17.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 24px 80px;
+    }
+
+    .desk-nav {
+      max-width: 1120px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .desk-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+    .desk-links a {
+      font-family: var(--ko);
+      font-size: 14.5px;
+      color: var(--mute);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .desk-links a:hover { color: var(--fg); }
+    .print-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 8px 15px;
+      border: 1px solid var(--fg);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .print-btn:hover { background: var(--fg); color: var(--bg); }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .running-head {
+      padding: 28px 72px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      text-transform: uppercase;
+    }
+
+    .rule { height: 1px; background: var(--line); margin: 0 72px; border: 0; }
+    .sec { padding: 68px 72px; }
+    .sec-masthead { padding: 84px 72px 68px; }
+
+    .sec-label {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .sec-label .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute); }
+    .sec-label .en { font-family: var(--en); font-size: 14px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg); }
+    .sec-label .ko { font-family: var(--ko); font-size: 14.5px; color: var(--mute); }
+
+    .mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--mute); text-transform: uppercase; }
+
+    .hl {
+      background-image: linear-gradient(transparent 56%, rgba(255, 217, 0, 0.72) 56%, rgba(255, 217, 0, 0.72) 92%, transparent 92%);
+      padding-inline: 0.06em;
+    }
+
+    .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute); margin-bottom: 22px; }
+    .title-display {
+      margin: 0;
+      font-family: var(--ko);
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--fg);
+    }
+    .title-en { font-family: var(--en); font-weight: 300; font-size: 21px; letter-spacing: -0.01em; color: var(--mute); margin-top: 10px; }
+    .channel-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .ch-link {
+      display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+      border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+      padding: 6px 12px; font-size: 14px; font-weight: 500; transition: border-color 0.15s, background 0.15s;
+    }
+    .ch-link:hover { border-color: var(--fg); background: var(--mute-10); }
+    .ch-link.ch-ppt { border-color: var(--fg); background: var(--mute-10); font-weight: 600; }
+    .ch-link.ch-ppt:hover { background: var(--fg); color: var(--bg); }
+    .ch-link.ch-ppt:hover .ch-type { color: var(--bg); border-right-color: #555; }
+    .ch-type {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em;
+      color: var(--mute); border-right: 1px solid var(--line); padding-right: 7px;
+    }
+    .ch-empty { font-size: 14px; color: var(--mute); border: 1px dashed var(--line); padding: 6px 12px; }
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 64px;
+      margin-top: 48px;
+      align-items: start;
+    }
+    .thesis {
+      font-size: 21.5px;
+      line-height: 1.62;
+      letter-spacing: -0.01em;
+      font-weight: 400;
+      color: var(--fg);
+      margin: 0;
+      max-width: 600px;
+    }
+    .meta-col {
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .meta-item .mk { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--mute); margin-bottom: 4px; }
+    .meta-item .mv { font-size: 15.5px; line-height: 1.52; color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .metric-val {
+      font-family: var(--en);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+      margin-top: 6px;
+    }
+    .metric-unit { font-size: 18px; color: var(--mute); }
+    .metric-sub { font-size: 14.5px; color: var(--mute); margin-top: 6px; line-height: 1.52; }
+
+    .lead { font-size: 17.5px; line-height: 1.72; color: var(--fg); max-width: 64ch; margin: 0 0 32px; }
+    .lead-mute { font-size: 16px; line-height: 1.7; color: var(--mute); max-width: 66ch; margin: 0 0 28px; }
+    .subhead { font-size: 15.5px; font-weight: 600; letter-spacing: -0.005em; color: var(--fg); margin: 44px 0 16px; }
+
+    .note-box {
+      padding: 22px 26px;
+      background: var(--mute-10);
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--fg);
+      max-width: 780px;
+      margin-bottom: 32px;
+    }
+    .note-box .mono { display: block; margin-bottom: 8px; }
+
+    table.ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15.5px;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+    }
+    table.ds-table thead th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      padding: 0 16px 12px 0;
+      border-bottom: 1px solid var(--fg);
+      text-transform: uppercase;
+    }
+    table.ds-table tbody td {
+      padding: 18px 16px 18px 0;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--fg);
+    }
+    table.ds-table tbody tr:first-child td { border-top: none; }
+    table.ds-table tbody tr:hover td { background: var(--mute-10); }
+    table.ds-table td.num-col { font-family: var(--en); font-weight: 500; text-align: right; padding-right: 20px; white-space: nowrap; }
+    table.ds-table td.mute { color: var(--mute); font-size: 14.5px; }
+
+    .status-dot { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot-black { background: var(--fg); }
+    .dot-mute { background: var(--mute-25); }
+    .dot-yellow { background: var(--accent); border: 1px solid var(--fg); }
+
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 16px; }
+    .t-card { border-top: 1px solid var(--fg); padding-top: 16px; }
+    .t-step { font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: 0.05em; margin-bottom: 10px; }
+    .t-body { font-size: 15px; line-height: 1.68; color: #1f1f1f; margin: 0; }
+
+    .case-list { display: flex; flex-direction: column; }
+    .case-item {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 40px;
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+    .case-item:first-child { border-top: 1px solid var(--fg); }
+    .case-media a {
+      display: block;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--mute-10);
+      transition: border-color 0.15s;
+    }
+    .case-media a:hover { border-color: var(--fg); }
+    .case-media img { width: 100%; height: 210px; object-fit: cover; object-position: top; display: block; }
+    .no-img { height: 150px; border: 1px solid var(--line); background: var(--mute-10); display: flex; align-items: center; justify-content: center; padding: 16px; font-size: 14px; color: var(--mute); text-align: center; }
+    .case-cap { font-family: var(--mono); font-size: 11px; color: var(--mute); margin-top: 8px; }
+    .case-title { font-size: 19px; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 14px; color: var(--fg); }
+    .case-row { display: grid; grid-template-columns: 88px 1fr; gap: 12px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.65; }
+    .case-row .ck { font-family: var(--mono); font-size: 11.5px; color: var(--mute); padding-top: 3px; }
+    .case-fix { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+    .strat-two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 16px 0 28px; padding-top: 20px; border-top: 1px solid var(--fg); }
+    .strat-col { font-size: 15px; line-height: 1.68; }
+    .clean-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+    @media (max-width: 860px) { .strat-two { grid-template-columns: 1fr; gap: 24px; } }
+
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag { padding: 6px 13px; border: 1px solid var(--fg); font-size: 14px; color: var(--fg); background: var(--bg); }
+
+    .map-wrap { margin: 32px 0 12px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .map-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .map-legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--mute); }
+
+    .colophon {
+      padding: 36px 72px 44px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+    }
+
+    code { font-family: var(--mono); font-size: 13px; background: var(--mute-10); padding: 1px 5px; border: 1px solid var(--line); }
+
+    @media (max-width: 860px) {
+      body { padding: 12px 12px 48px; }
+      .running-head, .sec, .sec-masthead, .colophon { padding-left: 24px; padding-right: 24px; }
+      .rule { margin: 0 24px; }
+      .title-display { font-size: 36px; }
+      .masthead-grid, .metric-strip, .timeline, .case-item { grid-template-columns: 1fr; gap: 24px; }
+      .meta-col { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 20px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .desk-nav { display: none; }
+      .page { border: none; max-width: 100%; }
+      .sec { padding: 40px 28px; page-break-inside: avoid; }
+    }
+  h2{border-top:1px solid;padding-top:22px;margin-top:40px}table{width:100%;font-size:15px;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid #ddd}th{background:#111;color:white}p,li{margin:12px 0}a{text-decoration:underline}main{overflow:auto}</style><body><style>
+.ki,.ki *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;text-align:left;white-space:normal}.ki{display:block;max-width:1120px;margin:0 auto 16px;background:white;border:1px solid #dddcd6;color:#191917;font-size:14px;line-height:1.55;position:relative;z-index:2}.ki a,.ki summary{font-size:14px;color:#161615;text-decoration:none;cursor:pointer;font-weight:550;line-height:1.5}.ki a:hover,.ki a:focus-visible,.ki summary:hover{background:#fff2a0;text-decoration:underline}.ki .kirow{display:flex;align-items:center;gap:10px 18px;padding:10px 18px;flex-wrap:wrap}.ki .kirow>a:first-child{font-weight:800}.ki .kirow span{color:#53534e;font-size:13px;flex:1}.ki details{margin:0;padding:0;border:0;background:white}.ki summary{background:#ffd900;padding:8px 14px;display:list-item;width:fit-content;margin:-47px 12px 10px auto;position:relative}.ki .kirow{min-height:57px;padding-right:138px}.ki .kimap{display:grid;grid-template-columns:repeat(5,1fr);padding:16px;gap:15px;border-top:1px solid #ddd}.ki .kigroup{min-width:0}.ki .kigroup strong{display:block;border-top:2px solid #222;padding:10px 6px}.ki .kigroup a{display:block;padding:6px;font-size:13px}.ki a[aria-current]{background:#fff0a2;font-weight:750}.ki .kigroup:last-child{color:#666}.ki .kinote{padding:12px 18px;background:#f7f6f1;font-size:14px;line-height:1.65}.ki .kinote a{display:inline-block;text-decoration:underline;margin-left:10px}.ki.kiend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px;margin:18px auto}.ki .kigroup a.kisub{padding:3px 6px;color:#484842}.ki .kigroup a.kisub:hover{color:black}
+@media(max-width:900px){.ki .kimap{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.ki .kimap{grid-template-columns:1fr 1fr;gap:12px;padding:12px}.ki .kirow{display:block;padding:10px 114px 10px 12px}.ki .kirow span{display:block}.ki summary{margin-top:-47px;margin-right:8px;padding:8px}.ki .kigroup a{padding:8px 3px}.ki .kinote{padding:10px 12px}.ki.kiend{display:grid}.ki .kigroup:first-child{grid-column:1/-1}.ki .kigroup a.kisub{display:inline-block;margin-right:5px}}
+@media print{.ki{display:none!important}}</style><nav class="ki" id="guide-k" aria-label="보고서 전체 목차"><div class="kirow"><a  href="../../index.html">꽁래쉬 홈</a><span>조사 자료　/　조사 범위와 출처</span></div><details ><summary>전체 목차</summary><div class="kimap"><div class="kigroup"><strong>01　종합 보고서</strong><a  href="../../index.html">꽁래쉬 종합 보고서</a><a class="kisub" href="../../index.html#strategy">1. 전략과 실행</a><a class="kisub" href="../../index.html#design">2. 디자인 진단</a><a class="kisub" href="../../index.html#cases">3. 화면 개선</a><a class="kisub" href="../../index.html#search">4. 검색어 비교</a><a class="kisub" href="../../index.html#market">5. 시장과 포지셔닝</a><a class="kisub" href="../../index.html#sources">6. 근거와 출처</a></div><div class="kigroup"><strong>02　검색 분석</strong><a  href="01_자동완성_1차보고서.html">검색관계망 1차 보고서</a><a  href="../../04_UI/01_꽁래쉬_검색관계망_지니어스.html">검색관계망 지도</a><a class="kisub" href="../../04_UI/01_꽁래쉬_검색관계망_지니어스.html#cluster">↳ 전체 군집 보기</a><a class="kisub" href="../../04_UI/01_꽁래쉬_검색관계망_지니어스.html#intent">↳ 검색 의도 5단계</a><a  href="../../04_UI/02_꽁래쉬_5대군집_공백_심화보드.html">군집과 공백 V1–V5</a><a  href="../../03_분석/03_꽁래쉬_EDA_foundation2.html">EDA분석</a><a  href="../../03_분석/04_꽁래쉬_Depth5_주변행동_연관콘텐츠_foundation2.html">검색 경로 5단계</a></div><div class="kigroup"><strong>03　상품·고객 분석</strong><a  href="daiso.html">다이소몰 상품 비교</a><a  href="../../03_분석/07_꽁래쉬_SNS_커뮤니티_별점리뷰_foundation2.html">후기와 공식 SNS</a><a  href="../../03_분석/06_꽁래쉬_8관점_디자인진단_foundation2.html">디자인 실물 점검표</a><a href="../../03_분석/08_꽁래쉬_디자인전략_심층진단.html">디자인 전략 심층 보고서</a><a  href="insights.html">첫 구매와 재구매</a></div><div class="kigroup"><strong>04　조사 자료</strong><a  href="2026-W51.html">주차별 자동완성</a><a aria-current="page" href="status.html">조사 범위와 출처</a></div><div class="kigroup"><strong>05　별도 열람</strong><a  href="../../06_보고/02_꽁래쉬_에버티표준_통합심층리서치_foundation2.html">통합본 별도 열람</a></div></div></details><div class="kinote">자동완성은 검색창에서 제시한 문구이고, 검색 경로는 결과 화면에서 따라간 링크입니다. 광고 전수와 월간 검색량은 자료 확보 후 집계합니다.<a  href="../../index.html">꽁래쉬 종합 보고서 →</a></div></nav><main class="page"><a href="../../index.html">← 꽁래쉬 메인</a><h1>3단계 조사 현황 · 2026년 12월 14일</h1><p>공개자료 분석본 · 2026.12.14　<a href="./daiso.html">다이소몰 9종 비교</a> · <a href="https://www.daisomall.co.kr/ds/dsBrand/C212/00178">공식 브랜드관</a><br/>다이소몰 속눈썹 6종의 표시 후기 합계는 12,238건입니다. 5호·2호·6호의 눈매 비교를 우선합니다. 초기 다이소몰 후기 37건 중 중복을 뺀 36건으로 사용 상황을 살폈습니다. 후속 분석에서는 다이소몰 57건과 글로우픽 44건을 비교했습니다.</p><h2 id="확인한-자료">확인한 자료</h2>
+<table class="phone">
+<thead>
+<tr>
+<th>조사</th>
+<th>관찰 범위와 해석</th>
+<th>원장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-col="조사">자동완성</td>
+<td data-col="관찰 범위와 해석">12월 13일 기존 2단계 142건과 14일 1단계 115건입니다. 14일 조사에서는
+네이버·구글 각 9개 출발어를 사용했습니다. 다음 자동완성은 접속
+실패입니다.</td>
+<td data-col="원장"><a href="2026-W50.csv">W50</a> · <a href="2026-W51.csv">W51</a></td>
+</tr>
+<tr>
+<td data-col="조사">시계열</td>
+<td data-col="관찰 범위와 해석">공통 출발어의 첫 단계만 비교했습니다. 일요일과 월요일 하루 차이이며
+조사 범위도 달라 장기 추세 판단은 다음 동일 조건 관찰부터
+진행합니다.</td>
+<td data-col="원장"><a href="snapshot.csv">문구 집합 대조</a> · <a href="changes.csv">엄격 비교</a></td>
+</tr>
+<tr>
+<td data-col="조사">검색결과 링크</td>
+<td data-col="관찰 범위와 해석">꽁래쉬 검색에서 네이버 블로그 6개와 다음 유튜브 6개를 확인했습니다.
+순번은 종류별 중복 제거 후 순서입니다. 구글은 결과 확인 전 안내 화면이
+나왔습니다. 이후 세 엔진에서 9개 경로를 따라갔습니다. <a  href="../../03_분석/04_꽁래쉬_Depth5_주변행동_연관콘텐츠_foundation2.html">검색 경로 5단계</a></td>
+<td data-col="원장"><a href="2026-W51_links.csv">상세 링크</a></td>
+</tr>
+<tr>
+<td data-col="조사">SNS</td>
+<td data-col="관찰 범위와 해석">공식 계정 첫 화면에 게시물 207개와 팔로워 1,837명이 표시됐습니다. 글
+8건의 내용과 공식 이모지 댓글 2건을 표본으로 저장했습니다.</td>
+<td data-col="원장"><a href="official.csv">공식 글</a> · <a href="comments.csv">댓글</a>
+· <a href="hashtags.csv">태그</a></td>
+</tr>
+<tr>
+<td data-col="조사">상품</td>
+<td data-col="관찰 범위와 해석">노글루 표기 15개 상품을 비교했습니다. 5·6호 공개 카드 각 3건에서
+다섯 주제로 분류했습니다. 후속 조사에서는 다이소몰 57건과 글로우픽 44건을 분석했습니다. <a  href="../../03_분석/07_꽁래쉬_SNS_커뮤니티_별점리뷰_foundation2.html">후기와 공식 SNS</a></td>
+<td data-col="원장"><a href="products.csv">상품</a> · <a href="aspects.csv">분류</a></td>
+</tr>
+<tr>
+<td data-col="조사">광고 전수</td>
+<td data-col="관찰 범위와 해석">Meta 한국 활성 광고 첫 요청에 403 응답을 받아 나머지는 중단했습니다.
+과거 5행 요약은 전수치와 분리합니다. 공식 광고주별 내보내기 자료로 ID를
+대조해야 합니다.</td>
+<td data-col="원장"><a href="ad_scope.csv">대상 6개사</a></td>
+</tr>
+<tr>
+<td data-col="조사">월간 검색량</td>
+<td data-col="관찰 범위와 해석">프로젝트 검색광고 설정값이 비어 있습니다. 월간 키워드 도구 내보내기
+또는 연결된 계정에서 같은 월의 PC·모바일 실측치가 필요합니다.</td>
+<td data-col="원장"><a href="volume.csv">결합표</a></td>
+</tr>
+</tbody>
+</table>
+<p>추가 관찰은 동일 언어·기기와 엔진, 입력어를 유지하고 판촉 일정을 함께
+기록합니다. 이전 주의 2단계 연결과 이번 주의 1단계 추천은 총량 비교에서
+제외합니다. <a href="01_자동완성_1차보고서.html">12월 13일 관계망</a> ·
+<a href="2026-W51.html">12월 14일 1차 보고서</a></p>
+</main><style>@media(max-width:660px){table.phone,table.phone tbody,table.phone tr{display:block!important;width:100%!important;min-width:0!important}table.phone th,table.phone thead{display:none!important}table.phone td{display:block!important;width:auto!important;white-space:normal!important;text-align:left!important;padding:6px!important;overflow-wrap:anywhere}table.phone td[data-col]:before{content:attr(data-col)!important;display:block;font:12px/1.6 system-ui;color:#555}table.phone tr{border-top:1px solid #999}}</style><nav class="ki kiend" aria-label="페이지 이동"><a  href="2026-W51.html">← 주차별 자동완성</a><a href="#guide-k" onclick="document.querySelector('#guide-k details').open=true">전체 목차 ↑</a><a  href="../../index.html">꽁래쉬 종합 보고서 →</a></nav></body></html>

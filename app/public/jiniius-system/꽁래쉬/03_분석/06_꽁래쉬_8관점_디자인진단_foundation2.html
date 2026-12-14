@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>구매처 이동 전에 제품 규격을 비교할 수 있게 한다</title><style>body{margin:auto;max-width:1100px;padding:4vw;color:#111;background:white;font:16px/1.7 -apple-system,sans-serif;word-break:keep-all}h1{font-size:clamp(26px,4vw,46px);line-height:1.25;letter-spacing:-.04em}h2{line-height:1.4;margin-top:52px;border-top:3px solid;padding-top:18px}a{color:inherit;text-underline-offset:4px}nav{padding:14px;background:#ffd900}section{display:grid;grid-template-columns:65fr 35fr;gap:24px}article{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:10px;vertical-align:top;border-bottom:1px solid #e4e4e7}th{background:#111;color:white}blockquote{margin:0;background:#f6f6f6;border-top:5px solid #ffd900;padding:18px;align-self:start}img{width:23%;height:140px;object-fit:cover;object-position:top;border:1px solid #ddd}footer{font-size:13px;color:#555;margin-top:10px}*{font-style:normal!important}@media(max-width:800px){section{display:block}td,th{padding:6px;font-size:13px}article{margin-bottom:10px}}@media print{section{display:block}h2{break-after:avoid}tr{break-inside:avoid}}</style><style>
+.audit{margin:24px 0;padding:18px 0;border-top:3px solid #111;border-bottom:1px solid #ccc;font:15px/1.7 system-ui;color:#111;word-break:keep-all;overflow-wrap:anywhere;break-inside:avoid}
+.audit strong{display:block;font-size:19px;letter-spacing:-.035em;line-height:1.45}
+.audit p{margin:10px 0;font:inherit;color:#333}
+.audit a{text-decoration:underline;color:inherit}
+.meter{display:grid;grid-template-columns:6em minmax(0,1fr) 4em;align-items:center;gap:8px;margin:11px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.meter i{display:block;background:#eee;height:14px}.meter i span{display:block;height:100%;background:#161616}.meter:first-of-type i span{background:#ffd900}.meter b{text-align:right}
+.audit ol{padding:0;list-style:none}.audit li{border-left:3px solid #ffd900;padding:5px 12px;margin:3px 0;background:#fafafa}
+@media(max-width:660px){
+body{padding:12px!important;overflow-wrap:anywhere}.page .masthead,.page .sec{padding:24px 14px!important}.page .masthead h1{font-size:28px!important;line-height:1.3}.desk-links,.sec-label{flex-wrap:wrap;white-space:normal!important}.page .kpi-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.kpi-row>*{min-width:0!important;padding:8px!important}.page .kpi-v{font-size:26px!important}
+table.mobile,table.mobile tbody,table.mobile tr{display:block!important;width:100%!important;min-width:0!important}table.mobile thead{display:none}table.mobile tr{padding:9px 0;border-top:2px solid #111}table.mobile td{display:block!important;width:auto!important;padding:6px 2px!important;text-align:left!important;font-size:14px!important;white-space:normal!important;overflow-wrap:anywhere}table.mobile td:before{content:attr(data-label);display:block;color:#595959;font-size:12px;font-weight:600}table.mobile td:first-child{font-weight:750;background:#fff8cd}.dsx .bar{gap:4px!important}section article{min-width:0;overflow-wrap:anywhere}
+}</style><body><style>
+.ki,.ki *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;text-align:left;white-space:normal}.ki{display:block;max-width:1120px;margin:0 auto 16px;background:white;border:1px solid #dddcd6;color:#191917;font-size:14px;line-height:1.55;position:relative;z-index:2}.ki a,.ki summary{font-size:14px;color:#161615;text-decoration:none;cursor:pointer;font-weight:550;line-height:1.5}.ki a:hover,.ki a:focus-visible,.ki summary:hover{background:#fff2a0;text-decoration:underline}.ki .kirow{display:flex;align-items:center;gap:10px 18px;padding:10px 18px;flex-wrap:wrap}.ki .kirow>a:first-child{font-weight:800}.ki .kirow span{color:#53534e;font-size:13px;flex:1}.ki details{margin:0;padding:0;border:0;background:white}.ki summary{background:#ffd900;padding:8px 14px;display:list-item;width:fit-content;margin:-47px 12px 10px auto;position:relative}.ki .kirow{min-height:57px;padding-right:138px}.ki .kimap{display:grid;grid-template-columns:repeat(5,1fr);padding:16px;gap:15px;border-top:1px solid #ddd}.ki .kigroup{min-width:0}.ki .kigroup strong{display:block;border-top:2px solid #222;padding:10px 6px}.ki .kigroup a{display:block;padding:6px;font-size:13px}.ki a[aria-current]{background:#fff0a2;font-weight:750}.ki .kigroup:last-child{color:#666}.ki .kinote{padding:12px 18px;background:#f7f6f1;font-size:14px;line-height:1.65}.ki .kinote a{display:inline-block;text-decoration:underline;margin-left:10px}.ki.kiend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px;margin:18px auto}.ki .kigroup a.kisub{padding:3px 6px;color:#484842}.ki .kigroup a.kisub:hover{color:black}
+@media(max-width:900px){.ki .kimap{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.ki .kimap{grid-template-columns:1fr 1fr;gap:12px;padding:12px}.ki .kirow{display:block;padding:10px 114px 10px 12px}.ki .kirow span{display:block}.ki summary{margin-top:-47px;margin-right:8px;padding:8px}.ki .kigroup a{padding:8px 3px}.ki .kinote{padding:10px 12px}.ki.kiend{display:grid}.ki .kigroup:first-child{grid-column:1/-1}.ki .kigroup a.kisub{display:inline-block;margin-right:5px}}
+@media print{.ki{display:none!important}}</style><nav class="ki" id="guide-k" aria-label="보고서 전체 목차"><div class="kirow"><a  href="../index.html">꽁래쉬 홈</a><span>상품·고객 분석　/　디자인 8개 기준</span></div><details ><summary>전체 목차</summary><div class="kimap"><div class="kigroup"><strong>01　종합 보고서</strong><a  href="../index.html">꽁래쉬 종합 보고서</a><a class="kisub" href="../index.html#strategy">1. 전략과 실행</a><a class="kisub" href="../index.html#design">2. 디자인 진단</a><a class="kisub" href="../index.html#cases">3. 화면 개선</a><a class="kisub" href="../index.html#search">4. 검색어 비교</a><a class="kisub" href="../index.html#market">5. 시장과 포지셔닝</a><a class="kisub" href="../index.html#sources">6. 근거와 출처</a></div><div class="kigroup"><strong>02　검색 분석</strong><a  href="../02_관찰원장/주차별/01_자동완성_1차보고서.html">검색관계망 1차 보고서</a><a  href="../04_UI/01_꽁래쉬_검색관계망_지니어스.html">검색관계망 지도</a><a class="kisub" href="../04_UI/01_꽁래쉬_검색관계망_지니어스.html#cluster">↳ 전체 군집 보기</a><a class="kisub" href="../04_UI/01_꽁래쉬_검색관계망_지니어스.html#intent">↳ 검색 의도 5단계</a><a  href="../04_UI/02_꽁래쉬_5대군집_공백_심화보드.html">군집과 공백 V1–V5</a><a  href="03_꽁래쉬_EDA_foundation2.html">EDA분석</a><a  href="04_꽁래쉬_Depth5_주변행동_연관콘텐츠_foundation2.html">검색 경로 5단계</a></div><div class="kigroup"><strong>03　상품·고객 분석</strong><a  href="../02_관찰원장/주차별/daiso.html">다이소몰 상품 비교</a><a  href="07_꽁래쉬_SNS_커뮤니티_별점리뷰_foundation2.html">후기와 공식 SNS</a><a aria-current="page" href="06_꽁래쉬_8관점_디자인진단_foundation2.html">디자인 실물 점검표</a><a href="08_꽁래쉬_디자인전략_심층진단.html">디자인 전략 심층 보고서</a><a  href="../02_관찰원장/주차별/insights.html">첫 구매와 재구매</a></div><div class="kigroup"><strong>04　조사 자료</strong><a  href="../02_관찰원장/주차별/2026-W51.html">주차별 자동완성</a><a  href="../02_관찰원장/주차별/status.html">조사 범위와 출처</a></div><div class="kigroup"><strong>05　별도 열람</strong><a  href="../06_보고/02_꽁래쉬_에버티표준_통합심층리서치_foundation2.html">통합본 별도 열람</a></div></div></details><div class="kinote">8개 항목을 각각 5점으로 평가했습니다. 31점은 한 평가자가 매긴 합계입니다. 3점인 언어와 일관성부터 실제 화면과 대조합니다.<a  href="../02_관찰원장/주차별/insights.html">첫 구매와 재구매 →</a></div></nav><h1 id="구매처-이동-전에-제품-규격을-비교할-수-있게-한다">구매처 이동 전에 제품 규격을 비교할 수 있게 한다</h1><p><a href="08_꽁래쉬_디자인전략_심층진단.html">디자인 전략 보고서 · 평가 근거와 화면 수정안 보기 ↗</a></p>
+<nav><a href="../04_UI/01_꽁래쉬_검색관계망_지니어스.html">검색관계망</a> · <a href="../04_UI/02_꽁래쉬_5대군집_공백_심화보드.html">군집·공백 보드</a> · <a href="../03_분석/03_꽁래쉬_EDA_foundation2.html">EDA분석</a> · <a href="../03_분석/04_꽁래쉬_Depth5_주변행동_연관콘텐츠_foundation2.html">경로 검증</a> · <a href="../03_분석/06_꽁래쉬_8관점_디자인진단_foundation2.html">디자인</a> · <a href="../03_분석/07_꽁래쉬_SNS_커뮤니티_별점리뷰_foundation2.html">리뷰·광고</a> · <a href="../02_관찰원장/02_naver_google_kkonglash_edges.csv">검색 CSV</a> · <a href="../06_보고/02_꽁래쉬_에버티표준_통합심층리서치_foundation2.html">통합본</a></nav>
+<p>꽁래쉬　/　공개자료 진단　/　2026.12.14 개정</p>
+<h2 id="3-공식몰에서-상품을-고르는-과정과-판매처로-넘어가는-과정을-나눠-점검한다">3. 공식몰에서 상품을 고르는 과정과 판매처로 넘어가는 과정을 나눠 점검한다</h2><div class="audit"><strong>8개 관점 중 3개는 추가 확인이 필요합니다</strong><div class="meter">조건부<i><span style="width:62.500%"></span></i><b>5 / 8</b></div><div class="meter">검증 대기<i><span style="width:37.500%"></span></i><b>3 / 8</b></div><p>화면에서 개선점을 찾은 5개 관점과 조작 기록이나 증빙이 필요한 3개 관점을 각각 한 번씩 셌습니다. 각 항목의 매출 영향은 반영하지 않았습니다.</p><p>결제 전환은 판매처 도착과 결제 완료를 따로 기록합니다. 모바일에서는 옵션 변경 뒤 돌아왔을 때 선택이 유지되는지 봅니다. 신뢰 표현은 시험한 상품과 화면에 표시한 상품이 같은지 대조합니다.</p></div><section><article>
+<table class="mobile phone">
+<thead>
+<tr>
+<th>관점</th>
+<th>기존 실물 진단에서 확인할 위치</th>
+<th>판정과 보완</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-col="관점" data-label="관점">첫 화면</td>
+<td data-col="기존 실물 진단에서 확인할 위치" data-label="기존 실물 진단에서 확인할 위치">01 홈의 부착 시간 메시지</td>
+<td data-col="판정과 보완" data-label="판정과 보완">조건부 · 제품 선택 링크를 함께 제시</td>
+</tr>
+<tr>
+<td data-col="관점" data-label="관점">정보 위계</td>
+<td data-col="기존 실물 진단에서 확인할 위치" data-label="기존 실물 진단에서 확인할 위치">07 전체 화면의 기술 설명</td>
+<td data-col="판정과 보완" data-label="판정과 보완">조건부 · 규격과 용도를 먼저 요약</td>
+</tr>
+<tr>
+<td data-col="관점" data-label="관점">탐색 UX</td>
+<td data-col="기존 실물 진단에서 확인할 위치" data-label="기존 실물 진단에서 확인할 위치">01 홈과 05 상품 화면</td>
+<td data-col="판정과 보완" data-label="판정과 보완">조건부 · 호수별 비교 진입점 보강</td>
+</tr>
+<tr>
+<td data-col="관점" data-label="관점">상세 설득</td>
+<td data-col="기존 실물 진단에서 확인할 위치" data-label="기존 실물 진단에서 확인할 위치">05 Kn1 설명</td>
+<td data-col="판정과 보완" data-label="판정과 보완">조건부 · 길이·컬·구성의 비교 기준 통일</td>
+</tr>
+<tr>
+<td data-col="관점" data-label="관점">결제 전환</td>
+<td data-col="기존 실물 진단에서 확인할 위치" data-label="기존 실물 진단에서 확인할 위치">외부 판매처 연결</td>
+<td data-col="판정과 보완" data-label="판정과 보완">NOT TESTED · 도착 URL과 구매 완료 확인 필요</td>
+</tr>
+<tr>
+<td data-col="관점" data-label="관점">모바일</td>
+<td data-col="기존 실물 진단에서 확인할 위치" data-label="기존 실물 진단에서 확인할 위치">06 모바일 단일 화면</td>
+<td data-col="판정과 보완" data-label="판정과 보완">NOT TESTED · 옵션 변경부터 복귀까지 조작 필요</td>
+</tr>
+<tr>
+<td data-col="관점" data-label="관점">시각 일관성</td>
+<td data-col="기존 실물 진단에서 확인할 위치" data-label="기존 실물 진단에서 확인할 위치">01·05의 상품명과 표기</td>
+<td data-col="판정과 보완" data-label="판정과 보완">조건부 · Kn 코드와 한국어 용도 병기</td>
+</tr>
+<tr>
+<td data-col="관점" data-label="관점">신뢰 표현</td>
+<td data-col="기존 실물 진단에서 확인할 위치" data-label="기존 실물 진단에서 확인할 위치">07 기술 근거 영역</td>
+<td data-col="판정과 보완" data-label="판정과 보완">NOT TESTED · 시험 대상과 적용 SKU 확인 필요</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../01_원자료/screenshots/01_kkonglash_home.png"><img alt="01" src="../01_원자료/screenshots/01_kkonglash_home.png"/></a> <a href="../01_원자료/screenshots/05_kkonglash_kn1.png"><img alt="05" src="../01_원자료/screenshots/05_kkonglash_kn1.png"/></a> <a href="../01_원자료/screenshots/06_kkonglash_mobile.png"><img alt="06" src="../01_원자료/screenshots/06_kkonglash_mobile.png"/></a> <a href="../01_원자료/screenshots/07_kkonglash_full.png"><img alt="07" src="../01_원자료/screenshots/07_kkonglash_full.png"/></a></p>
+</article><blockquote>
+<p>조건부는 기존 진단에서 개선할 지점을 찾은 경우다. 이전 5점 평가는 참고 자료로 두고 실제 조작이나 증빙이 필요한 항목은 판정을 유보했다. 이미지를 눌러 원본을 확인할 수 있다.</p>
+</blockquote></section>
+<footer>Source: <a href="../03_분석/06_경쟁3사_실물페이지_및_8관점_차원차이_진단.md">기존 3사 비교 기록</a> · 캡처 01·05·06·07</footer>
+<h2 id="경쟁사의-할인과-스타일-안내는-서로-다른-선택-질문에-답한다">경쟁사의 할인과 스타일 안내는 서로 다른 선택 질문에 답한다</h2><section><article>
+<table class="mobile phone">
+<thead>
+<tr>
+<th>관찰 대상</th>
+<th>첫 화면과 상세의 역할</th>
+<th>꽁래쉬에 적용할 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-col="관찰 대상" data-label="관찰 대상">코링코 02·08</td>
+<td data-col="첫 화면과 상세의 역할" data-label="첫 화면과 상세의 역할">할인과 제품 분류로 구매 조건을 알린다</td>
+<td data-col="꽁래쉬에 적용할 질문" data-label="꽁래쉬에 적용할 질문">어떤 구성과 혜택을 받는지 판매처 이동 전에 보이는가</td>
+</tr>
+<tr>
+<td data-col="관찰 대상" data-label="관찰 대상">올리오 03·09</td>
+<td data-col="첫 화면과 상세의 역할" data-label="첫 화면과 상세의 역할">스타일과 팩 구성이 결과를 예상하게 한다</td>
+<td data-col="꽁래쉬에 적용할 질문" data-label="꽁래쉬에 적용할 질문">원하는 눈매에 맞는 길이를 비교할 수 있는가</td>
+</tr>
+<tr>
+<td data-col="관찰 대상" data-label="관찰 대상">꽁래쉬 01·05</td>
+<td data-col="첫 화면과 상세의 역할" data-label="첫 화면과 상세의 역할">기술 설명에서 외부 구매로 연결한다</td>
+<td data-col="꽁래쉬에 적용할 질문" data-label="꽁래쉬에 적용할 질문">보고 있던 옵션이 판매처에서도 유지되는가</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../01_원자료/screenshots/02_coringco_home.png"><img alt="02" src="../01_원자료/screenshots/02_coringco_home.png"/></a> <a href="../01_원자료/screenshots/08_coringco_lash_cat.png"><img alt="08" src="../01_원자료/screenshots/08_coringco_lash_cat.png"/></a> <a href="../01_원자료/screenshots/03_ollio_home.png"><img alt="03" src="../01_원자료/screenshots/03_ollio_home.png"/></a> <a href="../01_원자료/screenshots/09_ollio_artist_detail.png"><img alt="09" src="../01_원자료/screenshots/09_ollio_artist_detail.png"/></a></p>
+</article><blockquote>
+<p>기술 설명 다음에 같은 배율의 착용 예시와 상품 코드를 붙이고, 버튼에는 도착 판매처를 표시한다. 경쟁사의 성과 우위는 확인되지 않았다.</p>
+</blockquote></section>
+<footer>Source: 01_원자료/screenshots · 각 행의 화면 번호</footer>
+<h2 id="첫-90일은-호수-비교표의-효과를-다른-변경과-분리해-측정한다">첫 90일은 호수 비교표의 효과를 다른 변경과 분리해 측정한다</h2><section><article>
+<table class="mobile phone">
+<thead>
+<tr>
+<th>접점과 순서</th>
+<th>콘텐츠</th>
+<th>디자인</th>
+<th>판정 지표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-col="접점과 순서" data-label="접점과 순서">1~30일 상품·분석 담당</td>
+<td data-col="콘텐츠" data-label="콘텐츠">5·6호와 Kn 규격 확인</td>
+<td data-col="디자인" data-label="디자인">같은 배율과 길이 단위, 대응 불가 표기</td>
+<td data-col="판정 지표" data-label="판정 지표">규격 확인율·외부 링크 오류</td>
+</tr>
+<tr>
+<td data-col="접점과 순서" data-label="접점과 순서">31~60일 상세 상단</td>
+<td data-col="콘텐츠" data-label="콘텐츠">쓰던 호수와 본품 비교하기</td>
+<td data-col="디자인" data-label="디자인">현행과 비교표 추가안만 무작위 배정</td>
+<td data-col="판정 지표" data-label="판정 지표">배정자당 상세 클릭 여부·혼선 문의율</td>
+</tr>
+<tr>
+<td data-col="접점과 순서" data-label="접점과 순서">61~90일 판매처 이동</td>
+<td data-col="콘텐츠" data-label="콘텐츠">선택한 옵션으로 이동</td>
+<td data-col="디자인" data-label="디자인">판매처 이름과 옵션 코드 유지</td>
+<td data-col="판정 지표" data-label="판정 지표">도착 성공률·연결 가능한 주문</td>
+</tr>
+<tr>
+<td data-col="접점과 순서" data-label="접점과 순서">후속 별도 실험 릴스</td>
+<td data-col="콘텐츠" data-label="콘텐츠">처음 붙일 때와 위치를 바꿀 때</td>
+<td data-col="디자인" data-label="디자인">공식 사용법을 확인한 뒤 두 장면 비교</td>
+<td data-col="판정 지표" data-label="판정 지표">완주율·사용법 문의율</td>
+</tr>
+</tbody>
+</table>
+</article><blockquote>
+<p>다이소 사용 경험을 응답한 방문자를 1:1로 배정한다. 7일 이내 고유 클릭자 수를 군별 전체 배정자 수로 나눈다. 기준율·최소 효과·표본·문의율 허용폭을 시작 전에 정한다. 효과와 보호 기준을 모두 충족하면 확대하고, 표본 부족 시 유보한다.</p>
+</blockquote></section><div class="audit"><strong>비교표의 효과를 읽는 법</strong><p>예를 들어 각 100명을 배정하고 판매처 링크를 누른 사람이 기존 화면에서 12명, 비교표 화면에서 15명이라면 클릭률 차이는 3%포인트입니다. 반복 클릭은 한 사람으로 셉니다. 설명을 위한 가상 수치입니다.</p><p>두 클릭률 차이의 95% 신뢰구간에 0이 포함되면 개선 방향을 확정하기 어렵습니다. 옵션 혼선 문의율도 함께 살펴야 합니다. 구매 완료는 판매처의 별도 기록이 필요합니다.</p></div>
+<footer>Source: 제안 일정 · S1~S3 및 Q01·Q02·Q07 기반 · 실행 전</footer>
+<nav class="ki kiend" aria-label="페이지 이동"><a  href="07_꽁래쉬_SNS_커뮤니티_별점리뷰_foundation2.html">← 후기와 공식 SNS</a><a href="#guide-k" onclick="document.querySelector('#guide-k details').open=true">전체 목차 ↑</a><a  href="../02_관찰원장/주차별/insights.html">첫 구매와 재구매 →</a></nav></body><style>@media(max-width:660px){table.phone,table.phone tbody,table.phone tr{display:block!important;width:100%!important;min-width:0!important}table.phone th,table.phone thead{display:none!important}table.phone td{display:block!important;width:auto!important;white-space:normal!important;text-align:left!important;padding:6px!important;overflow-wrap:anywhere}table.phone td[data-col]:before{content:attr(data-col)!important;display:block;font:12px/1.6 system-ui;color:#555}table.phone tr{border-top:1px solid #999}}</style></html>

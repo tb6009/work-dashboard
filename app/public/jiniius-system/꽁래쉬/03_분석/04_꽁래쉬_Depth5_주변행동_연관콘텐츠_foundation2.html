@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>꽁래쉬 주변 행동과 연관 콘텐츠</title><style>
+    :root {
+      --bg-desk: #f0eee9; --bg: #ffffff; --fg: #000000;
+      --mute: #767676; --mute-10: #fafafa; --line: #e4e4e7; --accent: #ffd900;
+      --ko: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+    * { box-sizing: border-box; font-style: normal !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { margin: 0; padding: 0; background: var(--bg-desk); color: var(--fg); font-family: var(--ko); }
+    body { padding: 26px 22px 80px; font-size: 16px; line-height: 1.65; }
+
+    .desk-nav { max-width: 1140px; margin: 0 auto 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .desk-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13.5px; }
+    .desk-links a { color: var(--mute); text-decoration: none; }
+    .desk-links a:hover { color: var(--fg); }
+    .btn { border: 1px solid var(--fg); background: var(--bg); color: var(--fg); padding: 7px 14px; font-size: 12px; font-family: var(--mono); cursor: pointer; }
+    .btn:hover { background: var(--fg); color: var(--bg); }
+
+    .page { max-width: 1140px; margin: 0 auto; background: var(--bg); border: 1px solid var(--line); }
+    .grid-index { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; padding: 16px 60px; border-bottom: 1px solid var(--fg); font-family: var(--mono); font-size: 10px; color: var(--mute); }
+    .grid-index span { border-top: 1px solid var(--line); padding-top: 4px; }
+    .masthead { padding: 44px 60px 38px; border-bottom: 1px solid var(--line); }
+    h1 { margin: 8px 0 12px; font-size: 36px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; }
+    .hl { background-image: linear-gradient(transparent 56%, rgba(255,217,0,0.75) 56%, rgba(255,217,0,0.75) 92%, transparent 92%); padding-inline: 0.06em; }
+    .mono { font-family: var(--mono); font-size: 11px; color: var(--mute); letter-spacing: 0.05em; text-transform: uppercase; }
+
+    .sec { padding: 44px 60px; border-bottom: 1px solid var(--line); }
+    .sec-label { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+    .sec-label .num { font-family: var(--mono); font-size: 12px; color: var(--mute); }
+    .sec-label h2 { margin: 0; font-size: 20px; font-weight: 700; }
+
+    .path-card { border: 1px solid var(--fg); padding: 18px 20px; margin-bottom: 16px; background: var(--bg); }
+    .path-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 12px; }
+    .p-node { padding: 4px 10px; border: 1px solid var(--fg); font-size: 13px; font-weight: 600; background: var(--mute-10); }
+    .p-node.d0 { background: var(--fg); color: var(--bg); }
+    .p-node.d5 { background: var(--accent); color: var(--fg); }
+    .p-arr { font-family: var(--mono); color: var(--mute); font-size: 12px; }
+
+    .beh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .beh-card { border: 1px solid var(--line); padding: 16px 18px; background: var(--bg); }
+    .beh-card.key { border-color: var(--fg); background: rgba(255,217,0,0.08); }
+    .beh-card h3 { margin: 6px 0 8px; font-size: 15.5px; font-weight: 700; }
+    .beh-card p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.55; }
+    .tag { display: inline-block; padding: 2px 6px; font-size: 11px; border: 1px solid var(--fg); background: var(--bg); margin: 2px 3px 2px 0; font-weight: 600; }
+    .tag.hl { background: var(--accent); }
+    .tag.dark { background: var(--fg); color: var(--bg); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { border-bottom: 1px solid var(--fg); padding: 8px 10px 10px 0; text-align: left; font-family: var(--mono); font-size: 11px; color: var(--mute); }
+    td { border-top: 1px solid var(--line); padding: 12px 10px 12px 0; vertical-align: top; }
+    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .opt-card { border: 1px solid var(--fg); padding: 20px 22px; }
+    .redteam { border: 1px solid var(--fg); background: var(--mute-10); padding: 20px 24px; font-size: 14px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .kpi-box { border: 1px solid var(--fg); padding: 14px 16px; background: var(--bg); }
+    .kpi-box.hl-box { background: rgba(255,217,0,0.14); }
+    .kpi-v { font-size: 28px; font-weight: 700; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-s { font-size: 12px; color: var(--mute); margin-top: 4px; }
+    .eda-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 20px; }
+    .bar-row { display: grid; grid-template-columns: 130px 1fr 78px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+    .bar-track { height: 15px; background: #f2f2f2; border: 1px solid #d4d4d4; }
+    .bar-fill { height: 100%; background: #000000; }
+    .bar-fill.hl { background: #ffd900; border-right: 1px solid #000; }
+    .bar-fill.mid { background: #555555; }
+    .stack-bar { display: flex; height: 22px; border: 1px solid #000; overflow: hidden; margin: 8px 0 6px; }
+    .stack-seg { display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; font-weight: 700; }
+
+    @page { size: A4; margin: 12mm; }
+    @media (max-width: 900px) {
+      .grid-index, .masthead, .sec { padding-left: 20px; padding-right: 20px; }
+      .beh-grid, .opt-grid, .kpi-grid, .eda-2col { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .desk-nav { display: none !important; }
+      body { background: #fff !important; padding: 0 !important; }
+      .page { border: none !important; }
+      .path-card, .beh-card, .opt-card, .redteam { break-inside: avoid; }
+    }
+  td{overflow-wrap:anywhere}table{width:100%;table-layout:fixed}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}section{line-height:1.75}</style><style>
+.audit{margin:24px 0;padding:18px 0;border-top:3px solid #111;border-bottom:1px solid #ccc;font:15px/1.7 system-ui;color:#111;word-break:keep-all;overflow-wrap:anywhere;break-inside:avoid}
+.audit strong{display:block;font-size:19px;letter-spacing:-.035em;line-height:1.45}
+.audit p{margin:10px 0;font:inherit;color:#333}
+.audit a{text-decoration:underline;color:inherit}
+.meter{display:grid;grid-template-columns:6em minmax(0,1fr) 4em;align-items:center;gap:8px;margin:11px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.meter i{display:block;background:#eee;height:14px}.meter i span{display:block;height:100%;background:#161616}.meter:first-of-type i span{background:#ffd900}.meter b{text-align:right}
+.audit ol{padding:0;list-style:none}.audit li{border-left:3px solid #ffd900;padding:5px 12px;margin:3px 0;background:#fafafa}
+@media(max-width:660px){
+body{padding:12px!important;overflow-wrap:anywhere}.page .masthead,.page .sec{padding:24px 14px!important}.page .masthead h1{font-size:28px!important;line-height:1.3}.desk-links,.sec-label{flex-wrap:wrap;white-space:normal!important}.page .kpi-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.kpi-row>*{min-width:0!important;padding:8px!important}.page .kpi-v{font-size:26px!important}
+table.mobile,table.mobile tbody,table.mobile tr{display:block!important;width:100%!important;min-width:0!important}table.mobile thead{display:none}table.mobile tr{padding:9px 0;border-top:2px solid #111}table.mobile td{display:block!important;width:auto!important;padding:6px 2px!important;text-align:left!important;font-size:14px!important;white-space:normal!important;overflow-wrap:anywhere}table.mobile td:before{content:attr(data-label);display:block;color:#595959;font-size:12px;font-weight:600}table.mobile td:first-child{font-weight:750;background:#fff8cd}.dsx .bar{gap:4px!important}section article{min-width:0;overflow-wrap:anywhere}
+}</style><body><style>
+.ki,.ki *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;text-align:left;white-space:normal}.ki{display:block;max-width:1120px;margin:0 auto 16px;background:white;border:1px solid #dddcd6;color:#191917;font-size:14px;line-height:1.55;position:relative;z-index:2}.ki a,.ki summary{font-size:14px;color:#161615;text-decoration:none;cursor:pointer;font-weight:550;line-height:1.5}.ki a:hover,.ki a:focus-visible,.ki summary:hover{background:#fff2a0;text-decoration:underline}.ki .kirow{display:flex;align-items:center;gap:10px 18px;padding:10px 18px;flex-wrap:wrap}.ki .kirow>a:first-child{font-weight:800}.ki .kirow span{color:#53534e;font-size:13px;flex:1}.ki details{margin:0;padding:0;border:0;background:white}.ki summary{background:#ffd900;padding:8px 14px;display:list-item;width:fit-content;margin:-47px 12px 10px auto;position:relative}.ki .kirow{min-height:57px;padding-right:138px}.ki .kimap{display:grid;grid-template-columns:repeat(5,1fr);padding:16px;gap:15px;border-top:1px solid #ddd}.ki .kigroup{min-width:0}.ki .kigroup strong{display:block;border-top:2px solid #222;padding:10px 6px}.ki .kigroup a{display:block;padding:6px;font-size:13px}.ki a[aria-current]{background:#fff0a2;font-weight:750}.ki .kigroup:last-child{color:#666}.ki .kinote{padding:12px 18px;background:#f7f6f1;font-size:14px;line-height:1.65}.ki .kinote a{display:inline-block;text-decoration:underline;margin-left:10px}.ki.kiend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px;margin:18px auto}.ki .kigroup a.kisub{padding:3px 6px;color:#484842}.ki .kigroup a.kisub:hover{color:black}
+@media(max-width:900px){.ki .kimap{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.ki .kimap{grid-template-columns:1fr 1fr;gap:12px;padding:12px}.ki .kirow{display:block;padding:10px 114px 10px 12px}.ki .kirow span{display:block}.ki summary{margin-top:-47px;margin-right:8px;padding:8px}.ki .kigroup a{padding:8px 3px}.ki .kinote{padding:10px 12px}.ki.kiend{display:grid}.ki .kigroup:first-child{grid-column:1/-1}.ki .kigroup a.kisub{display:inline-block;margin-right:5px}}
+@media print{.ki{display:none!important}}</style><nav class="ki" id="guide-k" aria-label="보고서 전체 목차"><div class="kirow"><a  href="../index.html">꽁래쉬 홈</a><span>검색 분석　/　검색 경로 5단계</span></div><details ><summary>전체 목차</summary><div class="kimap"><div class="kigroup"><strong>01　종합 보고서</strong><a  href="../index.html">꽁래쉬 종합 보고서</a><a class="kisub" href="../index.html#strategy">1. 전략과 실행</a><a class="kisub" href="../index.html#design">2. 디자인 진단</a><a class="kisub" href="../index.html#cases">3. 화면 개선</a><a class="kisub" href="../index.html#search">4. 검색어 비교</a><a class="kisub" href="../index.html#market">5. 시장과 포지셔닝</a><a class="kisub" href="../index.html#sources">6. 근거와 출처</a></div><div class="kigroup"><strong>02　검색 분석</strong><a  href="../02_관찰원장/주차별/01_자동완성_1차보고서.html">검색관계망 1차 보고서</a><a  href="../04_UI/01_꽁래쉬_검색관계망_지니어스.html">검색관계망 지도</a><a class="kisub" href="../04_UI/01_꽁래쉬_검색관계망_지니어스.html#cluster">↳ 전체 군집 보기</a><a class="kisub" href="../04_UI/01_꽁래쉬_검색관계망_지니어스.html#intent">↳ 검색 의도 5단계</a><a  href="../04_UI/02_꽁래쉬_5대군집_공백_심화보드.html">군집과 공백 V1–V5</a><a  href="03_꽁래쉬_EDA_foundation2.html">EDA분석</a><a aria-current="page" href="04_꽁래쉬_Depth5_주변행동_연관콘텐츠_foundation2.html">검색 경로 5단계</a></div><div class="kigroup"><strong>03　상품·고객 분석</strong><a  href="../02_관찰원장/주차별/daiso.html">다이소몰 상품 비교</a><a  href="07_꽁래쉬_SNS_커뮤니티_별점리뷰_foundation2.html">후기와 공식 SNS</a><a  href="06_꽁래쉬_8관점_디자인진단_foundation2.html">디자인 실물 점검표</a><a href="08_꽁래쉬_디자인전략_심층진단.html">디자인 전략 심층 보고서</a><a  href="../02_관찰원장/주차별/insights.html">첫 구매와 재구매</a></div><div class="kigroup"><strong>04　조사 자료</strong><a  href="../02_관찰원장/주차별/2026-W51.html">주차별 자동완성</a><a  href="../02_관찰원장/주차별/status.html">조사 범위와 출처</a></div><div class="kigroup"><strong>05　별도 열람</strong><a  href="../06_보고/02_꽁래쉬_에버티표준_통합심층리서치_foundation2.html">통합본 별도 열람</a></div></div></details><div class="kinote">세 검색엔진에서 세 문구씩 조사했습니다. 9개 경로 중 다음의 ‘노글루 속눈썹 추천’ 한 경로가 5단계에 도달했습니다. 조사자가 확인한 링크 구조입니다.<a  href="../02_관찰원장/주차별/daiso.html">다이소몰 상품 비교 →</a></div></nav><nav class="desk-nav"><div class="desk-links"><a href="../index.html">← 꽁래쉬 종합 보고서</a> <a href="../04_UI/02_꽁래쉬_5대군집_공백_심화보드.html">5대 시각화</a> <a href="../04_UI/01_꽁래쉬_검색관계망_지니어스.html">전체 관계망</a> <a href="../02_관찰원장/주차별/status.html">원장</a></div></nav><main class="page"><header class="masthead"><h1>꽁래쉬 주변 행동과 연관 콘텐츠</h1><p>공개자료 분석본 · 2026.12.14　<a href="../02_관찰원장/주차별/daiso.html">다이소몰 9종 비교</a> · <a href="https://www.daisomall.co.kr/ds/dsBrand/C212/00178">공식 브랜드관</a><br/>다이소몰 속눈썹 6종의 표시 후기 합계는 12,238건입니다. 5호·2호·6호의 눈매 비교를 우선합니다. 초기 다이소몰 후기 37건 중 중복을 뺀 36건으로 사용 상황을 살폈습니다. 후속 분석에서는 다이소몰 57건과 글로우픽 44건을 비교했습니다.</p></header><hr class="rule"/><section class="sec"><div class="sec-label"><span class="num">00</span><span class="ko">추적 개요 및 정량 탐색 요약</span></div>13일에는 2단계까지 142건, 14일에는 첫 단계 115건을 기록했습니다. 14일 네이버 블로그와 다음 유튜브 노출 주소를 각각 6개 저장했습니다. <a href="../02_관찰원장/주차별/2026-W51_links.csv">실제 링크</a></section><hr class="rule"/><section class="sec"><div class="sec-label"><span class="num">01</span><span class="ko">세 가지 출발어와 단계별 근거</span></div><table class="ds-table mobile phone"><thead><tr><th>출발</th><th>네이버1단계</th><th>2단계</th></tr></thead><tbody><tr><td data-col="출발" data-label="출발">꽁래쉬</td><td data-col="네이버1단계" data-label="네이버1단계">다이소 꽁래쉬</td><td data-col="2단계" data-label="2단계">다이소 꽁래쉬 뷰러</td></tr><tr><td data-col="출발" data-label="출발">꽁래쉬 노글루</td><td data-col="네이버1단계" data-label="네이버1단계">꽁래쉬 노글루 속눈썹</td><td data-col="2단계" data-label="2단계">꽁래쉬 노글루 속눈썹 05 붙이는법</td></tr><tr><td data-col="출발" data-label="출발">노글루 속눈썹 추천</td><td data-col="네이버1단계" data-label="네이버1단계">다이소 노글루 속눈썹 추천</td><td data-col="2단계" data-label="2단계">다이소 노글루 속눈썹 추천 비교</td></tr></tbody></table>위 표는 자동완성 예시입니다. 아래에서는 별도로 세 출발어를 각 검색엔진에 입력하고 결과 화면의 관련 검색 링크를 따라갔습니다.<div class="audit"><strong>9개 경로 중 1개가 5단계까지 이어졌습니다</strong><div class="meter">1단계 도달<i><span style="width:22.222%"></span></i><b>2 / 9</b></div><div class="meter">2단계 도달<i><span style="width:11.111%"></span></i><b>1 / 9</b></div><div class="meter">3단계 도달<i><span style="width:11.111%"></span></i><b>1 / 9</b></div><div class="meter">4단계 도달<i><span style="width:11.111%"></span></i><b>1 / 9</b></div><div class="meter">5단계 도달<i><span style="width:11.111%"></span></i><b>1 / 9</b></div><p>12월 14일 · 네이버, 구글, 다음에서 ‘다이소 꽁래쉬’, ‘꽁래쉬 노글루 붙이는법’, ‘노글루 속눈썹 추천’을 각각 검색했습니다. 출발 검색은 0단계입니다. 7개 화면에서 추적 가능한 관련 링크를 찾지 못했습니다.</p><p>‘노글루 속눈썹 추천’에서 네이버는 ‘코링코 톡톡하라 이지컷 노글루 속눈썹’까지, 다음은 아래처럼 시술과 관리 주제까지 이어졌습니다.</p><ol><li>0단계　<a href="https://search.daum.net/search?w=tot&amp;q=%EB%85%B8%EA%B8%80%EB%A3%A8%20%EC%86%8D%EB%88%88%EC%8D%B9%20%EC%B6%94%EC%B2%9C">노글루 속눈썹 추천</a> · 후속 5개</li><li>1단계　<a href="https://search.daum.net/search?w=tot&amp;q=%EC%86%8D%EB%88%88%EC%8D%B9%20%EC%85%80%ED%94%84&amp;nzq=%EB%85%B8%EA%B8%80%EB%A3%A8%20%EC%86%8D%EB%88%88%EC%8D%B9%20%EC%B6%94%EC%B2%9C&amp;DA=RSJ">속눈썹 셀프</a> · 후속 5개</li><li>2단계　<a href="https://search.daum.net/search?w=tot&amp;q=%EC%86%8D%EB%88%88%EC%8D%B9%20%EC%97%B0%EC%9E%A5&amp;nzq=%EC%86%8D%EB%88%88%EC%8D%B9%20%EC%85%80%ED%94%84&amp;DA=RSJ">속눈썹 연장</a> · 후속 13개</li><li>3단계　<a href="https://search.daum.net/search?w=tot&amp;q=%EC%86%8D%EB%88%88%EC%8D%B9%20%EC%97%B0%EC%9E%A5%20%EA%B0%80%EA%B2%A9&amp;nzq=%EC%86%8D%EB%88%88%EC%8D%B9%20%EC%97%B0%EC%9E%A5&amp;DA=RSJ">속눈썹 연장 가격</a> · 후속 4개</li><li>4단계　<a href="https://search.daum.net/search?w=tot&amp;q=%EC%86%8D%EB%88%88%EC%8D%B9%20%EC%97%B0%EC%9E%A5%20%ED%9B%84%20%EA%B4%80%EB%A6%AC&amp;nzq=%EC%86%8D%EB%88%88%EC%8D%B9%20%EC%97%B0%EC%9E%A5%20%EA%B0%80%EA%B2%A9&amp;DA=RSJ">속눈썹 연장 후 관리</a> · 후속 3개</li><li>5단계　<a href="https://search.daum.net/search?w=tot&amp;q=%EC%86%8D%EB%88%88%EC%8D%B9%20%EC%97%B0%EC%9E%A5%EC%88%A0&amp;nzq=%EC%86%8D%EB%88%88%EC%8D%B9%20%EC%97%B0%EC%9E%A5%20%ED%9B%84%20%EA%B4%80%EB%A6%AC&amp;DA=RSJ">속눈썹 연장술</a> · 후속 3개</li></ol><p>후속 수는 해당 화면에서 확인한 링크 수입니다. 매번 한 갈래만 따라갔으며 5단계에서 추적을 마쳤습니다. 이 비율로 고객 이탈률이나 구매 의도를 추정할 수 없습니다. <a href="../02_관찰원장/주차별/paths.csv">전체 경로 CSV</a></p></div></section><hr class="rule"/><section class="sec"><div class="sec-label"><span class="num">02</span><span class="ko">주변 행동 여섯 가지를 확인할 질문</span></div><ol><li>어떤 호수로 처음 시작했나?</li><li>자연스럽게 보이고 싶은 날은 언제인가?</li><li>더 또렷하게 보이려면 어떤 길이를 고르는가?</li><li>케이스에서 꺼낼 때 손상이 생기는가?</li><li>어떤 도구로 바꿨는가?</li><li>같은 옵션을 어느 판매처에서 다시 찾는가?</li></ol></section><hr class="rule"/><section class="sec"><div class="sec-label"><span class="num">03</span><span class="ko">연관 콘텐츠와 SNS</span></div>5·6호의 공개 카드에는 자연스러움과 강조 효과에 대한 상반된 기대가 함께 나옵니다. 공식 미스트 게시물의 10~11mm 설명에 5호와의 비교 장면을 붙여 실험합니다. <a href="../02_관찰원장/주차별/insights.html">채널별 근거</a></section><hr class="rule"/><section class="sec"><div class="sec-label"><span class="num">04</span><span class="ko">다음 검색과 실제 판매처 대조</span></div>다음에서 유튜브 영상 링크를 확인했습니다. <a href="https://link.inpock.co.kr/kkonglash">공식 판매처 연결</a>은 자사몰·다이소·올리브영을 안내합니다. 선물하기와 광고 소재의 교차 검증은 추가 자료가 필요합니다.</section><hr class="rule"/><section class="sec"><div class="sec-label"><span class="num">05</span><span class="ko">실행 대안과 반론</span></div>가격이 중요하다면 같은 호수 재구매, 모양을 바꾸려는 경우에는 착용 비교가 유용합니다. 사용 경험자에게 두 안내를 무작위로 제시하고 7일간 고유 클릭자 비율과 옵션 혼선 문의율을 함께 확인합니다.</section></main><style>@media(max-width:660px){table.phone,table.phone tbody,table.phone tr{display:block!important;width:100%!important;min-width:0!important}table.phone th,table.phone thead{display:none!important}table.phone td{display:block!important;width:auto!important;white-space:normal!important;text-align:left!important;padding:6px!important;overflow-wrap:anywhere}table.phone td[data-col]:before{content:attr(data-col)!important;display:block;font:12px/1.6 system-ui;color:#555}table.phone tr{border-top:1px solid #999}}</style><nav class="ki kiend" aria-label="페이지 이동"><a  href="03_꽁래쉬_EDA_foundation2.html">← EDA분석</a><a href="#guide-k" onclick="document.querySelector('#guide-k details').open=true">전체 목차 ↑</a><a  href="../02_관찰원장/주차별/daiso.html">다이소몰 상품 비교 →</a></nav></body></html>

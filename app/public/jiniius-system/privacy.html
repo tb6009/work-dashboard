@@ -1,4 +1,241 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>개인정보처리방침 | JINIIUS 지니어스</title><link rel="stylesheet" href="research.css"></head><body class="jr"><div class="wrap"><nav class="menu" aria-label="지니어스 연구 안내"><a href="index.html">JINIIUS</a><a href="about.html">연구 소개</a><a aria-current="page" href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="contact.html">문의</a></nav><main class="paper"><div class="ey">JINIIUS　 /　 Privacy　 /　 2026.12.16</div><h1>개인정보처리방침</h1><p>이 방침은 박진현이 운영하는 지니어스(JINIIUS)의 공개 연구 페이지, 연구 문의 및 연구자용 Google Ads 연동 도구에 적용됩니다. 시행일은 2026년 12월 16일입니다.</p>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>개인정보처리방침 | JINIIUS 지니어스</title><style id="foundation2">/* foundation2.css v0.2 · 2026-12-16 · Claude
+   출처: GPT/템플릿/main.html 의 공통 규칙을 그대로 옮김(v0.1). v0.2에서 표 캡션·모바일 카드 규칙 추가.
+   쓰는 법: 00_매뉴얼/04_보고서_형식과디자인.md 4·5절. 페이지 고유 CSS는 이 파일 뒤에 둔다. */
+:root {
+      --bg-desk: #f0eee9;
+      --bg: #ffffff;
+      --fg: #000000;
+      --mute: #8a8a8a;
+      --mute-25: #bfbfbf;
+      --mute-10: #fafafa;
+      --line: #e6e6e6;
+      --line-soft: #f0f0f0;
+      --accent: #ffd900;
+      --ko: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+      --en: 'DM Sans', 'Pretendard Variable', system-ui, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+* { box-sizing: border-box; font-style: normal !important; }
+
+html, body { margin: 0; padding: 0; background: var(--bg-desk); color: var(--fg); }
+
+body {
+      font-family: var(--ko);
+      font-size: 17.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 24px 80px;
+    }
+
+.desk-nav {
+      max-width: 1120px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+.desk-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+
+.desk-links a {
+      font-family: var(--ko);
+      font-size: 14.5px;
+      color: var(--mute);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+.desk-links a:hover { color: var(--fg); }
+
+.print-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 8px 15px;
+      border: 1px solid var(--fg);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+.print-btn:hover { background: var(--fg); color: var(--bg); }
+
+.page {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+.running-head {
+      padding: 28px 72px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      text-transform: uppercase;
+    }
+
+.rule { height: 1px; background: var(--line); margin: 0 72px; border: 0; }
+
+.sec { padding: 68px 72px; }
+
+.sec-masthead { padding: 84px 72px 68px; }
+
+.sec-label {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+.sec-label .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute); }
+
+.sec-label .en { font-family: var(--en); font-size: 14px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg); }
+
+.sec-label .ko { font-family: var(--ko); font-size: 14.5px; color: var(--mute); }
+
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--mute); text-transform: uppercase; }
+
+.hl {
+      background-image: linear-gradient(transparent 56%, rgba(255, 217, 0, 0.72) 56%, rgba(255, 217, 0, 0.72) 92%, transparent 92%);
+      padding-inline: 0.06em;
+    }
+
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute); margin-bottom: 22px; }
+
+.title-display {
+      margin: 0;
+      font-family: var(--ko);
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--fg);
+    }
+
+.title-en { font-family: var(--en); font-weight: 300; font-size: 21px; letter-spacing: -0.01em; color: var(--mute); margin-top: 10px; }
+
+.lead { font-size: 17.5px; line-height: 1.72; color: var(--fg); max-width: 64ch; margin: 0 0 32px; }
+
+.lead-mute { font-size: 16px; line-height: 1.7; color: var(--mute); max-width: 66ch; margin: 0 0 28px; }
+
+.subhead { font-size: 15.5px; font-weight: 600; letter-spacing: -0.005em; color: var(--fg); margin: 44px 0 16px; }
+
+.note-box {
+      padding: 22px 26px;
+      background: var(--mute-10);
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--fg);
+      max-width: 780px;
+      margin-bottom: 32px;
+    }
+
+table.ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15.5px;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+    }
+
+table.ds-table thead th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      padding: 0 16px 12px 0;
+      border-bottom: 1px solid var(--fg);
+      text-transform: uppercase;
+    }
+
+table.ds-table tbody td {
+      padding: 18px 16px 18px 0;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--fg);
+    }
+
+table.ds-table tbody tr:first-child td { border-top: none; }
+
+table.ds-table tbody tr:hover td { background: var(--mute-10); }
+
+table.ds-table td.num-col { font-family: var(--en); font-weight: 500; text-align: right; padding-right: 20px; white-space: nowrap; }
+
+table.ds-table td.mute { color: var(--mute); font-size: 14.5px; }
+
+/* 표 규칙 v0.2 — 00_매뉴얼/04 5절. 표 폭을 px로 고정하지 않는다.
+   3열 이상 표는 td마다 data-label="열 이름"을 넣는다. 860px 이하에서 행이 카드로 바뀐다. */
+table.ds-table caption { caption-side: top; text-align: left; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--mute); padding-bottom: 10px; }
+@media (max-width: 860px) {
+      table.ds-table, table.ds-table tbody, table.ds-table tr, table.ds-table td { display: block; width: 100%; }
+      table.ds-table thead { display: none; }
+      table.ds-table tbody tr { border-top: 1px solid var(--line); padding: 14px 0; }
+      table.ds-table tbody tr:first-child { border-top: 1px solid var(--fg); }
+      table.ds-table tbody td { border-top: none; padding: 3px 0; }
+      table.ds-table tbody td[data-label]::before { content: attr(data-label); display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--mute); }
+      table.ds-table td.num-col { text-align: left; padding-right: 0; }
+    }
+
+.tag { padding: 6px 13px; border: 1px solid var(--fg); font-size: 14px; color: var(--fg); background: var(--bg); }
+
+.colophon {
+      padding: 36px 72px 44px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+    }
+
+code { font-family: var(--mono); font-size: 13px; background: var(--mute-10); padding: 1px 5px; border: 1px solid var(--line); }
+
+/* 글자 크기 단계 — 새 페이지는 이 9단계만 쓴다 */
+:root {
+  --fs-cap: 11.5px;   /* 머리말·표 머리·캡션 */
+  --fs-small: 13px;   /* 범례·코드 */
+  --fs-meta: 14.5px;  /* 보조 설명·링크 */
+  --fs-body: 15.5px;  /* 표·상자 본문 */
+  --fs-text: 17.5px;  /* 본문 */
+  --fs-lead: 21px;    /* 핵심 문장 */
+  --fs-h2: 28px;      /* 장 제목 */
+  --fs-num: 36px;     /* 지표 숫자·모바일 표제 */
+  --fs-h1: 56px;      /* 표제 */
+  --w-page: 1120px;   /* 문서형 페이지 폭 */
+  --w-wide: 1140px;   /* 보드·관계망 폭 */
+}
+
+@media (max-width: 860px) { .strat-two { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 860px) {
+      body { padding: 12px 12px 48px; }
+      .running-head, .sec, .sec-masthead, .colophon { padding-left: 24px; padding-right: 24px; }
+      .rule { margin: 0 24px; }
+      .title-display { font-size: 36px; }
+      .masthead-grid, .metric-strip, .timeline, .case-item { grid-template-columns: 1fr; gap: 24px; }
+      .meta-col { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 20px; }
+    }
+@media print {
+      body { background: #fff; padding: 0; }
+      .desk-nav { display: none; }
+      .page { border: none; max-width: 100%; }
+      .sec { padding: 40px 28px; page-break-inside: avoid; }
+    }
+</style><link rel="stylesheet" href="research.css"></head><body class="jr"><div class="wrap"><nav class="menu" aria-label="지니어스 연구 안내"><a href="index.html">JINIIUS</a><a href="about.html">연구 소개</a><a aria-current="page" href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="contact.html">문의</a></nav><main class="paper"><div class="ey">JINIIUS　 /　 Privacy　 /　 2026.12.16</div><h1>개인정보처리방침</h1><p>이 방침은 박진현이 운영하는 지니어스(JINIIUS)의 공개 연구 페이지, 연구 문의 및 연구자용 Google Ads 연동 도구에 적용됩니다. 시행일은 2026년 12월 16일입니다.</p>
 <h2>공개 페이지와 연구 문의</h2><p>공개 연구 자료는 회원가입 없이 읽을 수 있습니다. 접속 시 웹 호스팅 제공자 Vercel이 서비스 제공과 보안 목적으로 IP 주소, 접속 시각, 요청 주소, 브라우저 정보 등을 처리할 수 있습니다. 자세한 내용은 <a href="https://vercel.com/legal/privacy-policy">Vercel 개인정보처리방침</a>에서 확인할 수 있습니다.</p>
 <p>이메일로 문의하면 발신자 주소, 표시 이름, 문의 내용과 직접 보내신 첨부파일을 답변과 후속 협의에 사용합니다. Google의 Gmail로 수신하며, 문의 처리가 끝나면 불필요한 사본과 메일을 삭제합니다. 별도 연구 계약이 필요한 자료는 제공 목적과 보관 기간을 먼저 협의합니다.</p>
 <h2>Google 사용자 데이터의 범위와 목적</h2><p>Google Ads 연동은 연구자용으로 준비 중입니다. 연동 시 승인한 연구자의 계정 접근 권한과 광고 계정 식별자를 확인하고, 조사 대상 키워드와 지역·언어 조건을 Google Ads에 전송해 월별 검색량 추정치, 광고 경쟁도 등 집계 정보를 조회합니다. 개별 검색자의 신원이나 검색 이력을 요청하지 않습니다.</p>

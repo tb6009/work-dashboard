@@ -26,9 +26,9 @@ import type { ProjectContribution, ProjectType } from '@/types/dashboard';
 
 function ResearchIntro() {
   return (
-    <aside aria-label="지니어스 연구 소개" style={{ marginBottom: 32, padding: '18px 22px', background: '#174e38', color: '#fff', lineHeight: 1.7, wordBreak: 'keep-all' }}>
-      <a href="/jiniius-system/index.html" style={{ color: '#dbf387', fontWeight: 700 }}>JINIIUS　지역 중소기업을 위한 온라인 동향 연구 ↗</a>
-      <p style={{ margin: '6px 0', fontSize: 15 }}>디자인대학 박진현 교수는 검색어와 소비자 반응을 연구해 지역 기업의 제품 디자인과 마케팅 개선을 돕습니다.</p>
+    <aside aria-label="지니어스 연구 소개" style={{ marginBottom: 32, padding: '18px 22px', background: '#fff', color: '#000', borderBlock: '1px solid #000', lineHeight: 1.7, wordBreak: 'keep-all' }}>
+      <a href="/jiniius-system/index.html" style={{ color: '#000', fontWeight: 700, fontSize: 21, boxShadow: 'inset 0 -0.36em #ffd900' }}>JINIIUS　지역 중소기업을 위한 온라인 동향 연구 ↗</a>
+      <p style={{ margin: '8px 0', fontSize: 15.5 }}>디자인대학 박진현 교수는 검색어와 소비자 반응을 연구해 지역 기업의 제품 디자인과 마케팅 개선을 돕습니다.</p>
       <div style={{ display: 'flex', gap: '6px 20px', flexWrap: 'wrap', fontSize: 14, textDecoration: 'underline' }}>
         <a href="/jiniius-system/about.html">연구 소개</a>
         <a href="/jiniius-system/privacy.html">개인정보처리방침</a>

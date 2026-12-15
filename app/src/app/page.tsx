@@ -24,6 +24,21 @@ import { aggregateWeek } from '@/lib/tokens';
 import type { ProjectContribution, ProjectType } from '@/types/dashboard';
 
 
+function ResearchIntro() {
+  return (
+    <aside aria-label="지니어스 연구 소개" style={{ marginBottom: 32, padding: '18px 22px', background: '#174e38', color: '#fff', lineHeight: 1.7, wordBreak: 'keep-all' }}>
+      <a href="/jiniius-system/index.html" style={{ color: '#dbf387', fontWeight: 700 }}>JINIIUS　지역 중소기업을 위한 온라인 동향 연구 ↗</a>
+      <p style={{ margin: '6px 0', fontSize: 15 }}>디자인대학 박진현 교수는 검색어와 소비자 반응을 연구해 지역 기업의 제품 디자인과 마케팅 개선을 돕습니다.</p>
+      <div style={{ display: 'flex', gap: '6px 20px', flexWrap: 'wrap', fontSize: 14, textDecoration: 'underline' }}>
+        <a href="/jiniius-system/about.html">연구 소개</a>
+        <a href="/jiniius-system/privacy.html">개인정보처리방침</a>
+        <a href="/jiniius-system/terms.html">이용약관</a>
+        <a href="/jiniius-system/contact.html">문의</a>
+      </div>
+    </aside>
+  );
+}
+
 export default async function Home() {
   const currentWeekId = await getCurrentWeekId();
   const week = await loadWeek(currentWeekId);
@@ -36,6 +51,7 @@ export default async function Home() {
   if (!week) {
     return (
       <PageShell active="current">
+      <ResearchIntro />
         <EmptyState weekId={currentWeekId} />
       </PageShell>
     );
@@ -100,6 +116,7 @@ export default async function Home() {
 
   return (
     <PageShell active="current">
+      <ResearchIntro />
       {/* HERO */}
       <section style={{ marginBottom: 'var(--sp-12)' }}>
         <div

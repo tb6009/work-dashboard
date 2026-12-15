@@ -57,11 +57,11 @@ export default function Topbar({
               fontSize: 'var(--text-xs)', fontWeight: 700,
             }}
           >
-            朴
+            {active === 'current' ? 'J' : '朴'}
           </div>
           <div style={{ lineHeight: 1.2 }}>
             <div style={{ fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--black)' }}>
-              박진현 Work Dashboard
+              {active === 'current' ? 'JINIIUS' : '박진현'} Work Dashboard
             </div>
             <div
               style={{

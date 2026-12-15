@@ -28,9 +28,9 @@ function ResearchIntro() {
   return (
     <aside aria-label="지니어스 연구 소개" style={{ marginBottom: 32, padding: '18px 22px', background: '#fff', color: '#000', borderBlock: '1px solid #000', lineHeight: 1.7, wordBreak: 'keep-all' }}>
       <a href="/jiniius-system/index.html" style={{ color: '#000', fontWeight: 700, fontSize: 21, boxShadow: 'inset 0 -0.36em #ffd900' }}>JINIIUS　웹 데이터를 기업의 실행으로 연결하는 디자인 연구 ↗</a>
-      <p style={{ margin: '8px 0', fontSize: 15.5 }}>검색어와 후기를 기업의 제품 설명과 대조해 지역 중소기업이 디자인과 마케팅에서 무엇을 먼저 바꾸고 어떻게 효과를 확인할지 연구합니다.</p>
+      <p style={{ margin: '8px 0', fontSize: 15.5 }}>검색어와 후기에서 사용자가 해결하려는 문제(인텐트)를 추적합니다. 탐색적 데이터 분석(EDA)으로 반복되는 질문과 변화를 찾아 지역 중소기업이 디자인과 마케팅에서 먼저 바꿀 일을 제안합니다.</p>
       <div style={{ display: 'flex', gap: '6px 20px', flexWrap: 'wrap', fontSize: 14, textDecoration: 'underline' }}>
-        <a href="/jiniius-system/about.html">연구 소개</a>
+        <a href="/jiniius-system/about.html">연구 소개 · 분석 방법</a>
         <a href="/jiniius-system/privacy.html">개인정보처리방침</a>
         <a href="/jiniius-system/terms.html">이용약관</a>
         <a href="/jiniius-system/contact.html">문의</a>

@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기람테크 디자인 파운데이션 1.1 · 사업부 분리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"><style>
+:root{--paper:#F6F5F7;--ink:#242236;--mute:#6B6780;--line:#D6D2DE;--blue:#36318E}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/25px Pretendard,'Apple SD Gothic Neo',sans-serif;font-style:normal}
+a{color:var(--blue)}header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(246,245,247,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header nav{display:flex;gap:18px;font-size:13px}header nav a{color:var(--ink);text-decoration:none}header b{color:var(--blue)}
+small{font:600 12px/16px Pretendard,sans-serif;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+main{max-width:1280px;margin:0 auto;padding:0 5vw}.hero{padding:80px 0 48px;display:grid;grid-template-columns:8fr 4fr;gap:40px;align-items:end}
+h1{font:600 clamp(32px,4vw,46px)/1.18 Pretendard,sans-serif;letter-spacing:-.035em;margin:10px 0 18px}h2{font:600 28px/35px Pretendard,sans-serif;letter-spacing:-.035em;margin:6px 0 14px}
+h3{font:600 20px/25px Pretendard,sans-serif;margin:18px 0 8px}h4{font:600 20px/26px Pretendard,sans-serif;margin:4px 0 8px}
+section.rule{border-top:1px solid var(--line);padding:56px 0}.two{display:grid;grid-template-columns:8fr 4fr;gap:40px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.box{background:#fff;border:1px solid var(--line);border-radius:4px;padding:20px}.fine{font-size:13px;line-height:19px;color:var(--mute)}
+.code{font:12px/16px ui-monospace,Menlo,monospace;color:var(--mute)}.tag{display:inline-block;font:600 11px/16px Pretendard;padding:1px 8px;border-radius:10px;margin-left:6px;vertical-align:2px}
+.ok{background:#E3EFE6;color:#1F5130}.pr{background:#EEEAF6;color:#3A3548}.un{background:#F6E9DE;color:#7A3D12}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mute);font-size:12px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.layer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.layer .co{grid-column:1/4;background:#3A3548;color:#fff;border-radius:4px;padding:18px 20px}
+.layer .dv{border-radius:4px;padding:18px 20px;border:1px solid var(--line);background:#fff}
+.scale{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;margin:14px 0}.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sw{border-radius:4px;padding:14px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}.sw b{font-size:12px;font-weight:600}.sw span{font:12px ui-monospace,Menlo,monospace}
+.gr i{display:inline-block;width:18px;height:10px;margin-right:2px;vertical-align:-1px}
+.opt{margin:28px 0}.ohead p{margin:0 0 6px}.dcards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.dcard{position:relative;border:1px solid #E2E0E6;border-radius:4px;padding:24px 18px 16px}.dcard>i{position:absolute;left:0;right:0;top:0;height:5px}
+.dcard p{font-size:14px;line-height:20px;margin:0 0 10px}.chips{display:flex;gap:6px;margin-bottom:12px}.chips span{width:40px;height:22px;border-radius:2px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.btn{color:#fff;border-radius:18px;padding:6px 14px;font-weight:600;font-size:13px}
+.type .row{display:grid;grid-template-columns:1fr 220px;align-items:baseline;border-bottom:1px solid var(--line);padding:12px 0}
+.grid12{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;height:120px;margin:12px 0}.grid12 i{background:#E7E4EC}.grid12 .img{grid-column:1/9;background:#C9C3D6}.grid12 .txt{grid-column:9/13;background:#DDD8E6}
+.legend{display:flex;gap:28px;flex-wrap:wrap;align-items:center;margin:10px 0}.legend svg{vertical-align:middle}
+.do{border-left:3px solid #2E6B45;padding-left:14px}.dont{border-left:3px solid #B54708;padding-left:14px}
+ol.tests li{margin-bottom:10px}
+@media(max-width:900px){.hero,.two{grid-template-columns:1fr}.three,.dcards,.cells{grid-template-columns:1fr 1fr}.scale{grid-template-columns:1fr}.layer{grid-template-columns:1fr}.layer .co{grid-column:auto}}
+</style></head><body>
+<header><b>KIRAMTech</b><nav><a href="#s1">원칙</a><a href="#s2">구조</a><a href="#s3">색</a><a href="#s4">글자</a><a href="#s5">격자</a><a href="#s6">사진</a><a href="#s7">도해</a><a href="#s8">문장</a><a href="#s9">요소</a><a href="#s10">시험</a></nav><small>DESIGN FOUNDATION / 1.1</small></header>
+<main>
+<section class="hero"><div><small>DESIGN FOUNDATION · DIVISION SPLIT</small><h1>이름은 하나로,<br>얼굴은 사업마다.</h1>
+<p>기람테크의 로고·글자·격자는 세 사업부가 함께 씁니다. 색·사진·도해·문장은 사업마다 따로 정합니다. 이 문서는 그 경계를 값과 규칙으로 정합니다.</p></div>
+<div class="box"><p class="fine">대상: 디자이너, 협력사, 시안 제작 AI<br>근거: 12/11 회의 합의, 사업부 분리 웹디자인 연구보고서 v1.0<br>이어받음: 파운데이션 v0.16 (글자·기호), v1.0<br>상태 표기: <span class="tag ok">승인</span> 확정 <span class="tag pr">제안</span> 시안에서 시험 <span class="tag un">미확인</span> 원본 확인 전</p></div></section>
+
+<section class="rule" id="s1"><small>01 · PRINCIPLES</small><h2>세 가지 원칙</h2><div class="three">
+<div class="box"><h3>같이 쓰는 것과 나누는 것</h3><p>로고·글자·격자·기호는 회사 층에서 한 번 정합니다. 색·사진·도해 주제·사업 용어는 사업부 층에서 정합니다.</p></div>
+<div class="box"><h3>색을 빼도 구별</h3><p>흑백으로 바꿔도 세 사업이 구별되어야 합니다. 사업 색은 모두 어두워 흑백에서 비슷한 회색이 되므로, 구별은 사진과 도해가 맡습니다.</p></div>
+<div class="box"><h3>장면마다 주인공 하나</h3><p>첫 장면에는 사람 한 명과 기람 장치 하나를 둡니다. 도해에서는 주인공 장치와 신호 경로에만 색을 씁니다.</p></div></div></section>
+
+<section class="rule" id="s2"><small>02 · STRUCTURE</small><h2>회사 층과 사업부 층</h2><div class="layer">
+<div class="co"><small style="color:#CFCBDA">회사 층 · 공통 사양</small><h4 style="color:#fff">로고 · Pretendard · 12단 격자 · 본문색 · 도해 기호 · 사진 공통 원칙 · 문장 규칙</h4></div>
+<div class="dv" style="border-top:4px solid #3F3088"><small>POSITIONING</small><h4>위치기술</h4><p class="fine">사업 색 · 사진의 빛·거리·재질 · 도해 주제 · 사업 용어</p></div><div class="dv" style="border-top:4px solid #984758"><small>HEALTH & SAFETY</small><h4>보건안전</h4><p class="fine">사업 색 · 사진의 빛·거리·재질 · 도해 주제 · 사업 용어</p></div><div class="dv" style="border-top:4px solid #32608E"><small>ENERGY ICT</small><h4>에너지 ICT</h4><p class="fine">사업 색 · 사진의 빛·거리·재질 · 도해 주제 · 사업 용어</p></div></div>
+<p class="fine">사업부 페이지 머리에는 「KIRAMTech │ 사업명」을 둡니다. 회사 퍼플은 머리·바닥 영역과 회사 메인에만 쓰고, 사업부 페이지의 넓은 면에는 쓰지 않습니다. 회사 메인이 위치기술 페이지처럼 보이지 않게 하기 위해서입니다. <span class="tag pr">제안</span></p></section>
+
+<section class="rule" id="s3"><small>03 · COLOR</small><h2>색 · 몸과 금속</h2>
+<div class="two"><p>보건안전은 rPPG가 읽는 피부 아래 혈색에서, 에너지 ICT는 컨테이너·통신랙의 판금에서 왔습니다. 회사와 위치기술은 먹보라를 유지합니다. 사람은 따뜻한 색, 설비는 차가운 색으로 나뉩니다.</p><p class="fine">상태 <span class="tag pr">제안</span> · 두 안(A 기존, B 선명) 중 하나를 고릅니다.</p></div>
+<h3>3.1 채도 4단계</h3><p class="fine">색상각은 고정하고 채도만 바꿨습니다. 1단계가 가장 선명하고 4단계가 기존 값입니다. 모든 단계는 흰 글자 대비 4.8:1 이상이 되도록 명도를 조정했습니다.</p>
+<div class="scale"><div class="sl"><small>회사 층</small><h4>기람테크</h4><p class="fine">흑백 <span class="gr"><i style="background:#2C2C2C"></i><i style="background:#2F2F2F"></i><i style="background:#333333"></i><i style="background:#3A3A3A"></i></span></p></div><div class="cells"><div class="sw" style="background:#2C1865;color:#FFFFFF"><b>1단계 · S 0.62</b><span>#2C1865</span></div><div class="sw" style="background:#30205D;color:#FFFFFF"><b>2단계 · S 0.48</b><span>#30205D</span></div><div class="sw" style="background:#342855;color:#FFFFFF"><b>3단계 · S 0.36</b><span>#342855</span></div><div class="sw" style="background:#3A3548;color:#FFFFFF"><b>4단계 · S 0.15</b><span>#3A3548</span></div></div></div><div class="scale"><div class="sl"><small>POSITIONING</small><h4>위치기술</h4><p class="fine">흑백 <span class="gr"><i style="background:#3C3C3C"></i><i style="background:#414141"></i><i style="background:#474747"></i><i style="background:#4E4E4E"></i></span></p></div><div class="cells"><div class="sw" style="background:#372395;color:#FFFFFF"><b>1단계 · S 0.62</b><span>#372395</span></div><div class="sw" style="background:#3F3088;color:#FFFFFF"><b>2단계 · S 0.48</b><span>#3F3088</span></div><div class="sw" style="background:#463B7D;color:#FFFFFF"><b>3단계 · S 0.36</b><span>#463B7D</span></div><div class="sw" style="background:#4F4870;color:#FFFFFF"><b>4단계 · S 0.22</b><span>#4F4870</span></div></div></div><div class="scale"><div class="sl"><small>HEALTH & SAFETY</small><h4>보건안전</h4><p class="fine">흑백 <span class="gr"><i style="background:#616161"></i><i style="background:#606060"></i><i style="background:#616161"></i><i style="background:#646464"></i></span></p></div><div class="cells"><div class="sw" style="background:#B52A47;color:#FFFFFF"><b>1단계 · S 0.62</b><span>#B52A47</span></div><div class="sw" style="background:#A53A50;color:#FFFFFF"><b>2단계 · S 0.48</b><span>#A53A50</span></div><div class="sw" style="background:#984758;color:#FFFFFF"><b>3단계 · S 0.36</b><span>#984758</span></div><div class="sw" style="background:#8A5560;color:#FFFFFF"><b>4단계 · S 0.24</b><span>#8A5560</span></div></div></div><div class="scale"><div class="sl"><small>ENERGY ICT</small><h4>에너지 ICT</h4><p class="fine">흑백 <span class="gr"><i style="background:#5E5E5E"></i><i style="background:#5D5D5D"></i><i style="background:#5D5D5D"></i><i style="background:#5E5E5E"></i></span></p></div><div class="cells"><div class="sw" style="background:#24609C;color:#FFFFFF"><b>1단계 · S 0.62</b><span>#24609C</span></div><div class="sw" style="background:#32608E;color:#FFFFFF"><b>2단계 · S 0.48</b><span>#32608E</span></div><div class="sw" style="background:#3D6083;color:#FFFFFF"><b>3단계 · S 0.36</b><span>#3D6083</span></div><div class="sw" style="background:#44607C;color:#FFFFFF"><b>4단계 · S 0.29</b><span>#44607C</span></div></div></div>
+<p class="fine">보건안전 1·2단계는 경고·의료의 빨강에 가까워 선명안에서 제외했습니다.</p>
+<h3>3.2 두 안 비교</h3><div class="opt"><div class="ohead"><small>OPTION A</small><h3>기존안 · 차분</h3><p>색상 컨셉 01의 원래 값입니다. 채도 0.15–0.29.</p></div><div class="dcards"><div class="dcard" style="background:#F5F5F7"><i style="background:#3A3548"></i><small>회사 층</small><h4 style="color:#3A3548">기람테크</h4>
+<p>현장의 정보를 담당자에게 전달합니다.</p><div class="chips"><span style="background:#E4E2E9"></span><span style="background:#C8C4D4"></span><span style="background:#3A3548"></span></div>
+<div class="btns"><b class="btn" style="background:#3A3548">도입 문의</b><b class="btn" style="background:#332F3F">올림</b><b class="btn" style="background:#2C2837">누름</b></div><p class="code">#3A3548 / #F5F5F7</p></div><div class="dcard" style="background:#F5F4F8"><i style="background:#4F4870"></i><small>POSITIONING</small><h4 style="color:#4F4870">위치기술</h4>
+<p>현장의 정보를 담당자에게 전달합니다.</p><div class="chips"><span style="background:#E2E0EB"></span><span style="background:#C5C1D7"></span><span style="background:#4F4870"></span></div>
+<div class="btns"><b class="btn" style="background:#4F4870">도입 문의</b><b class="btn" style="background:#463F63">올림</b><b class="btn" style="background:#3C3755">누름</b></div><p class="code">#4F4870 / #F5F4F8</p></div><div class="dcard" style="background:#F8F4F5"><i style="background:#8A5560"></i><small>HEALTH & SAFETY</small><h4 style="color:#8A5560">보건안전</h4>
+<p>현장의 정보를 담당자에게 전달합니다.</p><div class="chips"><span style="background:#ECDFE2"></span><span style="background:#D8C0C5"></span><span style="background:#8A5560"></span></div>
+<div class="btns"><b class="btn" style="background:#8A5560">도입 문의</b><b class="btn" style="background:#794B54">올림</b><b class="btn" style="background:#694149">누름</b></div><p class="code">#8A5560 / #F8F4F5</p></div><div class="dcard" style="background:#F3F6F9"><i style="background:#44607C"></i><small>ENERGY ICT</small><h4 style="color:#44607C">에너지 ICT</h4>
+<p>현장의 정보를 담당자에게 전달합니다.</p><div class="chips"><span style="background:#DEE6ED"></span><span style="background:#BDCCDB"></span><span style="background:#44607C"></span></div>
+<div class="btns"><b class="btn" style="background:#44607C">도입 문의</b><b class="btn" style="background:#3C546D">올림</b><b class="btn" style="background:#34495E">누름</b></div><p class="code">#44607C / #F3F6F9</p></div></div></div><div class="opt"><div class="ohead"><small>OPTION B</small><h3>선명안 · 맑게</h3><p>회사·위치기술·에너지 ICT는 2단계(채도 0.48), 보건안전은 3단계(0.36). 보건안전 1·2단계는 경고·의료의 빨강과 가까워 쓰지 않습니다.</p></div><div class="dcards"><div class="dcard" style="background:#F5F3F9"><i style="background:#30205D"></i><small>회사 층</small><h4 style="color:#30205D">기람테크</h4>
+<p>현장의 정보를 담당자에게 전달합니다.</p><div class="chips"><span style="background:#E2DEED"></span><span style="background:#C5BDDB"></span><span style="background:#30205D"></span></div>
+<div class="btns"><b class="btn" style="background:#30205D">도입 문의</b><b class="btn" style="background:#2A1C52">올림</b><b class="btn" style="background:#241847">누름</b></div><p class="code">#30205D / #F5F3F9</p></div><div class="dcard" style="background:#F4F3F9"><i style="background:#3F3088"></i><small>POSITIONING</small><h4 style="color:#3F3088">위치기술</h4>
+<p>현장의 정보를 담당자에게 전달합니다.</p><div class="chips"><span style="background:#E0DEED"></span><span style="background:#C2BDDB"></span><span style="background:#3F3088"></span></div>
+<div class="btns"><b class="btn" style="background:#3F3088">도입 문의</b><b class="btn" style="background:#372A78">올림</b><b class="btn" style="background:#302467">누름</b></div><p class="code">#3F3088 / #F4F3F9</p></div><div class="dcard" style="background:#F9F3F5"><i style="background:#984758"></i><small>HEALTH & SAFETY</small><h4 style="color:#984758">보건안전</h4>
+<p>현장의 정보를 담당자에게 전달합니다.</p><div class="chips"><span style="background:#EDDEE1"></span><span style="background:#DBBDC3"></span><span style="background:#984758"></span></div>
+<div class="btns"><b class="btn" style="background:#984758">도입 문의</b><b class="btn" style="background:#863E4D">올림</b><b class="btn" style="background:#743643">누름</b></div><p class="code">#984758 / #F9F3F5</p></div><div class="dcard" style="background:#F3F6F9"><i style="background:#32608E"></i><small>ENERGY ICT</small><h4 style="color:#32608E">에너지 ICT</h4>
+<p>현장의 정보를 담당자에게 전달합니다.</p><div class="chips"><span style="background:#DEE6ED"></span><span style="background:#BDCCDB"></span><span style="background:#32608E"></span></div>
+<div class="btns"><b class="btn" style="background:#32608E">도입 문의</b><b class="btn" style="background:#2C547D">올림</b><b class="btn" style="background:#26496C">누름</b></div><p class="code">#32608E / #F3F6F9</p></div></div></div>
+<h3>3.3 색 역할</h3><table><tr><th>역할</th><th>쓰는 곳</th><th>규칙</th></tr>
+<tr><td>주색 main</td><td>사업명, 절 제목, 버튼, 도해 주인공</td><td>글자에 써도 됨 (4.5:1 이상)</td></tr>
+<tr><td>올림 hover · 누름 pressed</td><td>버튼·링크 상태</td><td>주색 명도 88% · 76%. 흰 글자 유지</td></tr>
+<tr><td>보조 sub · 옅은 tint</td><td>면, 표 머리, 도해 보조 면</td><td>글자와 얇은 선 금지</td></tr>
+<tr><td>바탕 bg</td><td>사업부 섹션 바탕</td><td>사진 위에 덮지 않음</td></tr>
+<tr><td>본문 #242236</td><td>모든 본문</td><td>공통 <span class="tag ok">승인</span></td></tr>
+<tr><td>경고 #B54708</td><td>실제 위험 표시</td><td>장식 금지. 사업 색으로 쓰지 않음 <span class="tag pr">제안</span></td></tr></table>
+<h3>3.4 대비 검사</h3><p class="fine">WCAG 2.x 상대 휘도 공식. 기준 4.5:1. 보조/바탕은 면 구분용 참고값입니다. 불통과 0건.</p>
+<table><tr><th>안</th><th>영역</th><th>주색</th><th>주색/바탕</th><th>흰 글자/주색</th><th>흰/올림</th><th>흰/누름</th><th>본문/바탕</th><th>보조/바탕</th></tr><tr><td>A</td><td>기람테크</td><td><span class="dot" style="background:#3A3548"></span>#3A3548</td><td>10.82</td><td>11.78</td><td>12.97</td><td>14.33</td><td>14.21</td><td>1.57</td></tr><tr><td>A</td><td>위치기술</td><td><span class="dot" style="background:#4F4870"></span>#4F4870</td><td>7.69</td><td>8.42</td><td>9.76</td><td>11.23</td><td>14.13</td><td>1.60</td></tr><tr><td>A</td><td>보건안전</td><td><span class="dot" style="background:#8A5560"></span>#8A5560</td><td>5.42</td><td>5.92</td><td>7.12</td><td>8.56</td><td>14.18</td><td>1.57</td></tr><tr><td>A</td><td>에너지 ICT</td><td><span class="dot" style="background:#44607C"></span>#44607C</td><td>6.03</td><td>6.54</td><td>7.83</td><td>9.29</td><td>14.27</td><td>1.51</td></tr><tr><td>B</td><td>기람테크</td><td><span class="dot" style="background:#30205D"></span>#30205D</td><td>12.80</td><td>14.09</td><td>15.15</td><td>16.20</td><td>14.05</td><td>1.63</td></tr><tr><td>B</td><td>위치기술</td><td><span class="dot" style="background:#3F3088"></span>#3F3088</td><td>9.57</td><td>10.55</td><td>11.90</td><td>13.34</td><td>14.03</td><td>1.64</td></tr><tr><td>B</td><td>보건안전</td><td><span class="dot" style="background:#984758"></span>#984758</td><td>5.68</td><td>6.22</td><td>7.47</td><td>8.93</td><td>14.12</td><td>1.59</td></tr><tr><td>B</td><td>에너지 ICT</td><td><span class="dot" style="background:#32608E"></span>#32608E</td><td>6.05</td><td>6.56</td><td>7.86</td><td>9.33</td><td>14.27</td><td>1.51</td></tr></table>
+<div class="two" style="margin-top:24px"><div class="do"><h3>이렇게 씁니다</h3><p>사업 색은 화면 면적의 10% 안에서 제목·선·버튼에 씁니다. 사진은 원래 색으로 둡니다.</p></div><div class="dont"><h3>이렇게 쓰지 않습니다</h3><p>사진 전체에 사업 색을 덮지 않습니다. 보조색으로 글자를 쓰지 않습니다. 세 사업 색을 한 요소에 섞지 않습니다.</p></div></div></section>
+
+<section class="rule type" id="s4"><small>04 · TYPOGRAPHY</small><h2>글자</h2><p>Pretendard 직립체만 씁니다. 영문 장치명은 본문 글자에 붙이고, 규격·버전은 고정폭 글자로 씁니다. 이탤릭은 쓰지 않습니다. <span class="tag ok">승인</span></p>
+<div class="row"><span style="font:600 40px/48px Pretendard;letter-spacing:-.035em">지하에서도 위치를</span><span class="code">첫 화면 제목 32–46 · 600 · −0.035em</span></div>
+<div class="row"><span style="font:600 28px/35px Pretendard;letter-spacing:-.035em">고정형 GG의 신호 경로</span><span class="code">절 제목 28/35 · 600</span></div>
+<div class="row"><span style="font:600 20px/25px Pretendard">천장 안테나</span><span class="code">소제목 20/25 · 600</span></div>
+<div class="row"><span>안테나가 주변 단말에 신호를 보냅니다.</span><span class="code">본문 16/25 · 400</span></div>
+<div class="row"><span style="font-size:14px;line-height:20px">고정형 GG · 설치 위치</span><span class="code">캡션 14/20 · 400</span></div>
+<p class="fine">모바일 본문 16px 이상. 캡션은 이미지 왼쪽 끝에 맞춥니다.</p></section>
+
+<section class="rule" id="s5"><small>05 · GRID</small><h2>격자와 간격</h2><div class="grid12"><i class="img"></i><i class="txt"></i></div>
+<table><tr><th>항목</th><th>값</th><th>상태</th></tr><tr><td>기준 폭</td><td>390 · 768 · 1440</td><td><span class="tag pr">제안</span></td></tr><tr><td>격자</td><td>12단. 이미지 8단 + 설명 4단 기본</td><td><span class="tag pr">제안</span></td></tr>
+<tr><td>간격</td><td>8의 배수: 8 · 16 · 24 · 32 · 48 · 64 · 96</td><td><span class="tag pr">제안</span></td></tr><tr><td>모바일 순서</td><td>이미지 → 캡션 → 본문 → 버튼</td><td><span class="tag pr">제안</span></td></tr>
+<tr><td>접힘(+)</td><td>사업부 섹션마다 2개 이하</td><td><span class="tag pr">제안</span></td></tr><tr><td>넓은 단면</td><td>모바일에서는 전경 1장 + 같은 위치 확대 1장으로 나눔</td><td><span class="tag pr">제안</span></td></tr></table>
+<p class="fine">v1.0에서 「승인」으로 표시한 값은 이전 문서의 값이었습니다. 확정 전이므로 「제안」으로 고쳤습니다.</p></section>
+
+<section class="rule" id="s6"><small>06 · PHOTOGRAPHY</small><h2>사진</h2><div class="three">
+<div class="box"><h3>공통 원칙</h3><p>실제 장비 사진을 먼저 씁니다. 생성 이미지에는 「적용 예시」를 표기합니다. 실제 건물·랜드마크·타사 로고가 보이는 생성 이미지는 쓰지 않습니다. 사람과 장치가 한 장면에 함께 나오고 발끝과 장치 전체가 잘리지 않습니다.</p></div>
+<div class="box" style="grid-column:2/4"><table><tr><th>사업</th><th>빛</th><th>거리</th><th>재질</th><th>첫 장면의 주인공</th></tr>
+<tr><td>위치기술</td><td>방향광. 장비의 모서리와 단면을 드러냄</td><td>장비 근접·접사. 단말 화면이 읽히는 거리</td><td>가공 금속, 회로 기판, 광케이블</td><td>지하 대합실에서 단말을 보는 사람 1명 + 천장 안테나</td></tr><tr><td>보건안전</td><td>확산광. 얼굴과 피부에 강한 그림자 없음</td><td>눈높이 중거리. 사람 상반신과 기기 전체</td><td>작업복 직물, 무광 플라스틱 기기</td><td>키오스크 앞에서 측정하는 근로자 1명 + 키오스크</td></tr><tr><td>에너지 ICT</td><td>맑은 주광. 그림자 방향이 분명함</td><td>수평 원경 + 접속부 근접 2컷</td><td>흰 판금, 케이블 트레이, 통신랙</td><td>BESS 컨테이너 1동 + 점검하는 담당자 1명 (관제석은 다음 장면)</td></tr></table></div></div></section>
+
+<section class="rule" id="s7"><small>07 · DIAGRAM</small><h2>도해</h2><div class="legend">
+<span><svg width="60" height="10"><line x1="0" y1="5" x2="60" y2="5" stroke="#3A3548" stroke-width="2"/></svg> 유선 전달</span>
+<span><svg width="60" height="10"><line x1="0" y1="5" x2="60" y2="5" stroke="#3A3548" stroke-width="2" stroke-dasharray="5 4"/></svg> 무선 전달</span>
+<span><svg width="40" height="20"><rect width="40" height="20" fill="#3A3548" opacity=".15"/></svg> 감지·탐색 범위</span>
+<span><svg width="22" height="22"><circle cx="11" cy="11" r="10" fill="#fff" stroke="#3A3548"/><text x="11" y="15" font-size="11" text-anchor="middle" fill="#3A3548">1</text></svg> 부품 번호 (범례와 같은 번호)</span>
+<span><svg width="60" height="10"><line x1="0" y1="5" x2="60" y2="5" stroke="#3A3548" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/></svg> 제안 범위 (미구축)</span></div>
+<div class="two"><ol><li>주인공 장치와 신호 경로만 사업 주색을 씁니다. 나머지는 회색 선입니다.</li><li>처음 나오는 부품은 이름부터 보입니다.</li><li>복잡하면 전체도 1장과 확대도 1장으로 나눕니다.</li><li>직접 구축한 범위와 제안 범위는 선 종류로 구분합니다.</li></ol>
+<table><tr><th>사업</th><th>도해 주제</th><th>시점</th></tr><tr><td>위치기술</td><td>좌표 입력 → 신호 생성 → 안테나 → 단말</td><td>긴 수평 단면</td></tr><tr><td>보건안전</td><td>측정 → 결과 확인 → 재확인·지원 → 기록</td><td>정면·측면</td></tr><tr><td>에너지 ICT</td><td>감지 → 관제함 → 통신망 → 관제실 → 담당자</td><td>배치도 + 단면</td></tr></table></div>
+<p class="fine">근거: 20_DESIGN 정지 그림 점검표 (Mayer 2014 원칙 기반, 위키 등급 「추론」). <span class="tag pr">제안</span></p></section>
+
+<section class="rule" id="s8"><small>08 · LANGUAGE</small><h2>문장</h2><div class="two"><div><p>웹 본문은 「~합니다」, 표 안은 명사형으로 씁니다. 주어는 기람테크 또는 장면의 사람입니다. 「자료는 ~를 소개합니다」 「기재되어 있습니다」는 쓰지 않습니다. 세 사업을 「안전」 한 단어로 묶지 않습니다. 회사 확인 전 문구(PLC 감시, 「확산 전 조짐 감지」)는 「제안 구성」으로만 씁니다.</p></div><div></div></div>
+<table><tr><th>사업</th><th>첫 질문</th><th>쓰는 말</th><th>피할 말</th></tr><tr><td>위치기술</td><td>지하에서 내 위치는 어디쯤인가</td><td>좌표, 항법 신호, 신호 생성, 수신 단말, 고정형 GG, 이동형 DRGG, 시간 동기</td><td>실내 위치를 자동으로 찾는다 (장치는 신호를 만든다). 근거 없는 정확도 수치</td></tr><tr><td>보건안전</td><td>오늘 내 몸 상태는 어떤가</td><td>측정, 결과 확인, 재측정, 상담, 휴식 안내, 관심 구역</td><td>진단, 치료, 작업 가능 판정 (딥체크는 건강지원기기). 확인 안 된 사고 감소율</td></tr><tr><td>에너지 ICT</td><td>어느 설비부터 점검해야 하는가</td><td>시공, 통신망, MDF, 교환기, CCTV, 수집, 관제, 점검</td><td>안전 회사식 표현. 확인 안 된 자동 차단·소방 연계 (계획 단계)</td></tr></table></section>
+
+<section class="rule" id="s9"><small>09 · ELEMENTS</small><h2>기본 요소</h2><div class="three">
+<div class="box" style="background:#F4F3F9"><p class="code" style="margin:0 0 12px">KIRAMTech │ 위치기술</p><div class="btns"><b class="btn" style="background:#3F3088">기본</b><b class="btn" style="background:#372A78">올림</b><b class="btn" style="background:#302467">누름</b><b class="btn" style="background:#fff;color:#3F3088;border:1px solid #3F3088">보조 버튼</b></div><p style="margin:12px 0 0"><a style="color:#3F3088" href="#">자료 내려받기 →</a></p></div><div class="box" style="background:#F9F3F5"><p class="code" style="margin:0 0 12px">KIRAMTech │ 보건안전</p><div class="btns"><b class="btn" style="background:#984758">기본</b><b class="btn" style="background:#863E4D">올림</b><b class="btn" style="background:#743643">누름</b><b class="btn" style="background:#fff;color:#984758;border:1px solid #984758">보조 버튼</b></div><p style="margin:12px 0 0"><a style="color:#984758" href="#">자료 내려받기 →</a></p></div><div class="box" style="background:#F3F6F9"><p class="code" style="margin:0 0 12px">KIRAMTech │ 에너지 ICT</p><div class="btns"><b class="btn" style="background:#32608E">기본</b><b class="btn" style="background:#2C547D">올림</b><b class="btn" style="background:#26496C">누름</b><b class="btn" style="background:#fff;color:#32608E;border:1px solid #32608E">보조 버튼</b></div><p style="margin:12px 0 0"><a style="color:#32608E" href="#">자료 내려받기 →</a></p></div></div>
+<p class="fine">버튼 글자는 흰색 600. 링크는 사업 주색에 밑줄. 포커스 표시는 주색 2px 바깥선. 예시는 선명안(B) 값입니다.</p></section>
+
+<section class="rule" id="s10"><small>10 · TESTS</small><h2>판정 시험 다섯 가지</h2><ol class="tests">
+<li><b>흑백 구별</b> 세 사업부 첫 화면을 흑백으로 나란히 놓고, 색 없이 사업이 구별되는지 봅니다.</li>
+<li><b>주인공</b> 처음 보는 사람에게 첫 장면을 5초 보여주고, 사람 1명·장치 1개와 그 사람의 다음 행동을 말하게 합니다.</li>
+<li><b>도해 강조</b> 색이 쓰인 요소가 주인공 장치와 신호 경로뿐인지 셉니다.</li>
+<li><b>대비</b> 모든 글자가 바탕과 4.5:1 이상인지 계산합니다 (큰 제목 3:1).</li>
+<li><b>문장</b> 08절의 피할 말과 금지 표현이 0건인지 검색합니다.</li></ol></section>
+
+<section class="rule"><small>OPEN ITEMS</small><h2>결정 대기</h2><table><tr><th>항목</th><th>담당</th><th>상태</th></tr>
+<tr><td>색 A안 / B안 선택</td><td>박진현 → 기람테크</td><td><span class="tag pr">제안</span></td></tr><tr><td>공식 로고 별색·최소 크기</td><td>기람테크 CI 원본</td><td><span class="tag un">미확인</span></td></tr>
+<tr><td>사업부별 실물 사진</td><td>기람테크</td><td><span class="tag un">미확인</span></td></tr><tr><td>딥체크 제품명 사용 범위</td><td>기람테크</td><td><span class="tag un">미확인</span></td></tr></table>
+<h3>v1.0 → v1.1 변경</h3><table><tr><th>#</th><th>바뀐 것</th></tr>
+<tr><td>1</td><td>보건안전 색을 브라운에서 로즈 클레이로. 버튼 흰 글자 대비 통과</td></tr><tr><td>2</td><td>보건안전 첫 질문을 「작업을 시작해도 되는가」에서 「오늘 내 몸 상태는 어떤가」로. 판정으로 읽히지 않게</td></tr>
+<tr><td>3</td><td>근거 없는 「승인」 표시를 「제안」으로</td></tr><tr><td>4</td><td>회사 퍼플의 사용 범위를 머리·바닥·회사 메인으로 제한</td></tr>
+<tr><td>5</td><td>에너지 ICT 첫 장면 주인공을 컨테이너 1동으로 하나만</td></tr><tr><td>6</td><td>판정 시험 수를 다섯으로 통일</td></tr>
+<tr><td>7</td><td>경고색 값 지정 (#B54708)</td></tr><tr><td>8</td><td>버튼 올림·누름 상태와 링크·포커스 규칙 추가</td></tr>
+<tr><td>9</td><td>에너지 ICT 색을 초록에서 슬레이트 블루로 (색상 컨셉 01 「몸과 금속」)</td></tr></table></section>
+</main><footer style="display:flex;justify-content:space-between;padding:20px 5vw;border-top:1px solid var(--line)"><span>기람테크 디자인 파운데이션</span><small>DIVISION SPLIT / 1.1 · 2026-12-18</small></footer></body></html>

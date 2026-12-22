@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기람테크 디자인 파운데이션 2.1</title><meta name="description" content="기람테크 사업부 분리 디자인 파운데이션">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css"><style>
+*{box-sizing:border-box;font-style:normal!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ECE9EF;color:#514755;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:500;line-height:1.55;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1280px;margin:32px auto;background:#fff;padding:52px 64px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;color:#3A3548;font-size:13px;font-weight:600;letter-spacing:.02em;border-bottom:1px solid #DCD4E3;padding-bottom:16px}
+h1{font-size:38px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:#201925;margin:30px 0 10px}
+h3{font-size:20px;line-height:1.3;font-weight:700;color:#3A3548;margin:28px 0 10px}
+p{font-size:17px;margin:0 0 12px;max-width:68ch}
+.desc{color:#6D637D;margin-bottom:32px}
+.hero{font-size:54px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:#201925;margin:36px 0 24px}
+.hero b{color:#3A3548}
+.label{color:#3A3548;font-weight:700;font-size:15px}
+.note,figcaption{font-size:13px;color:#6D637D}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#6D637D}
+.block{background:#FAF8F5;padding:24px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.s57{display:grid;grid-template-columns:5fr 7fr;gap:36px;align-items:start}
+.s75{display:grid;grid-template-columns:7fr 5fr;gap:36px;align-items:start}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #DCD4E3;vertical-align:top}
+th{color:#3A3548;background:#EEE8F3;font-weight:700;font-size:14px}
+.st{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;margin-left:6px;vertical-align:3px}
+footer{font-size:12px;margin-top:40px;color:#6D637D;border-top:1px solid #DCD4E3;padding-top:12px}
+.pat{position:absolute;pointer-events:none;opacity:.04}
+.sw{display:grid;grid-template-columns:repeat(7,1fr);gap:0;border:1px solid #DCD4E3}
+.sw>div{border-right:1px solid #DCD4E3}.sw>div:last-child{border-right:0}
+.sw i{display:block;height:110px}.sw div div{padding:12px}
+.sw b{display:block;font-size:14px;color:#201925}
+.ratio{display:flex;height:48px;margin:24px 0;border:1px solid #DCD4E3;font-size:13px}
+.ratio span{display:flex;align-items:center;justify-content:center}
+.band{display:grid;grid-template-columns:repeat(4,1fr)}
+.band>div{padding:28px 24px 24px;position:relative;overflow:hidden}
+.band h4{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:6px 0 14px}
+.mini{display:flex;gap:0;margin-bottom:14px}.mini span{width:40px;height:20px}
+.btn{display:inline-flex;align-items:center;gap:6px;color:#fff;padding:10px 18px;font-weight:600;font-size:15px;margin:0 6px 6px 0;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.btn:hover{transform:translateY(-2px)}.btn .ar{transition:transform .4s cubic-bezier(.16,1,.3,1)}.btn:hover .ar{transform:translateX(3px)}
+.typ{border-top:1px solid #DCD4E3}.typ>div{display:grid;grid-template-columns:1fr 240px;align-items:baseline;border-bottom:1px solid #DCD4E3;padding:16px 0}
+.g12{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;height:100px}
+.g12 span{background:#EEE8F3;color:#3A3548;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.demo{display:grid;grid-template-columns:5fr 7fr;gap:24px;margin:24px 0}
+.demo div{padding:32px;background:#FAF8F5;min-height:150px}.demo div.im{background:#E4E0E8}
+.spacing{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}.spacing div{font-size:13px;color:#6D637D}.spacing span{display:block;background:#3A3548;margin-bottom:8px}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 32px;margin:20px 0}
+.legend div{display:flex;align-items:center;gap:12px;font-size:15px}
+.templates{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.wire{border:1px solid #DCD4E3;padding:12px}.wire h3{font-size:17px;margin:4px 0 6px}
+.wire .pg{aspect-ratio:16/10;display:grid;gap:6px;margin:8px 0}.wire .pg i{background:#EEE8F3}.wire .pg i.t{background:#3A3548}.wire .pg i.p{background:#D8D2DF}
+.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #DCD4E3;padding:12px 0}
+.protect{display:inline-block;padding:40px;border:1px dashed #3A3548;background:#fff}
+.num{font-size:48px;font-weight:800;color:#DCD4E3;line-height:1;letter-spacing:-.02em}
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #DCD4E3}
+.toc a{display:block;padding:14px 0;border-bottom:1px solid #DCD4E3;color:#514755;text-decoration:none;font-size:15px}
+.toc a span{color:#6D637D;font-size:13px;margin-right:10px;font-variant-numeric:tabular-nums}
+.toc a:hover{color:#201925}
+ol,ul{padding-left:20px;margin:0}li{margin-bottom:8px;font-size:16px}
+.reveal{opacity:0;transform:translateY(2rem);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:800px){.sheet{margin:16px;padding:24px}.split,.s57,.s75,.templates,.demo,.legend{grid-template-columns:1fr}.band,.toc{grid-template-columns:1fr 1fr}.sw{grid-template-columns:repeat(2,1fr)}.hero{font-size:40px}h1{font-size:28px}.g12{gap:4px}.typ>div{grid-template-columns:1fr}table{font-size:12px}td,th{padding:8px}}
+@media print{body{background:#fff}.sheet{margin:0;max-width:none;break-after:page;padding:12mm}.reveal{opacity:1;transform:none}}
+
+:root{--rule:#e2dfe6;--ink:#201925;--brand:#36318e;--side:244px}
+body{background:white;padding-left:var(--side);overflow-wrap:anywhere}
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);border-right:1px solid var(--rule);background:#faf9fc;overflow:auto;padding:27px 18px;z-index:8}
+aside img{margin:0 10px 18px;mix-blend-mode:multiply}
+nav small{display:block;margin:16px 12px 6px;color:#716980;font-size:12px;font-weight:700}
+nav a{display:flex;gap:14px;align-items:center;padding:6px 12px;text-decoration:none;color:#514755;font-size:14px}
+nav a span{font:12px monospace;color:#716980}
+nav a:hover,nav a[aria-current]{background:#eae8f6;color:var(--brand);font-weight:700}
+header{height:64px;display:flex;align-items:center;gap:16px;padding:0 5%;position:sticky;top:0;background:white;z-index:9;border-bottom:1px solid var(--rule);color:var(--ink)}
+header span{font-size:13px;color:#6d637d;margin-right:auto}
+button{cursor:pointer;font:inherit;font-size:14px;background:white;color:var(--ink);border:1px solid #cecbd9;padding:9px 15px;font-weight:600}
+button:hover{background:#f1eff6}
+button[aria-pressed=true]{background:#292340;color:white;border-color:#292340}
+#menu{display:none}
+.sheet{max-width:1400px;margin:0 auto;padding:64px 5%;border-bottom:1px solid var(--rule);scroll-margin-top:63px}
+.sheet.reveal{opacity:1;transform:none}
+.top{border:0;letter-spacing:.08em;color:var(--brand);padding:0}
+h1{margin:18px 0;letter-spacing:-.02em;font-size:clamp(30px,3vw,46px)}
+h3{letter-spacing:-.03em}
+.desc{max-width:80ch;line-height:1.7}
+.sheet footer{display:none}
+#s1{padding-top:0}
+.cover{overflow:hidden;position:relative;isolation:isolate;padding:52px 0 38px}
+.cover strong{font-size:13px;color:var(--brand);letter-spacing:.12em}
+.cover h1{font-size:clamp(38px,4.4vw,72px);margin:24px 0;line-height:1.14}
+.cover .pat{right:-13%;top:-22%;width:46%;z-index:-1}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px}
+.tools h3{margin:0}
+#switch{display:flex}
+#sample{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:14px}
+#sample article{padding:24px;color:var(--ink);background:var(--bg);border-top:6px solid var(--main)}
+#sample h3{font-size:26px;color:var(--main);margin:0 0 10px}
+#sample p{font-size:16px;min-height:52px}
+#sample button{background:var(--main);color:white;border:0;font:15px monospace}
+#sample button:hover{background:var(--hover)}
+#sample button:active{background:var(--pressed)}
+#sample small{margin-left:12px}
+.scroll{overflow:auto;min-width:0}
+.sheet :is(.s57,.s75,.split,.band,.demo)>*{min-width:0}
+.sheet svg{max-width:100%;height:auto}
+.sheet img:not(.pat){max-width:100%;height:auto}
+.band>div{padding:20px 14px}
+.band h4{font-size:22px}
+.note,.code,figcaption{font-size:14px}
+input[type=checkbox]{accent-color:var(--brand);width:18px;height:18px;vertical-align:middle;margin-right:10px}
+@media(max-width:1150px){:root{--side:0px}aside{display:none;width:248px;top:64px;box-shadow:0 10px 24px #19143119}aside.open,#menu{display:block}}
+@media(max-width:800px){#sample{grid-template-columns:1fr}#sample article{padding:16px}#sample p{min-height:0}.cover{padding:36px 0 24px}.cover .pat{width:72%;top:0}.sheet{padding:36px 5%}.top{font-size:10px}header{gap:8px}button{padding:9px;font-size:13px}header b{font-size:14px}.scroll table{min-width:580px}.band,.templates,.s57,.s75,.split,.demo,.legend{grid-template-columns:1fr}.sw{grid-template-columns:repeat(2,1fr)}.ratio{font-size:11px}.protect{max-width:100%}.sheet .hero{font-size:30px}}
+@media print{body{padding:0}aside,header,#switch{display:none!important}.sheet{padding:6mm 0;overflow:visible;break-after:page}.scroll{overflow:visible}.scroll table{min-width:0}tr,article,figure{break-inside:avoid}*{print-color-adjust:exact}#sample{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+button{min-height:48px;min-width:48px}
+#menu svg{vertical-align:middle}
+.choice{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;flex-wrap:wrap}
+.choice span{margin-right:auto}
+#sample .choice small{margin:0;font-size:13px}
+#sample article{padding:18px;border-top-width:3px}
+#sample button{position:relative;padding:9px 11px}
+#sample button[data-done]::after{content:"복사됨";background:var(--main);position:absolute;inset:0;display:grid;place-items:center;font:600 14px Pretendard,sans-serif}
+#switch{flex-wrap:wrap}
+@media(max-width:1240px){.choice span{width:100%}}
+@media(max-width:800px){.choice span{width:auto}#switch{display:grid;grid-template-columns:1fr 1fr;width:100%}header span{display:none}header b{flex:1}header{padding:0 3%}}
+@media(max-width:365px){header b{font-size:12px}header button{padding:5px}}
+</style></head><body>
+<aside><a href="#s1"><img src="assets/logo.jpg" width="153" alt="KIRAMTech"></a><nav></nav></aside>
+<header><button id="menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3H15 M1 8H15 M1 13H15" stroke="currentColor" stroke-width="1.6"/></svg> 목차</button><b>디자인 파운데이션</b><span>제안 v2.1</span><button onclick="print()">인쇄 / PDF</button></header>
+<main><section class="sheet" id="s1">
+<div class="cover"><img src="assets/symbol.png" class="pat" alt=""><strong>DESIGN FOUNDATION　 /　 2026.12</strong>
+<h1>기람테크<br>디자인 파운데이션</h1>
+<p>로고와 글자, 화면 격자는 함께 씁니다.<br>사진과 도식은 각 현장에서 사람이 하는 일에 맞춰 구성합니다.</p></div>
+<div class="tools"><h3>사업부별 색상 비교 · 미확정</h3><div id="switch"><button>전체 비교</button><button>1안 기본형1</button><button>2안 선명형</button></div></div>
+<div id="sample"></div>
+<p class="note">색상 코드를 누르면 복사됩니다. 대비는 흰 글자와 주색 사이의 값입니다. <output aria-live="polite"></output></p>
+<h3>적용 범위와 상태 표기</h3><p>회사소개 웹, 발표자료, A4 읽기자료에 적용합니다. 전시 계승은 전시본에서 확인한 기준, 승인은 확정한 기준입니다. 제안은 시안에서 시험하고 미확인 항목은 원본과 대조합니다.</p>
+</section><section class="sheet reveal" id="s2"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 02 / 17</span></div>
+<h1>이어받은 기준</h1><p class="desc">무엇을 그대로 쓰고, 무엇을 바꿨는지 한 표로 봅니다.</p>
+<table><tr><th>영역</th><th>이어받은 기준</th><th>2.0에서 바꾼 것</th><th>이유</th></tr>
+<tr><td>글자</td><td>v0.2: Pretendard, 제목 800 · 본문 500, 매체별 크기</td><td>그대로 씀</td><td>전시 최종본의 굵은 제목과 같은 계열</td></tr>
+<tr><td>격자·간격</td><td>v0.2: 1440 · 좌우 72 · 12열 · 24 간격, 간격 4~96</td><td>그대로 씀</td><td>매체 4종의 값이 이미 있음</td></tr>
+<tr><td>로고·패턴</td><td>v0.2: 오른쪽 위 가로형 로고, 가장자리 심벌 3~4%</td><td>사업부 페이지에도 같은 방식</td><td>사업부 분리 (12/11)</td></tr>
+<tr><td>색</td><td>사업별 색상 구분</td><td>1안 기본형1과 2안 선명형</td><td>현장 사진과 사업별 주색의 조화 비교</td></tr>
+<tr><td>경보색</td><td>v0.2: 알림 레드 #C92F4B</td><td>#B54708 주황</td><td>보건안전 로즈 클레이와 색상각이 같음</td></tr>
+<tr><td>도식</td><td>v0.2: 실선 = 전달, 점선 = 감지, 투명 면 = 범위</td><td>색은 사업 주색, 주인공 장치와 경로에만</td><td>도해 강조 시험</td></tr>
+<tr><td>대표 문장</td><td>v0.2: 「안전한 일터를 함께 만드는 기람테크」</td><td>삭제</td><td>12/11 「안전」으로 묶지 않음</td></tr></table>
+<footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s3"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 03 / 17</span></div>
+<h1>회사 층과 사업부 층</h1><p class="desc">공통 사양은 한 번 정하고, 사업부는 네 가지만 따로 정합니다.</p>
+<div class="block" style="background:#3A3548;color:#fff;padding:28px"><div style="font-size:13px;font-weight:600;color:#CFCBDA">회사 층 · 공통 사양</div>
+<div style="font-size:22px;font-weight:700;margin-top:8px">로고 · Pretendard · 12열 격자 · 간격 · 중성색 · 심벌 패턴 · 도식 기호 · 페이지 구성 5종 · 납품 기준</div></div>
+<div class="s57" style="margin-top:28px"><div><div class="label">사업부 층 · 개별 사양</div><p style="margin-top:8px">사업 색, 사진의 빛·거리·재질, 도식 주제, 사업 용어. 이 넷만 사업마다 다릅니다.</p>
+<p class="note">사업부 페이지 머리: 왼쪽 「사업명」, 오른쪽 가로형 로고, 아래 얇은 구분선. 회사 주색은 머리·바닥과 회사 메인에만 씁니다. <span class="st" style="color:#3A3548;background:#EEE8F3">제안</span></p></div>
+<table style="margin:0"><tr><th>사업부</th><th>주 독자</th><th>첫 질문</th></tr>
+<tr><td style="border-left:4px solid #4B4A6B">위치기술</td><td>지하 공간 운영사, 공공 발주처</td><td>지하에서 내 위치는 어디쯤인가</td></tr>
+<tr><td style="border-left:4px solid #7A5A45">보건안전</td><td>제조 현장 보건 담당자</td><td>오늘 내 몸 상태는 어떤가</td></tr>
+<tr><td style="border-left:4px solid #0B7A55">에너지 ICT</td><td>BESS 사업자, 시공 발주처</td><td>어느 설비부터 점검해야 하는가</td></tr></table></div>
+<footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s4"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 04 / 17</span></div>
+<h1>중성색</h1><p class="desc">글자와 바탕은 전시 최종본에서 뽑은 색입니다. 네 영역이 같이 씁니다. <span class="st" style="color:#5A4E3A;background:#F1EEE8">전시 계승</span></p>
+<div class="sw"><div><i style="background:#201925"></i><div><b>제목 잉크</b><span class="code">#201925</span><div class="note">주요 제목</div></div></div><div><i style="background:#514755"></i><div><b>본문</b><span class="code">#514755</span><div class="note">일반 설명</div></div></div><div><i style="background:#6D637D"></i><div><b>보조 글자</b><span class="code">#6D637D</span><div class="note">캡션·근거·보조 설명</div></div></div><div><i style="background:#DCD4E3"></i><div><b>구분선</b><span class="code">#DCD4E3</span><div class="note">표·헤더 구분선</div></div></div><div><i style="background:#FFFFFF"></i><div><b>기본 바탕</b><span class="code">#FFFFFF</span><div class="note">페이지 바탕</div></div></div><div><i style="background:#FAF8F5"></i><div><b>보조 바탕</b><span class="code">#FAF8F5</span><div class="note">장면을 받치는 밝은 면</div></div></div><div><i style="background:#B54708"></i><div><b>경고</b><span class="code">#B54708</span><div class="note">실제 위험 표시 + 「위험 알림」 문구</div></div></div></div>
+<div class="ratio"><span style="flex:75;background:#FAF8F5">밝은 바탕 75</span><span style="flex:15;background:#514755;color:#fff">중성 15</span><span style="flex:10;background:#3A3548;color:#fff">사업 색 10</span></div>
+<p class="note">로고 색 #36318E는 원본 파일에만 있습니다. 로고를 다시 칠하지 않습니다. 경고색은 「위험 알림」 문구와 함께 실제 위험에만 씁니다.</p>
+<footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s5"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 05 / 17</span></div>
+<h1>사업부별 색상 두 안</h1><p class="desc">같은 사업부의 제목과 버튼을 두 안에서 비교합니다.</p><h3>1안 · 기본형1</h3><p>재질형의 색을 사용합니다. 위치기술은 회보라, 보건안전은 갈색, 에너지 ICT는 녹색입니다.</p><div class="band"><div style="background:#F4F3F9"><h4 style="color:#36318E">기람테크</h4><span class="btn" style="background:#36318E">자세히 보기</span><p class="code" style="margin-top:16px">#36318E · 흰 글자 10.57:1</p></div><div style="background:#F5F4F8"><h4 style="color:#4B4A6B">위치기술</h4><span class="btn" style="background:#4B4A6B">자세히 보기</span><p class="code" style="margin-top:16px">#4B4A6B · 흰 글자 8.43:1</p></div><div style="background:#F9F6F4"><h4 style="color:#7A5A45">보건안전</h4><span class="btn" style="background:#7A5A45">자세히 보기</span><p class="code" style="margin-top:16px">#7A5A45 · 흰 글자 6.22:1</p></div><div style="background:#F3F9F7"><h4 style="color:#0B7A55">에너지 ICT</h4><span class="btn" style="background:#0B7A55">자세히 보기</span><p class="code" style="margin-top:16px">#0B7A55 · 흰 글자 5.34:1</p></div></div><h3>2안 · 선명형</h3><p>위치기술은 보라, 보건안전은 로즈 클레이, 에너지 ICT는 슬레이트 블루로 구분합니다.</p><div class="band"><div style="background:#F5F3F9"><h4 style="color:#30205D">기람테크</h4><span class="btn" style="background:#30205D">자세히 보기</span><p class="code" style="margin-top:16px">#30205D · 흰 글자 14.09:1</p></div><div style="background:#F4F3F9"><h4 style="color:#3F3088">위치기술</h4><span class="btn" style="background:#3F3088">자세히 보기</span><p class="code" style="margin-top:16px">#3F3088 · 흰 글자 10.55:1</p></div><div style="background:#F9F3F5"><h4 style="color:#984758">보건안전</h4><span class="btn" style="background:#984758">자세히 보기</span><p class="code" style="margin-top:16px">#984758 · 흰 글자 6.22:1</p></div><div style="background:#F3F9F7"><h4 style="color:#32608E">에너지 ICT</h4><span class="btn" style="background:#32608E">자세히 보기</span><p class="code" style="margin-top:16px">#32608E · 흰 글자 6.56:1</p></div></div><footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s6"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 06 / 17</span></div>
+<h1>주색과 바탕색 비교</h1><p class="desc">각 사업의 주색과 바탕색을 나란히 놓았습니다.</p><table><tr><th>구분</th><th>1안 기본형1</th><th>2안 선명형</th></tr><tr><th>기람테크</th><td style="background:#F4F3F9;color:#36318E"><b>주색 #36318E</b><br>바탕 #F4F3F9</td><td style="background:#F5F3F9;color:#30205D"><b>주색 #30205D</b><br>바탕 #F5F3F9</td></tr><tr><th>위치기술</th><td style="background:#F5F4F8;color:#4B4A6B"><b>주색 #4B4A6B</b><br>바탕 #F5F4F8</td><td style="background:#F4F3F9;color:#3F3088"><b>주색 #3F3088</b><br>바탕 #F4F3F9</td></tr><tr><th>보건안전</th><td style="background:#F9F6F4;color:#7A5A45"><b>주색 #7A5A45</b><br>바탕 #F9F6F4</td><td style="background:#F9F3F5;color:#984758"><b>주색 #984758</b><br>바탕 #F9F3F5</td></tr><tr><th>에너지 ICT</th><td style="background:#F3F9F7;color:#0B7A55"><b>주색 #0B7A55</b><br>바탕 #F3F9F7</td><td style="background:#F3F9F7;color:#32608E"><b>주색 #32608E</b><br>바탕 #F3F9F7</td></tr></table><p>흑백에서도 사업을 구분할 수 있도록 사람과 장치, 사진의 거리와 도식의 구성을 달리합니다.</p><footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s7"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 07 / 17</span></div>
+<h1>색 역할과 대비</h1><p class="desc">색마다 쓰는 곳을 정하고, 모든 글자 조합을 계산했습니다. 기준 4.5:1, 기준 미달 0건.</p>
+<div class="s57"><table style="margin-top:0"><tr><th>역할</th><th>쓰는 곳 · 규칙</th></tr>
+<tr><td>주색</td><td>사업명, 강조 구절 1곳, 버튼, 도식 주인공·경로</td></tr><tr><td>올림 · 누름</td><td>버튼·링크 상태. 주색 명도 88% · 76%</td></tr>
+<tr><td>보조 · 옅은</td><td>면, 표 머리, 감지 범위. 글자·얇은 선 금지</td></tr><tr><td>바탕</td><td>사업부 섹션 바탕. 사진 위에 덮지 않음</td></tr>
+<tr><td>경고 #B54708</td><td>실제 위험 + 「위험 알림」. 장식 금지</td></tr></table>
+<table style="margin-top:0"><tr><th>대상</th><th>글자색</th><th>바탕</th><th>대비</th></tr><tr><td>제목 잉크</td><td class="code">#201925</td><td>흰 바탕</td><td>17.11</td></tr><tr><td>제목 잉크</td><td class="code">#201925</td><td>보조 바탕</td><td>16.14</td></tr><tr><td>본문</td><td class="code">#514755</td><td>흰 바탕</td><td>8.81</td></tr><tr><td>본문</td><td class="code">#514755</td><td>보조 바탕</td><td>8.32</td></tr><tr><td>보조 글자</td><td class="code">#6D637D</td><td>흰 바탕</td><td>5.63</td></tr><tr><td>보조 글자</td><td class="code">#6D637D</td><td>보조 바탕</td><td>5.31</td></tr><tr><td>경고</td><td class="code">#B54708</td><td>흰 바탕</td><td>5.43</td></tr><tr><td>1안 · 기본형1 기람테크 주색</td><td>#36318E</td><td>#F4F3F9</td><td>9.58</td></tr><tr><td>1안 · 기본형1 기람테크 버튼</td><td>#FFFFFF</td><td>#36318E</td><td>10.57</td></tr><tr><td>1안 · 기본형1 기람테크 본문</td><td>#514755</td><td>#F4F3F9</td><td>7.99</td></tr><tr><td>1안 · 기본형1 위치기술 주색</td><td>#4B4A6B</td><td>#F5F4F8</td><td>7.70</td></tr><tr><td>1안 · 기본형1 위치기술 버튼</td><td>#FFFFFF</td><td>#4B4A6B</td><td>8.43</td></tr><tr><td>1안 · 기본형1 위치기술 본문</td><td>#514755</td><td>#F5F4F8</td><td>8.05</td></tr><tr><td>1안 · 기본형1 보건안전 주색</td><td>#7A5A45</td><td>#F9F6F4</td><td>5.78</td></tr><tr><td>1안 · 기본형1 보건안전 버튼</td><td>#FFFFFF</td><td>#7A5A45</td><td>6.22</td></tr><tr><td>1안 · 기본형1 보건안전 본문</td><td>#514755</td><td>#F9F6F4</td><td>8.19</td></tr><tr><td>1안 · 기본형1 에너지 ICT 주색</td><td>#0B7A55</td><td>#F3F9F7</td><td>5.01</td></tr><tr><td>1안 · 기본형1 에너지 ICT 버튼</td><td>#FFFFFF</td><td>#0B7A55</td><td>5.34</td></tr><tr><td>1안 · 기본형1 에너지 ICT 본문</td><td>#514755</td><td>#F3F9F7</td><td>8.27</td></tr><tr><td>2안 · 선명형 기람테크 주색</td><td>#30205D</td><td>#F5F3F9</td><td>12.80</td></tr><tr><td>2안 · 선명형 기람테크 버튼</td><td>#FFFFFF</td><td>#30205D</td><td>14.09</td></tr><tr><td>2안 · 선명형 기람테크 본문</td><td>#514755</td><td>#F5F3F9</td><td>8.01</td></tr><tr><td>2안 · 선명형 위치기술 주색</td><td>#3F3088</td><td>#F4F3F9</td><td>9.57</td></tr><tr><td>2안 · 선명형 위치기술 버튼</td><td>#FFFFFF</td><td>#3F3088</td><td>10.55</td></tr><tr><td>2안 · 선명형 위치기술 본문</td><td>#514755</td><td>#F4F3F9</td><td>7.99</td></tr><tr><td>2안 · 선명형 보건안전 주색</td><td>#984758</td><td>#F9F3F5</td><td>5.68</td></tr><tr><td>2안 · 선명형 보건안전 버튼</td><td>#FFFFFF</td><td>#984758</td><td>6.22</td></tr><tr><td>2안 · 선명형 보건안전 본문</td><td>#514755</td><td>#F9F3F5</td><td>8.05</td></tr><tr><td>2안 · 선명형 에너지 ICT 주색</td><td>#32608E</td><td>#F3F9F7</td><td>6.05</td></tr><tr><td>2안 · 선명형 에너지 ICT 버튼</td><td>#FFFFFF</td><td>#32608E</td><td>6.56</td></tr><tr><td>2안 · 선명형 에너지 ICT 본문</td><td>#514755</td><td>#F3F9F7</td><td>8.13</td></tr></table></div>
+<footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s8"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 08 / 17</span></div>
+<h1>글자 · 한 문장을 먼저 읽게</h1><p class="desc">Pretendard · 제목 800 / 본문 500. 한 페이지에서 먼저 읽힐 한 문장을 크기와 굵기로 정합니다. <span class="st" style="color:#5A4E3A;background:#F1EEE8">전시 계승</span></p>
+<div class="s57"><div class="block"><div style="font-size:48px;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:#201925">지하에서도<br><span style="color:#4B4A6B">끊기지 않는</span><br>위치</div>
+<div style="font-size:24px;font-weight:700;color:#201925;margin:20px 0 10px">고정형 GG의 신호 경로</div>
+<p style="font-size:18px">천장 안테나가 주변 단말에 위성과 같은 신호를 보냅니다. 사람은 지하에서도 손에 든 단말로 위치를 봅니다.</p>
+<div style="font-size:16px;font-weight:600;color:#6D637D">01 좌표 입력 → 02 신호 생성 → 03 안테나 → 04 단말</div>
+<div class="note" style="margin-top:10px">적용 예시 이미지 · 출처: 기람테크 제품 자료</div></div>
+<div><table style="margin-top:0"><tr><th>역할</th><th>굵기</th><th>화면 px</th><th>PPT pt</th><th>A4 pt</th><th>행간</th><th>자간</th></tr><tr><td>커버 제목</td><td>800</td><td>56 / 작은 화면 36</td><td>38–44</td><td>28–32</td><td>1.2</td><td>−0.02em</td></tr><tr><td>페이지 제목</td><td>800</td><td>40 / 작은 화면 28</td><td>30–34</td><td>22–26</td><td>1.2</td><td>−0.02em</td></tr><tr><td>소제목</td><td>700</td><td>24</td><td>22–24</td><td>16–18</td><td>1.3</td><td>−0.01em</td></tr><tr><td>본문</td><td>500</td><td>18</td><td>18–20</td><td>11–12</td><td>1.55</td><td>0</td></tr><tr><td>단계·라벨</td><td>600</td><td>16</td><td>16–18</td><td>10–11</td><td>1.4</td><td>0</td></tr><tr><td>캡션·출처</td><td>400</td><td>14</td><td>12–14</td><td>9–10</td><td>1.5</td><td>0</td></tr></table>
+<div class="label">조판 규칙</div><ol style="margin-top:8px"><li>제목은 2~3행 안에서 의미 단위로 줄을 바꿉니다.</li><li>강조색은 제목의 핵심 구절 한 곳에만, 해당 사업의 주색으로 씁니다.</li>
+<li>한글은 어절 단위로 줄을 바꿉니다 (keep-all).</li><li>본문 한 줄은 68자 이하, 설명 단은 5열 이하입니다.</li><li>숫자는 같은 폭 숫자로 씁니다.</li>
+<li>900은 커버 제목에만, 한 페이지에 한 번만 씁니다.</li><li>이탤릭은 한글·영문 모두 쓰지 않습니다.</li></ol></div></div>
+<footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s9"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 09 / 17</span></div>
+<h1>로고와 심벌 패턴</h1><p class="desc">로고 원형을 유지하고, 심벌은 가장자리에서 일부만 보이게 둡니다. <span class="st" style="color:#5A4E3A;background:#F1EEE8">전시 계승</span></p>
+<div class="s57"><div class="block" style="padding:40px"><div class="protect"><img src="assets/logo.jpg" alt="KIRAMTech" style="width:220px;display:block"></div>
+<p class="note" style="margin-top:14px">보호공간: 임시 배치값 0.5H (H = 적용 로고 높이). CI 원본과 대조 전 <span class="st" style="color:#7A3D12;background:#F6E9DE">미확인</span></p></div>
+<div><div class="label">헤더 배치</div><div class="hd" style="margin:10px 0 6px"><span style="font-weight:700;color:#201925">보건안전</span><img src="assets/logo.jpg" alt="" style="height:20px"></div>
+<p class="note">왼쪽 섹션명 · 오른쪽 가로형 로고 · 아래 얇은 구분선. 밝은 바탕에는 원본 컬러 로고, 어두운 바탕에는 승인된 흰색 로고.</p>
+<div class="label" style="margin-top:24px">심벌 패턴</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-top:10px"><div style="position:relative;height:150px;overflow:hidden;background:#F5F5F7"><img class="pat" src="assets/symbol.png" alt="" style="right:-50px;top:-30px;width:190px"><div class="note" style="position:absolute;left:14px;bottom:12px;font-weight:600">기람테크</div></div><div style="position:relative;height:150px;overflow:hidden;background:#F9F6F4"><img class="pat" src="assets/symbol.png" alt="" style="right:-50px;top:-30px;width:190px"><div class="note" style="position:absolute;left:14px;bottom:12px;font-weight:600">보건안전</div></div><div style="position:relative;height:150px;overflow:hidden;background:#F3F9F7"><img class="pat" src="assets/symbol.png" alt="" style="right:-50px;top:-30px;width:190px"><div class="note" style="position:absolute;left:14px;bottom:12px;font-weight:600">에너지 ICT</div></div></div>
+<p class="note" style="margin-top:10px">불투명도 3~4%. 제목·제품·도식 위에 겹치지 않습니다. 심벌의 형태와 비율은 바꾸지 않습니다.</p></div></div>
+<footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s10"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 10 / 17</span></div>
+<h1>격자와 간격 · 정렬이 일관성을 만듭니다</h1><p class="desc">가로 1440px 기준 · 좌우 72px · 12열 · 열 간격 24px <span class="st" style="color:#5A4E3A;background:#F1EEE8">전시 계승</span></p>
+<div class="g12"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+<div class="demo"><div><div class="label">설명 5열</div><p class="note">핵심 제목 → 한 문장 설명</p></div><div class="im"><div class="label">이미지 7열</div><p class="note">대표 장면 → 상세 확대</p></div></div>
+<div class="s75"><table style="margin-top:0"><tr><th>매체</th><th>격자</th><th>외곽 여백</th><th>열 간격</th></tr><tr><td>1440px 화면</td><td>12열, 설명 5 + 이미지 7 또는 6:6</td><td>좌우 72px</td><td>24px (열 폭 약 86px)</td></tr><tr><td>작은 화면 (390px)</td><td>4열, 제목 → 장면 → 설명</td><td>20–24px</td><td>16px</td></tr><tr><td>PPT 16:9</td><td>12열, 좌우 기준선 고정</td><td>좌우 5%, 상하 6%</td><td>폭의 약 2%</td></tr><tr><td>A4 읽기자료</td><td>6열, 본문 1열 또는 비교 2열</td><td>16–20mm</td><td>6–8mm</td></tr></table>
+<div><div class="spacing"><div><span style="width:4px;height:4px"></span>4</div><div><span style="width:8px;height:8px"></span>8</div><div><span style="width:12px;height:12px"></span>12</div><div><span style="width:16px;height:16px"></span>16</div><div><span style="width:24px;height:24px"></span>24</div><div><span style="width:32px;height:32px"></span>32</div><div><span style="width:48px;height:48px"></span>48</div><div><span style="width:64px;height:64px"></span>64</div><div><span style="width:96px;height:96px"></span>96</div></div>
+<p class="note" style="margin-top:16px">라벨–설명 8 · 제목–본문 16–24 · 정보 묶음 32–48 · 큰 섹션 64–96px. 모서리는 정보면 8px, 사진 0–8px. 그림자는 실제 장치에만. 모바일에서 넓은 단면은 전경 1장 + 확대 1장으로 나눕니다.</p></div></div>
+<footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s11"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 11 / 17</span></div>
+<h1>사진 · 사람·장치·현장이 한 장면에</h1><p class="desc">장면 하나에 사람 1명과 기람테크 장치 1개. 제작 절차와 생성 문장은 「03_이미지제작기준_v2.0」에 있습니다.</p>
+<table><tr><th>사업</th><th>빛</th><th>거리</th><th>재질</th><th>첫 장면의 주인공</th></tr><tr><td>위치기술</td><td>방향광, 장비의 모서리와 단면</td><td>장비 근접 + 공간 원경</td><td>가공 금속, 회로 기판, 광케이블, 콘크리트</td><td>지하 대합실에서 단말을 보는 사람 1명 + 천장 안테나</td></tr><tr><td>보건안전</td><td>확산광, 얼굴에 강한 그림자 없음</td><td>눈높이 중거리, 상반신 + 기기 전체</td><td>작업복 직물, 무광 플라스틱</td><td>키오스크 앞에서 측정하는 근로자 1명 + 키오스크</td></tr><tr><td>에너지 ICT</td><td>맑은 주광, 그림자 방향 분명</td><td>수평 원경 + 접속부 근접</td><td>흰 판금, 케이블 트레이, 통신랙</td><td>BESS 컨테이너 1동 + 점검 담당자 1명</td></tr></table>
+<div class="split"><div class="block"><div class="label">시점 <span class="st" style="color:#5A4E3A;background:#F1EEE8">전시 계승</span></div><p class="note" style="margin-top:6px">공간 구조는 조감, 사람의 사용 과정은 눈높이 측면, 정보 전달은 평면 도식. 광원은 부드러운 한 방향.</p></div>
+<div class="block"><div class="label">자료 표기</div><p class="note" style="margin-top:6px">실제 제품 · 실제 시연 · 설명용 개념도 · 적용 예시 이미지. 생성 이미지는 「적용 예시 이미지」 캡션을 붙이고, 사진 전체에 사업 색을 입히지 않습니다.</p></div></div>
+<footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s12"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 12 / 17</span></div>
+<h1>도식 · 선과 색에 의미를 줍니다</h1><p class="desc">같은 의미에는 같은 선·색·이름을 씁니다. 사업 주색은 주인공 장치와 경로에만 씁니다.</p>
+<div class="legend">
+<div><svg width="70" height="12"><line x1="0" y1="6" x2="60" y2="6" stroke="#0B7A55" stroke-width="2"/><path d="M60 1 L70 6 L60 11z" fill="#0B7A55"/></svg>실선 화살표 · 데이터 전달</div>
+<div><svg width="70" height="12"><line x1="0" y1="6" x2="70" y2="6" stroke="#0B7A55" stroke-width="2" stroke-dasharray="6 4"/></svg>점선 · 감지·시야 방향</div>
+<div><svg width="44" height="24"><rect width="44" height="24" fill="#0B7A55" opacity=".1"/></svg>투명 면 8~12% · 감지 영역</div>
+<div><svg width="70" height="12"><line x1="0" y1="6" x2="70" y2="6" stroke="#B9B3C2" stroke-width="1"/></svg>회색 1px · 장치와 설명 연결</div>
+<div><svg width="70" height="12"><line x1="0" y1="6" x2="70" y2="6" stroke="#B54708" stroke-width="2"/></svg>경고선 + 「위험 알림」</div>
+<div><svg width="70" height="12"><line x1="0" y1="6" x2="70" y2="6" stroke="#9A93A6" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/></svg>제안 범위 (미구축)</div></div>
+<div class="s57"><ol><li>한 도식은 질문 1개, 단계 3~4개, 단계마다 설명 1문장입니다.</li><li>처음 나오는 부품에는 이름과 역할 1문장을 붙입니다. 아이콘은 24px, 선 1.5~2px 단색입니다.</li>
+<li>복잡하면 전체 흐름 1장과 부품 확대 1장으로 나눕니다.</li><li>연결선은 실제 시스템 구성과 대조한 뒤 그립니다.</li><li>구축한 범위와 제안 범위는 선 종류로 나눕니다.</li></ol>
+<table style="margin-top:0"><tr><th>사업</th><th>도식 주제</th><th>시점</th></tr><tr><td>위치기술</td><td>좌표 입력 → 신호 생성 → 안테나 → 단말</td><td>긴 수평 단면</td></tr>
+<tr><td>보건안전</td><td>측정 → 결과 확인 → 재확인·지원 → 기록</td><td>정면·측면</td></tr><tr><td>에너지 ICT</td><td>감지 → 관제함 → 통신망 → 관제실 → 담당자</td><td>배치도 + 절개 단면</td></tr></table></div>
+<footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s13"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 13 / 17</span></div>
+<h1>문장 · 사업마다 다른 첫 질문</h1><p class="desc">웹 본문은 「~합니다」, 표 안은 명사형입니다. 주어는 기람테크 또는 장면 속 사람입니다.</p>
+<table><tr><th>사업</th><th>첫 질문</th><th>쓰는 말</th><th>피할 말</th></tr><tr><td>위치기술</td><td>지하에서 내 위치는 어디쯤인가</td><td>좌표, 신호 생성, 안테나, 수신 단말, 고정형 GG, 이동형 DRGG</td><td>AI 기능, 근거 없는 정확도 수치</td></tr><tr><td>보건안전</td><td>오늘 내 몸 상태는 어떤가</td><td>측정, 결과 확인, 재측정, 상담, 휴식 안내</td><td>진단, 치료, 작업 가능 판정, 확인 안 된 사고 감소율</td></tr><tr><td>에너지 ICT</td><td>어느 설비부터 점검해야 하는가</td><td>시공, 통신망, MDF, 교환기, CCTV, 관제, 점검</td><td>확인 안 된 자동 차단·소방 연계, 안전 회사식 표현</td></tr></table>
+<div class="block"><div class="label">공통 규칙</div><p class="note" style="margin-top:6px">「자료는 ~를 소개합니다」「기재되어 있습니다」를 쓰지 않습니다. 세 사업을 「안전」 한 단어로 묶지 않습니다. 회의 발언(확산 전 조짐 감지, PLC 감시)은 회사 승인 전까지 「제안 구성」으로만 씁니다.</p></div>
+<footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s14"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 14 / 17</span></div>
+<h1>재사용 요소</h1><p class="desc">Foundation 값을 요소에 적용하고, 요소를 페이지에 배치합니다. <span class="st" style="color:#5A4E3A;background:#F1EEE8">전시 계승</span></p>
+<div class="s75"><table style="margin-top:0"><tr><th>요소</th><th>구성</th><th>변형</th></tr><tr><td>섹션 헤더</td><td>라벨 + 로고 + 구분선</td><td>회사 / 사업 / 기술</td></tr><tr><td>메시지 블록</td><td>제목 + 강조 구절 + 리드</td><td>1행 / 2행 / 3행</td></tr><tr><td>단계 블록</td><td>순서 + 단계명 + 그림 + 설명</td><td>3단계 / 4단계</td></tr><tr><td>장치 설명</td><td>장치 이미지 + 이름 + 역할 1문장</td><td>독립형 / 연결형</td></tr><tr><td>근거 블록</td><td>실제 화면·사진 + 출처 + 조건</td><td>제품 / 시연 / 시험</td></tr><tr><td>비교표</td><td>같은 행 항목 + 2~3개 대상</td><td>제품 / 적용 환경</td></tr><tr><td>이미지 캡션</td><td>자료 유형 + 설명 + 출처</td><td>실제 제품 / 실제 시연 / 설명용 개념도 / 적용 예시</td></tr><tr><td>버튼</td><td>사업 주색 바탕 + 흰 글자 600</td><td>기본 / 올림 / 누름 / 보조</td></tr></table>
+<div style="display:grid;gap:0"><div style="background:#F5F4F8;padding:24px;position:relative;overflow:hidden"><img class="pat" src="assets/symbol.png" alt="" style="right:-40px;bottom:-50px;width:150px">
+<div class="hd" style="padding-top:0"><span style="font-weight:700;color:#201925">위치기술</span><img src="assets/logo.jpg" alt="" style="height:16px"></div>
+<div style="font-size:24px;font-weight:800;line-height:1.25;letter-spacing:-.02em;color:#201925;margin:16px 0 14px">한 문장으로 <span style="color:#4B4A6B">먼저</span> 말합니다</div>
+<span class="btn" style="background:#4B4A6B">자세히 보기 <span class="ar">→</span></span><span class="btn" style="background:#fff;color:#4B4A6B;box-shadow:inset 0 0 0 1px #4B4A6B">자료 받기</span>
+<div class="note" style="margin-top:8px">적용 예시 이미지 · 캡션 14 · 400</div></div><div style="background:#F9F6F4;padding:24px;position:relative;overflow:hidden"><img class="pat" src="assets/symbol.png" alt="" style="right:-40px;bottom:-50px;width:150px">
+<div class="hd" style="padding-top:0"><span style="font-weight:700;color:#201925">보건안전</span><img src="assets/logo.jpg" alt="" style="height:16px"></div>
+<div style="font-size:24px;font-weight:800;line-height:1.25;letter-spacing:-.02em;color:#201925;margin:16px 0 14px">한 문장으로 <span style="color:#7A5A45">먼저</span> 말합니다</div>
+<span class="btn" style="background:#7A5A45">자세히 보기 <span class="ar">→</span></span><span class="btn" style="background:#fff;color:#7A5A45;box-shadow:inset 0 0 0 1px #7A5A45">자료 받기</span>
+<div class="note" style="margin-top:8px">적용 예시 이미지 · 캡션 14 · 400</div></div><div style="background:#F3F9F7;padding:24px;position:relative;overflow:hidden"><img class="pat" src="assets/symbol.png" alt="" style="right:-40px;bottom:-50px;width:150px">
+<div class="hd" style="padding-top:0"><span style="font-weight:700;color:#201925">에너지 ICT</span><img src="assets/logo.jpg" alt="" style="height:16px"></div>
+<div style="font-size:24px;font-weight:800;line-height:1.25;letter-spacing:-.02em;color:#201925;margin:16px 0 14px">한 문장으로 <span style="color:#0B7A55">먼저</span> 말합니다</div>
+<span class="btn" style="background:#0B7A55">자세히 보기 <span class="ar">→</span></span><span class="btn" style="background:#fff;color:#0B7A55;box-shadow:inset 0 0 0 1px #0B7A55">자료 받기</span>
+<div class="note" style="margin-top:8px">적용 예시 이미지 · 캡션 14 · 400</div></div></div></div>
+<p class="note">편집 파일의 레이어는 배경 / 패턴 / 제목 / 본문 / 이미지 / 도식 / 캡션 순서로 나눕니다.</p>
+<footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s15"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 15 / 17</span></div>
+<h1>페이지 구성 · 다섯 가지</h1><p class="desc">한 페이지에 핵심 메시지는 1개입니다. 섹션명과 로고는 모든 페이지에서 같은 위치에 둡니다. <span class="st" style="color:#5A4E3A;background:#F1EEE8">전시 계승</span></p>
+<div class="templates"><div class="wire"><div class="num">01</div><h3>회사 커버</h3><div class="pg" style="grid-template-rows:1fr 2fr 3fr"><i class="t"></i><i></i><i class="p"></i></div><p class="note">핵심 문장 → 세 사업 → 대표 장면</p></div><div class="wire"><div class="num">02</div><h3>사업 소개</h3><div class="pg" style="grid-template-columns:5fr 7fr"><i class="t"></i><i class="p"></i></div><p class="note">고객 상황 → 기술 역할 → 장면 → 제공 범위</p></div><div class="wire"><div class="num">03</div><h3>원리 설명</h3><div class="pg" style="grid-template-rows:1fr 2fr 1fr"><i class="t"></i><i class="p"></i><i></i></div><p class="note">한 문장 원리 → 3~4단계 → 근거·조건</p></div><div class="wire"><div class="num">04</div><h3>적용 사례</h3><div class="pg" style="grid-template-columns:1fr 1fr"><i class="p"></i><i></i></div><p class="note">현장 과제 → 기람테크 역할 → 확인 결과</p></div><div class="wire"><div class="num">05</div><h3>비교·상담</h3><div class="pg" style="grid-template-columns:1fr 1fr 1fr"><i></i><i></i><i></i></div><p class="note">비교 질문 → 같은 항목 2~3열 → 상담 준비</p></div></div>
+<footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s16"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 16 / 17</span></div>
+<h1>검수와 납품</h1><p class="desc">시안마다 판정 시험 5가지를 돌리고, 납품 기준으로 파일을 넘깁니다.</p>
+<div class="split"><div><div class="label">판정 시험 5가지</div><ol style="margin-top:10px">
+<li><b style="color:#201925">흑백 구별</b> 세 사업부 첫 화면을 흑백으로 나란히 놓고, 색 없이 구별되는지 봅니다.</li>
+<li><b style="color:#201925">주인공</b> 처음 보는 사람이 5초 안에 사람 1명·장치 1개와 다음 행동을 말합니다.</li>
+<li><b style="color:#201925">도식 강조</b> 색이 쓰인 요소가 주인공 장치와 경로뿐인지 셉니다.</li>
+<li><b style="color:#201925">대비</b> 모든 글자가 바탕과 4.5:1 이상입니다 (큰 제목 3:1).</li>
+<li><b style="color:#201925">문장</b> 13쪽의 피할 말이 0건입니다.</li></ol></div>
+<table style="margin-top:0"><tr><th>구분</th><th>납품 기준</th></tr><tr><td>파일 이름</td><td>기람테크_사업명_요소명_v버전_날짜</td></tr><tr><td>원본 보존</td><td>전시 최종본, 제품·로고 원본은 고치지 않고 새 버전으로 편집</td></tr><tr><td>이미지</td><td>원본 해상도 우선. 배치 크기의 2배 픽셀 확보. 웹은 긴 변 1600px, JPG 80</td></tr><tr><td>벡터</td><td>로고·선·도식은 편집 가능한 벡터 (SVG)</td></tr><tr><td>색</td><td>화면 RGB. 출력물은 인쇄소 프로파일과 CI 원본 확인 후 변환</td></tr><tr><td>서체</td><td>Pretendard 사용, 대체 서체 발생 여부 확인</td></tr><tr><td>레이어</td><td>배경 / 패턴 / 제목 / 본문 / 이미지 / 도식 / 캡션 순서로 분리</td></tr><tr><td>최종 확인</td><td>글자 넘침, 색 역할, 기울임 0건, 기기 방향, 출처, 공개 가능 범위</td></tr></table></div>
+<footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section><section class="sheet reveal" id="s17"><div class="top"><span>KIRAMTECH / DESIGN FOUNDATION</span><span>제안 v2.1 · 17 / 17</span></div>
+<h1>결정 대기와 이력</h1><p class="desc">아래 항목이 정해지면 상태를 「승인」으로 바꾸고 버전을 올립니다.</p>
+<div class="split"><table style="margin-top:0"><tr><th>항목</th><th>담당</th><th>상태</th></tr>
+<tr><td>색상 1안 기본형1 / 2안 선명형</td><td>박진현</td><td><span class="st" style="color:#3A3548;background:#EEE8F3">제안</span></td></tr>
+<tr><td>CI 원본: 로고 별색, 보호공간, 최소 크기, 흰색 로고</td><td>기람테크</td><td><span class="st" style="color:#7A3D12;background:#F6E9DE">미확인</span></td></tr>
+<tr><td>사업부별 실물 사진</td><td>기람테크</td><td><span class="st" style="color:#7A3D12;background:#F6E9DE">미확인</span></td></tr>
+<tr><td>딥체크 제품명 사용 범위</td><td>기람테크</td><td><span class="st" style="color:#7A3D12;background:#F6E9DE">미확인</span></td></tr>
+<tr><td>회사 대표 문장</td><td>기람테크</td><td><span class="st" style="color:#7A3D12;background:#F6E9DE">미확인</span></td></tr></table>
+<table style="margin-top:0"><tr><th>버전</th><th>날짜</th><th>내용</th></tr>
+<tr><td>Design Guide v0.2</td><td>12-01</td><td>전시 최종본 기반 글자·격자·패턴·도식·템플릿</td></tr>
+<tr><td>Foundation v1.1</td><td>12-18</td><td>사업부 분리, 몸과 금속 색, 사진·문장·시험</td></tr>
+<tr><td>Foundation 2.0</td><td>12-18</td><td>v0.2와 v1.1을 합침. 경보색 주황, 대표 문장 삭제</td></tr>
+<tr><td>Foundation 2.1</td><td>12-18</td><td>재질형을 1안 기본형1로, 선명형을 2안으로 편성. 색상 비교와 대비 계산, 검수 체크리스트, 모바일 목차를 추가한 검토안</td></tr><tr><td>Foundation 2.0.1</td><td>12-18</td><td>형식을 v0.2의 쪽 단위 문서로 바꿈. 둥근 상자·테두리 카드 제거, 평면 블록·라벤더 표 머리, 쪽마다 다른 배치, 스크롤 등장 효과</td></tr></table></div>
+<footer>전시 최종본 · Design Guide v0.2 · Foundation v1.1 기반 · 값은 시안에서 시험하는 제안안</footer></section>
+<script>
+const colors={"A": {"company": {"main": "#36318E", "bg": "#F4F3F9", "hover": "#302B7D", "pressed": "#29256C"}, "positioning": {"main": "#4B4A6B", "bg": "#F5F4F8", "hover": "#42415E", "pressed": "#393851"}, "health": {"main": "#7A5A45", "bg": "#F9F6F4", "hover": "#6B4F3D", "pressed": "#5D4434"}, "energy": {"main": "#0B7A55", "bg": "#F3F9F7", "hover": "#0A6B4B", "pressed": "#085D41"}}, "B": {"company": {"main": "#30205D", "hover": "#2A1C52", "pressed": "#241847", "sub": "#C5BDDB", "tint": "#E2DEED", "bg": "#F5F3F9"}, "positioning": {"main": "#3F3088", "hover": "#372A78", "pressed": "#302467", "sub": "#C2BDDB", "tint": "#E0DEED", "bg": "#F4F3F9"}, "health": {"main": "#984758", "hover": "#863E4D", "pressed": "#743643", "sub": "#DBBDC3", "tint": "#EDDEE1", "bg": "#F9F3F5"}, "energy": {"main": "#32608E", "hover": "#2C547D", "pressed": "#26496C", "sub": "#BDCCDB", "tint": "#DEE6ED", "bg": "#F3F9F7"}}},all=x=>[...document.querySelectorAll(x)],one=x=>document.querySelector(x)
+const names='가이드 소개|이어받은 기준|회사와 사업부|중성색|색상 1안과 2안|주색과 바탕색|색의 역할과 대비|서체와 크기|로고와 심벌|격자와 간격|사진|기술 도식|사업별 문장|공통 요소|페이지 구성|검수와 납품|결정 사항과 이력'.split('|')
+one('nav').innerHTML=names.map((v,i)=>((({0:'개요',3:'색상',7:'기본 규격',10:'콘텐츠',13:'적용과 검수'})[i])?'<small>'+({0:'개요',3:'색상',7:'기본 규격',10:'콘텐츠',13:'적용과 검수'})[i]+'</small>':'')+'<a href="#s'+(i+1)+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+v+'</a>').join('')
+function toggle(open){one('aside').classList.toggle('open',open);one('#menu').setAttribute('aria-expanded',open)}
+one('#menu').onclick=()=>toggle(!one('aside').classList.contains('open'))
+one('aside').onclick=()=>toggle(false)
+onkeydown=e=>{if(e.key==='Escape')toggle(false)}
+const pages=all('.sheet'),links=all('nav a')
+function track(){let i=pages.filter(p=>p.getBoundingClientRect().top<135).length-1;if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)i=16;links.forEach((a,j)=>j===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}
+onscroll=track;track()
+function contrast(hex){return (1.05/(.05+hex.match(/../g).reduce((n,v,i)=>{let a=parseInt(v,16)/255;return n+[.2126,.7152,.0722][i]*(a<=.04045?a/12.92:((a+.055)/1.055)**2.4)},0))).toFixed(2)}
+function choose(k){
+all('#switch button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k+1))
+one("output").textContent="";one('#sample').innerHTML=['positioning','health','energy'].map((key,i)=>{
+if(k<0)return '<article style="--main:#514755;--bg:#faf9fc"><h3>'+['위치기술','보건안전','에너지 ICT'][i]+'</h3><p>'+['지하에서 내 위치는 어디인가?','오늘 내 몸 상태는 어떤가?','어느 설비부터 점검해야 하는가?'][i]+'</p>'+[colors.A[key].main,colors.B[key].main].map((v,j)=>'<div class="choice"><span>'+['1안 기본형1','2안 선명형'][j]+'</span><button title="주색 복사" style="--main:'+v+'">'+v+'</button><small>'+contrast(v.slice(1))+':1</small></div>').join('')+'</article>'
+let c=colors[k===0?'A':'B'][key]
+return '<article style="'+Object.entries(c).map(([a,b])=>'--'+a+':'+b).join(';')+'"><h3>'+['위치기술','보건안전','에너지 ICT'][i]+'</h3><p>'+['지하에서 내 위치는 어디인가?','오늘 내 몸 상태는 어떤가?','어느 설비부터 점검해야 하는가?'][i]+'</p><button title="주색 복사">'+c.main+'</button><small>대비 '+contrast(c.main.slice(1))+':1</small></article>'}).join('')
+all('#sample button').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.textContent);one('output').textContent=b.textContent+' 복사됨';b.dataset.done='1';clearTimeout(b.timer);b.timer=setTimeout(()=>delete b.dataset.done,1800)}catch{prompt('색상 코드',b.textContent)}})}
+all('#switch button').forEach((b,i)=>b.onclick=()=>choose(i-1));choose(-1)
+all('table').forEach(t=>{let d=document.createElement('div');d.className='scroll';t.before(d);d.append(t)})
+const checks=all('#s16 li')
+checks.forEach(r=>{let c=r;c.innerHTML='<label><input type="checkbox">'+c.innerHTML+'</label>'})
+if(checks.length){let o=document.createElement('output');one('#s16 .desc').after(o);let update=()=>o.textContent='확인한 항목　'+all('#s16 input:checked').length+' / '+checks.length;one('#s16').onchange=update;update()}
+</script></main></body></html>

@@ -1,0 +1,367 @@
+{
+  "week": "2026-W52",
+  "range": {
+    "from": "2026-12-21",
+    "to": "2026-12-27"
+  },
+  "status": "current",
+  "summary": "주 초에 경신바이오를 지니어스 독립 케이스로 시작했고, 기람테크 사업부 분리 웹디자인 결정본과 검토안을 /gilam에 별도 목록으로 올렸다.",
+  "kpis": {
+    "activeProjects": 4,
+    "sessions": 2,
+    "newProjects": 0,
+    "filesChanged": 59
+  },
+  "daily": [
+    {
+      "date": "2026-12-21",
+      "weekday": "월",
+      "filesChanged": 47,
+      "topProjectIds": [
+        "16",
+        "09",
+        "03"
+      ],
+      "entries": [
+        {
+          "projectId": "16",
+          "did": "경신바이오 독립 케이스 시작 · 최종보고서 이미지와 관찰원장 정리"
+        },
+        {
+          "projectId": "09",
+          "did": "몸과마음의과학 과제 미제출 명단 정리"
+        },
+        {
+          "projectId": "03",
+          "did": "[ai] (no file changes)",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 4,
+                "out": 1340,
+                "cache_read": 617370,
+                "cache_write": 3633,
+                "messages": 2,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 4,
+              "out": 1340,
+              "cache_read": 617370,
+              "cache_write": 3633,
+              "messages": 2
+            },
+            "costUSD": 0
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "weekday": "화",
+      "filesChanged": 4,
+      "topProjectIds": [
+        "0310",
+        "063",
+        "03"
+      ],
+      "entries": [
+        {
+          "projectId": "0310",
+          "did": "기람테크 사업부 분리 웹디자인 목록을 /gilam에 공개"
+        },
+        {
+          "projectId": "063",
+          "did": "W51 마감 · W52 시작",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 16,
+                "out": 6158,
+                "cache_read": 1837874,
+                "cache_write": 14076,
+                "messages": 8,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 16,
+              "out": 6158,
+              "cache_read": 1837874,
+              "cache_write": 14076,
+              "messages": 8
+            },
+            "costUSD": 0
+          }
+        },
+        {
+          "projectId": "03",
+          "did": "[ai] (no file changes)",
+          "tokens": {
+            "byModel": {
+              "claude-opus-5-5": {
+                "in": 10,
+                "out": 3990,
+                "cache_read": 1132191,
+                "cache_write": 9352,
+                "messages": 5,
+                "costUSD": 0
+              }
+            },
+            "total": {
+              "in": 10,
+              "out": 3990,
+              "cache_read": 1132191,
+              "cache_write": 9352,
+              "messages": 5
+            },
+            "costUSD": 0
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "weekday": "수",
+      "filesChanged": 0,
+      "topProjectIds": []
+    },
+    {
+      "date": "2026-12-24",
+      "weekday": "목",
+      "filesChanged": 0,
+      "topProjectIds": []
+    },
+    {
+      "date": "2026-12-25",
+      "weekday": "금",
+      "filesChanged": 0,
+      "topProjectIds": []
+    },
+    {
+      "date": "2026-12-26",
+      "weekday": "토",
+      "filesChanged": 0,
+      "topProjectIds": []
+    },
+    {
+      "date": "2026-12-27",
+      "weekday": "일",
+      "filesChanged": 0,
+      "topProjectIds": []
+    }
+  ],
+  "projects": [
+    {
+      "id": "16",
+      "pct": 66,
+      "filesChanged": 39,
+      "imp": 4,
+      "nextAction": "경신바이오 최종보고서 마무리 후 지니어스 공개 검토"
+    },
+    {
+      "id": "09",
+      "pct": 14,
+      "filesChanged": 8,
+      "imp": 2,
+      "nextAction": "과제 미제출 명단 확인 후 안내"
+    },
+    {
+      "id": "0310",
+      "pct": 14,
+      "filesChanged": 8,
+      "imp": 3,
+      "nextAction": "색 기준안 결정"
+    },
+    {
+      "id": "063",
+      "pct": 7,
+      "filesChanged": 4,
+      "imp": 2,
+      "nextAction": "주간 갱신 실사이트 확인"
+    }
+  ],
+  "decisions": [],
+  "newProjects": [],
+  "labelChanges": [],
+  "buildAt": "2026-12-22T08:18:00.228Z",
+  "tokens": {
+    "total": {
+      "in": 30,
+      "out": 11488,
+      "cache_read": 3587435,
+      "cache_write": 27061
+    },
+    "costUSD": 0,
+    "costKRW": 0
+  },
+  "usageCoverage": {
+    "claude": {
+      "collectedAt": "2026-12-22T08:18:05.026Z",
+      "period": {
+        "from": "2026-12-21",
+        "to": "2026-12-27"
+      },
+      "method": "message-id-max-usage",
+      "assignedMessages": 15,
+      "unassignedMessages": 224,
+      "duplicateSnapshots": 210,
+      "missingMessageIds": 0,
+      "excludedPrivate": 0,
+      "unassignedByDay": {
+        "2026-12-21": {
+          "messages": 218,
+          "in": 520,
+          "out": 100549,
+          "cache_read": 39475858,
+          "cache_write": 641882
+        },
+        "2026-12-22": {
+          "messages": 6,
+          "in": 12,
+          "out": 4404,
+          "cache_read": 1325383,
+          "cache_write": 29180
+        }
+      },
+      "unpricedModels": [
+        "claude-opus-5-5"
+      ],
+      "costStatus": "partial-historical-prices-not-invoice",
+      "actualCostUSD": null,
+      "apiCostEstimateUSD": null,
+      "sourceStatus": "observed-partial",
+      "source": "local-claude-transcripts"
+    },
+    "codex": {
+      "collectedAt": "2026-12-22T08:18:42.433400+00:00",
+      "audit": {
+        "response-id": 67,
+        "unassigned": 69,
+        "assigned": 1,
+        "cumulative-delta": 3
+      },
+      "source": "local-codex-rollouts",
+      "unassignedByDay": {
+        "2026-12-21": {
+          "in": 18273,
+          "cached": 17920,
+          "out": 205
+        },
+        "2026-12-22": {
+          "in": 381153,
+          "cached": 15724079,
+          "out": 11379
+        }
+      }
+    },
+    "gemini": {
+      "collectedAt": "2026-12-22T08:18:42.433628+00:00",
+      "status": "estimated-weekly-only",
+      "audit": {
+        "databasesSeen": 115,
+        "olderThanWeek": 112,
+        "outsideOrAmbiguousWeek": 3
+      },
+      "dailyAllocation": null,
+      "projectAllocation": null
+    }
+  },
+  "projectTokenUsage": {
+    "codex": [
+      {
+        "date": "2026-12-22",
+        "projectId": "0500",
+        "in": 36670,
+        "out": 202,
+        "cache_read": 11648,
+        "cache_write": 0,
+        "requests": 1,
+        "byModel": {
+          "codex-auto-review": {
+            "in": 36670,
+            "out": 202,
+            "cache_read": 11648,
+            "cache_write": 0,
+            "messages": 1
+          }
+        },
+        "attribution": [
+          "explicit-user-path"
+        ]
+      }
+    ],
+    "audit": {
+      "response-id": 67,
+      "unassigned": 69,
+      "assigned": 1,
+      "cumulative-delta": 3
+    },
+    "note": "Codex output includes reasoning; cached input is a subset of input, separated here. Same-turn tool-path attribution is an inference. Claude entry.tokens unchanged. Unassigned usage is not distributed."
+  },
+  "externalAI": {
+    "codex": {
+      "byModel": {
+        "gpt-6.1-sol": {
+          "in": 261915,
+          "cached": 15495875,
+          "out": 10313,
+          "turns": 64,
+          "costUSD": 0.0
+        },
+        "gpt-6.3-astra": {
+          "in": 18273,
+          "cached": 17920,
+          "out": 205,
+          "turns": 1,
+          "costUSD": 0.0
+        },
+        "codex-auto-review": {
+          "in": 155908,
+          "cached": 239852,
+          "out": 1268,
+          "turns": 5,
+          "costUSD": 0.0
+        }
+      },
+      "costUSD": 0.0,
+      "costByDay": {
+        "2026-12-21": 0.0,
+        "2026-12-22": 0.0
+      },
+      "audit": {
+        "response-id": 67,
+        "unassigned": 69,
+        "assigned": 1,
+        "cumulative-delta": 3
+      },
+      "unpricedModels": [
+        "gpt-6.1-sol",
+        "gpt-6.3-astra",
+        "codex-auto-review"
+      ],
+      "images": 0,
+      "imagesByDay": {}
+    },
+    "gemini": {
+      "byModel": {},
+      "costUSD": 0,
+      "estimated": true,
+      "audit": {
+        "databasesSeen": 115,
+        "olderThanWeek": 112,
+        "outsideOrAmbiguousWeek": 3
+      },
+      "projectAttribution": "unavailable",
+      "unpricedModels": []
+    },
+    "totalUSD": 0.0,
+    "totalKRW": 0,
+    "note": "단가는 기존 2026-09-28 표 유지·미재검증. 미등록 모델 비용 제외(0원 의미 아님). Gemini 교차 주간 대화 제외·프로젝트 귀속 미확인. API 정가 환산(구독 요금 아님). Gemini 필드 해석은 추정. 이미지 장당 단가 미확인이라 장수만 표기.",
+    "pricingSource": "developers.openai.com/api/docs/pricing · ai.google.dev/gemini-api/docs/pricing (2026-09-28 확인)",
+    "costCoverage": "partial-historical-price-table-not-reverified",
+    "actualCostUSD": null,
+    "completeApiCostEstimateUSD": null
+  }
+}

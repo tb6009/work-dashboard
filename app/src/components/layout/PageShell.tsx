@@ -1,7 +1,7 @@
 import Topbar from './Topbar';
 import Footer from './Footer';
 
-type NavKey = 'current' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'projects';
+type NavKey = 'current' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'projects' | 'outcome';
 
 interface Props {
   active: NavKey;

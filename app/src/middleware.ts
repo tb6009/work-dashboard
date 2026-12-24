@@ -2,7 +2,7 @@ import { auth } from '@/auth';
 import { NextResponse } from 'next/server';
 
 /** Routes that require authentication. The home page (/) stays public. */
-const PROTECTED_PREFIXES = ['/daily', '/weekly', '/monthly', '/yearly', '/projects', '/v/'];
+const PROTECTED_PREFIXES = ['/daily', '/weekly', '/monthly', '/yearly', '/projects', '/outcome', '/v/'];
 
 export default auth((req) => {
   const { pathname, searchParams } = req.nextUrl;
@@ -32,6 +32,6 @@ export const config = {
   // public 폴더의 포트폴리오 페이지·홈·봇 요청에서는 서버 함수가 돌지 않게 한다 (CPU 절약).
   matcher: [
     '/daily/:path*', '/weekly/:path*', '/monthly/:path*',
-    '/yearly/:path*', '/projects/:path*', '/v/:path*',
+    '/yearly/:path*', '/projects/:path*', '/outcome/:path*', '/v/:path*',
   ],
 };

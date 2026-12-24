@@ -1,16 +1,146 @@
 [
-  { "id": "01", "name": "admin",            "label": "전체 관리",          "description": "워크스페이스 관리 + 블로그 + 잡파일",      "order": 1, "hidden": false },
-  { "id": "02", "name": "Data_Kaywon",      "label": "계원예대 연구",       "description": "2026 연구계획 + 스크래핑 도구",          "order": 2, "hidden": false },
-  { "id": "03", "name": "school_project",   "label": "학교 프로젝트",       "description": "학교 컨설팅·리서치 묶음",                 "order": 3, "hidden": false },
-  { "id": "04", "name": "aSSIST",           "label": "aSSIST 강의",        "description": "aSSIST 수업실습",                       "order": 4, "hidden": false },
-  { "id": "05", "name": "phD_Research",     "label": "박사 연구",           "description": "논문·방법론·페르소나",                  "order": 5, "hidden": false },
-  { "id": "06", "name": "Personal_Project", "label": "개인 프로젝트",       "description": "개인 도구·실험 프로젝트",                 "order": 6, "hidden": false },
-  { "id": "07", "name": "_empty",           "label": "(빈 자리)",          "description": "아직 번호 줄 카테고리 없음. 다른 의미 없음.", "order": 7, "hidden": true },
-  { "id": "08", "name": "project",          "label": "외부 프로젝트",       "description": "브랜드·강의·강연",                       "order": 8, "hidden": false },
-  { "id": "09", "name": "몸과마음의과학",      "label": "몸과 마음의 과학",     "description": "강의·연구·출판 통합",                    "order": 9, "hidden": false },
-  { "id": "10", "name": "보고살피다",         "label": "보고살피다",          "description": "\"보살피고\" 챗봇 빌드 + 실험",            "order": 10, "hidden": false },
-  { "id": "11", "name": "omx_wiki",         "label": "지식 위키",           "description": "LLM 유지보수 영속 지식 위키 (Karpathy LLM Wiki 패턴)", "order": 11, "hidden": false },
-  { "id": "13", "name": "Image",            "label": "이미지·영상 제작",     "description": "생성 이미지·AI 영상 제작과 방법론 아카이브",  "order": 13, "hidden": false },
-  { "id": "15", "name": "Data이관",         "label": "이관·워크숍",         "description": "자료 이관 보관소와 컨텍스트 엔지니어링 워크숍", "order": 15, "hidden": false },
-  { "id": "16", "name": "jiniius",          "label": "jiniius 시스템",      "description": "검색 추천·소비자 반응 기반 마케팅 조사 체계", "order": 16, "hidden": false }
+  {
+    "id": "01",
+    "name": "admin",
+    "label": "전체 관리",
+    "description": "워크스페이스 관리 + 블로그 + 잡파일",
+    "order": 1,
+    "hidden": false
+  },
+  {
+    "id": "02",
+    "name": "Data_Kaywon",
+    "label": "계원예대 연구",
+    "description": "2026 연구계획 + 스크래핑 도구",
+    "order": 2,
+    "hidden": false
+  },
+  {
+    "id": "03",
+    "name": "school_project",
+    "label": "학교 프로젝트",
+    "description": "학교 컨설팅·리서치 묶음",
+    "order": 3,
+    "hidden": false
+  },
+  {
+    "id": "04",
+    "name": "aSSIST",
+    "label": "aSSIST 강의",
+    "description": "aSSIST 수업실습",
+    "order": 4,
+    "hidden": false
+  },
+  {
+    "id": "05",
+    "name": "phD_Research",
+    "label": "박사 연구",
+    "description": "논문·방법론·페르소나",
+    "order": 5,
+    "hidden": false
+  },
+  {
+    "id": "06",
+    "name": "Personal_Project",
+    "label": "개인 프로젝트",
+    "description": "개인 도구·실험 프로젝트",
+    "order": 6,
+    "hidden": false
+  },
+  {
+    "id": "07",
+    "name": "_empty",
+    "label": "(빈 자리)",
+    "description": "아직 번호 줄 카테고리 없음. 다른 의미 없음.",
+    "order": 7,
+    "hidden": true
+  },
+  {
+    "id": "08",
+    "name": "project",
+    "label": "외부 프로젝트",
+    "description": "브랜드·강의·강연",
+    "order": 8,
+    "hidden": false
+  },
+  {
+    "id": "09",
+    "name": "몸과마음의과학",
+    "label": "몸과 마음의 과학",
+    "description": "강의·연구·출판 통합",
+    "order": 9,
+    "hidden": false
+  },
+  {
+    "id": "10",
+    "name": "보고살피다",
+    "label": "보고살피다",
+    "description": "\"보살피고\" 챗봇 빌드 + 실험",
+    "order": 10,
+    "hidden": false
+  },
+  {
+    "id": "11",
+    "name": "omx_wiki",
+    "label": "지식 위키",
+    "description": "LLM 유지보수 영속 지식 위키 (Karpathy LLM Wiki 패턴)",
+    "order": 11,
+    "hidden": false
+  },
+  {
+    "id": "12",
+    "name": "Writing",
+    "label": "집필",
+    "description": "글쓰기 작업장과 코칭 봇",
+    "order": 12,
+    "hidden": false
+  },
+  {
+    "id": "13",
+    "name": "Image",
+    "label": "이미지·영상 제작",
+    "description": "생성 이미지·AI 영상 제작과 방법론 아카이브",
+    "order": 13,
+    "hidden": false
+  },
+  {
+    "id": "14",
+    "name": "MOV",
+    "label": "영상 편집",
+    "description": "프리미어 영상 편집",
+    "order": 14,
+    "hidden": false
+  },
+  {
+    "id": "15",
+    "name": "Data이관",
+    "label": "이관·워크숍",
+    "description": "자료 이관 보관소와 컨텍스트 엔지니어링 워크숍",
+    "order": 15,
+    "hidden": false
+  },
+  {
+    "id": "16",
+    "name": "jiniius",
+    "label": "jiniius 시스템",
+    "description": "검색 추천·소비자 반응 기반 마케팅 조사 체계",
+    "order": 16,
+    "hidden": false
+  },
+  {
+    "id": "20",
+    "name": "DESIGN",
+    "label": "디자인 통합",
+    "description": "디자인 시스템·정보 디자인·웹앱·산업 분석",
+    "order": 20,
+    "hidden": false
+  },
+  {
+    "id": "30",
+    "name": "Business",
+    "label": "비즈니스",
+    "description": "가격 등 사업 검토",
+    "order": 30,
+    "hidden": false
+  }
 ]

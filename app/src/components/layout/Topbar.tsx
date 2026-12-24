@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import AuthButton from './AuthButton';
 
-type NavKey = 'current' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'projects';
+type NavKey = 'current' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'projects' | 'outcome';
 
 // 현재 월/연도 (Topbar 링크용)
 function nowMonthId(): string {
@@ -19,6 +19,7 @@ const NAV_ITEMS: Array<{ key: NavKey; label: string; href: string }> = [
   { key: 'monthly',  label: '월간',     href: `/monthly/${nowMonthId()}` },
   { key: 'yearly',   label: '연간',     href: `/yearly/${nowYear()}` },
   { key: 'projects', label: '프로젝트', href: '/projects' },
+  { key: 'outcome',  label: 'Work Outcome', href: '/outcome' },
 ];
 
 interface Props {

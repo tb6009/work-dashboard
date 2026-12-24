@@ -1,0 +1,2851 @@
+[
+ {
+  "group": "기람테크",
+  "title": "기람테크 KGPS 기술소개 통합 발표 v0.27",
+  "path": "/gilam/pt/kgps/index.html",
+  "sub": "pt/kgps",
+  "date": "2026-12-22"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 Foundation 회사 소개자료 v1.4",
+  "path": "/gilam/pt/foundation/index.html",
+  "sub": "pt/foundation",
+  "date": "2026-12-22"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 | 웹 디자인 3안",
+  "path": "/gilam/division/review/web3/index.html",
+  "sub": "division/review/web3",
+  "date": "2026-12-22"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 디자인 파운데이션 2.1",
+  "path": "/gilam/division/review/foundation/02_상세규격_v2.1.html",
+  "sub": "division/review/foundation",
+  "date": "2026-12-22"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 디자인 파운데이션",
+  "path": "/gilam/division/review/foundation/01_기람테크_디자인파운데이션_v2.1.html",
+  "sub": "division/review/foundation",
+  "date": "2026-12-22"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 디자인 파운데이션 1.1 · 사업부 분리",
+  "path": "/gilam/division/decided/06_기람테크_디자인파운데이션_v1.1.html",
+  "sub": "division/decided",
+  "date": "2026-12-22"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 웹 시안 컨셉 3안 v1.0",
+  "path": "/gilam/division/decided/01_시안컨셉3안_v1.0.html",
+  "sub": "division/decided",
+  "date": "2026-12-22"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 웹 시안 3안 · 와이어프레임 v0.6",
+  "path": "/gilam/division/decided/01_시안3안_와이어프레임_v0.6.html",
+  "sub": "division/decided",
+  "date": "2026-12-22"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "서비스 이용약관 | JINIIUS 지니어스",
+  "path": "/jiniius-system/terms.html",
+  "sub": "",
+  "date": "2026-12-16"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "개인정보처리방침 | JINIIUS 지니어스",
+  "path": "/jiniius-system/privacy.html",
+  "sub": "",
+  "date": "2026-12-16"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "연구 및 협업 문의 | JINIIUS 지니어스",
+  "path": "/jiniius-system/contact.html",
+  "sub": "",
+  "date": "2026-12-16"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "지역 중소기업을 위한 디자인 연구 | JINIIUS 지니어스",
+  "path": "/jiniius-system/about.html",
+  "sub": "",
+  "date": "2026-12-16"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "11. 에버티 · 시장과 디자인 실행안",
+  "path": "/jiniius-system/에버티/index.html",
+  "sub": "에버티",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "에버티(EVERTEA) 5대 군집·공백 인터랙티브 시각화 보드 — 지니어스 × Foundation 2",
+  "path": "/jiniius-system/에버티/04_UI/02_에버티_5대_군집공백_시각화.html",
+  "sub": "에버티/04_UI",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "에버티(EVERTEA) 전체 검색관계망 (Depth 0→6 · 언어별 서브군집) — 지니어스 UI v1.1",
+  "path": "/jiniius-system/에버티/04_UI/01_에버티_검색관계망_지니어스.html",
+  "sub": "에버티/04_UI",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "에버티(EVERTEA) Depth 5 주변 행동 · 연관 콘텐츠 · SNS 종합 분석 — Foundation 2",
+  "path": "/jiniius-system/에버티/03_분석/04_에버티_Depth5_주변행동_연관콘텐츠_foundation2.html",
+  "sub": "에버티/03_분석",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "에버티(EVERTEA) 4대 데이터셋 탐색적 분석(EDA) — Foundation 2",
+  "path": "/jiniius-system/에버티/03_분석/03_에버티_EDA_foundation2.html",
+  "sub": "에버티/03_분석",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "10. 꽁래쉬 · 시장과 디자인 실행안",
+  "path": "/jiniius-system/꽁래쉬/index.html",
+  "sub": "꽁래쉬",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "10. 꽁래쉬 · 시장과 디자인 실행안",
+  "path": "/jiniius-system/꽁래쉬/06_보고/02_꽁래쉬_에버티표준_통합심층리서치_foundation2.html",
+  "sub": "꽁래쉬/06_보고",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "꽁래쉬(KKONGLASH) 5대 군집·공백 인터랙티브 시각화",
+  "path": "/jiniius-system/꽁래쉬/04_UI/02_꽁래쉬_5대군집_공백_심화보드.html",
+  "sub": "꽁래쉬/04_UI",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "꽁래쉬(KKONGLASH) 전체 검색관계망 (Depth 0→2 · 언어별 서브군집) — 지니어스 UI v1.1",
+  "path": "/jiniius-system/꽁래쉬/04_UI/01_꽁래쉬_검색관계망_지니어스.html",
+  "sub": "꽁래쉬/04_UI",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "꽁래쉬 | 디자인 전략 심층 보고서",
+  "path": "/jiniius-system/꽁래쉬/03_분석/08_꽁래쉬_디자인전략_심층진단.html",
+  "sub": "꽁래쉬/03_분석",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "사용 후기와 광고 요약에서 확인할 질문을 나눈다",
+  "path": "/jiniius-system/꽁래쉬/03_분석/07_꽁래쉬_SNS_커뮤니티_별점리뷰_foundation2.html",
+  "sub": "꽁래쉬/03_분석",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "구매처 이동 전에 제품 규격을 비교할 수 있게 한다",
+  "path": "/jiniius-system/꽁래쉬/03_분석/06_꽁래쉬_8관점_디자인진단_foundation2.html",
+  "sub": "꽁래쉬/03_분석",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "꽁래쉬 주변 행동과 연관 콘텐츠",
+  "path": "/jiniius-system/꽁래쉬/03_분석/04_꽁래쉬_Depth5_주변행동_연관콘텐츠_foundation2.html",
+  "sub": "꽁래쉬/03_분석",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "EDA분석",
+  "path": "/jiniius-system/꽁래쉬/03_분석/03_꽁래쉬_EDA_foundation2.html",
+  "sub": "꽁래쉬/03_분석",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "3단계 조사 현황 · 2026년 12월 14일",
+  "path": "/jiniius-system/꽁래쉬/02_관찰원장/주차별/status.html",
+  "sub": "꽁래쉬/02_관찰원장/주차별",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "첫 구매와 다음 선택을 나눠 봅니다",
+  "path": "/jiniius-system/꽁래쉬/02_관찰원장/주차별/insights.html",
+  "sub": "꽁래쉬/02_관찰원장/주차별",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "다이소몰 꽁래쉬 상품과 후기",
+  "path": "/jiniius-system/꽁래쉬/02_관찰원장/주차별/daiso.html",
+  "sub": "꽁래쉬/02_관찰원장/주차별",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "주차별 자동완성",
+  "path": "/jiniius-system/꽁래쉬/02_관찰원장/주차별/2026-W51.html",
+  "sub": "꽁래쉬/02_관찰원장/주차별",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "검색관계망 1차 보고서",
+  "path": "/jiniius-system/꽁래쉬/02_관찰원장/주차별/01_자동완성_1차보고서.html",
+  "sub": "꽁래쉬/02_관찰원장/주차별",
+  "date": "2026-12-14"
+ },
+ {
+  "group": "기람테크",
+  "title": "작업 통로의 위험 구역 감지 · 기람테크",
+  "path": "/gilam/web/wire/shas.html",
+  "sub": "web/wire",
+  "date": "2026-12-13"
+ },
+ {
+  "group": "기람테크",
+  "title": "지하에서 내 위치를 알려주는 기술 · 기람테크",
+  "path": "/gilam/web/wire/position.html",
+  "sub": "web/wire",
+  "date": "2026-12-13"
+ },
+ {
+  "group": "기람테크",
+  "title": "전체 사이트맵 · 기람테크",
+  "path": "/gilam/web/wire/map.html",
+  "sub": "web/wire",
+  "date": "2026-12-13"
+ },
+ {
+  "group": "기람테크",
+  "title": "안전한 현장을 위한 기술 인프라 · 기람테크",
+  "path": "/gilam/web/wire/index.html",
+  "sub": "web/wire",
+  "date": "2026-12-13"
+ },
+ {
+  "group": "기람테크",
+  "title": "보건안전 · 딥체크 · 기람테크",
+  "path": "/gilam/web/wire/deepcheck.html",
+  "sub": "web/wire",
+  "date": "2026-12-13"
+ },
+ {
+  "group": "기람테크",
+  "title": "에너지 · BESS · 기람테크",
+  "path": "/gilam/web/wire/bess.html",
+  "sub": "web/wire",
+  "date": "2026-12-13"
+ },
+ {
+  "group": "기람테크",
+  "title": "지하에서 내 위치를 알려주는 기술 · 기람테크",
+  "path": "/gilam/web/main/position.html",
+  "sub": "web/main",
+  "date": "2026-12-13"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 · 안전환경 기술",
+  "path": "/gilam/web/main/index.html",
+  "sub": "web/main",
+  "date": "2026-12-13"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 | 위치기술",
+  "path": "/gilam/web/kgps/index.html",
+  "sub": "web/kgps",
+  "date": "2026-12-13"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 브랜드 콘셉트 PT",
+  "path": "/gilam/pt/brand/index.html",
+  "sub": "pt/brand",
+  "date": "2026-12-13"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 디자인 파운데이션 · v0.15",
+  "path": "/gilam/design-system/index.html",
+  "sub": "design-system",
+  "date": "2026-12-13"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "에버티(EVERTEA) 전체 검색관계망 (Depth 0→6 · 언어별 서브군집) — 지니어스 UI v1.1",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/05_에버티_검색관계망.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-09"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "에버티(EVERTEA) 4대 데이터셋 탐색적 분석(EDA) — Foundation 2",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/05_에버티_EDA.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-09"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "에버티(EVERTEA) Depth 5 주변 행동 · 연관 콘텐츠 · SNS 종합 분석 — Foundation 2",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/05_에버티_Depth5통합.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-09"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "에버티(EVERTEA) 5대 군집·공백 인터랙티브 시각화 보드 — 지니어스 × Foundation 2",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/05_에버티_5대시각화.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-09"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "(주)지비오 · 차미돈 인스타그램 SNS 종합 분석 보고서 — Foundation 2",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/02_지비오_SNS분석.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-08"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "10. (주)모든테크 — 종합 분석 및 디자인 실행 가이드",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/10_모든테크.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "09. 라당스컴퍼니 (LA DANSE) — 종합 분석 및 디자인 실행 가이드",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/09_라당스컴퍼니.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "08. 하나푸드 — 종합 분석 및 디자인 실행 가이드",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/08_하나푸드.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "07. 행복한사람들 — 종합 분석 및 디자인 실행 가이드",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/07_행복한사람들.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "06. (주)단디메카 — 종합 분석 및 디자인 실행 가이드",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/06_단디메카.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "05. 에버티 (EVERTEA) — 종합 분석 및 디자인 실행 가이드",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/05_에버티.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "04. 예스넷(주) — 종합 분석 및 디자인 실행 가이드",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/04_예스넷.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "03. 케이비마켓 — 종합 분석 및 디자인 실행 가이드",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/03_케이비마켓.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "02. (주)지비오 — 종합 분석 및 디자인 실행 가이드",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/02_지비오.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "01. (주)경신바이오 — 종합 분석 및 디자인 실행 가이드",
+  "path": "/jiniius-system/디자인터칭데이_9개사/reports/01_경신바이오.html",
+  "sub": "디자인터칭데이_9개사/reports",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "jiniius · 기업 분석 보고서 뷰어",
+  "path": "/jiniius-system/디자인터칭데이_9개사/report_viewer.html",
+  "sub": "디자인터칭데이_9개사",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "jiniius · 08 의왕시 디자인터칭데이 기업 검색 인텐트 전체 관계망",
+  "path": "/jiniius-system/디자인터칭데이_9개사/keyword_network.html",
+  "sub": "디자인터칭데이_9개사",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "jiniius · 디자인 평가 실물 증거 갤러리 (웹·자사몰·SNS·카피·해시태그)",
+  "path": "/jiniius-system/디자인터칭데이_9개사/gallery.html",
+  "sub": "디자인터칭데이_9개사",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "jiniius · 02 기업리서치 — 의왕시 디자인터칭데이 9개사 3-Track 대시보드",
+  "path": "/jiniius-system/디자인터칭데이_9개사/dashboard.html",
+  "sub": "디자인터칭데이_9개사",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "의왕시 디자인터칭데이 — 검색 인텐트·군집분석 시각화 보고서",
+  "path": "/jiniius-system/디자인터칭데이_9개사/cluster_report.html",
+  "sub": "디자인터칭데이_9개사",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "의왕시 검색추천 지도",
+  "path": "/jiniius-system/04_케이스스터디/의왕시/의왕시_검색추천지도.html",
+  "sub": "04_케이스스터디/의왕시",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "의왕 시정·기업 현황",
+  "path": "/jiniius-system/04_케이스스터디/의왕시/시정기업현황.html",
+  "sub": "04_케이스스터디/의왕시",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "의왕 시민 의견과 대응",
+  "path": "/jiniius-system/04_케이스스터디/의왕시/시민의견과대응.html",
+  "sub": "04_케이스스터디/의왕시",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "의왕시 수집 현황과 검색어 지도",
+  "path": "/jiniius-system/04_케이스스터디/의왕시/수집진행률.html",
+  "sub": "04_케이스스터디/의왕시",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "의왕시 산업지도",
+  "path": "/jiniius-system/04_케이스스터디/의왕시/산업지도.html",
+  "sub": "04_케이스스터디/의왕시",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "의왕 사건 시간축",
+  "path": "/jiniius-system/04_케이스스터디/의왕시/사건시간축.html",
+  "sub": "04_케이스스터디/의왕시",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "관찰어 선정 원장",
+  "path": "/jiniius-system/04_케이스스터디/의왕시/관찰어선정.html",
+  "sub": "04_케이스스터디/의왕시",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "jiniius · 08 의왕시 디자인터칭데이 기업 검색 인텐트 전체 관계망",
+  "path": "/jiniius-system/04_케이스스터디/의왕기업인텐트/의왕기업_키워드_관계망.html",
+  "sub": "04_케이스스터디/의왕기업인텐트",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "의왕시 디자인터칭데이 — 검색 인텐트·군집분석 시각화 보고서",
+  "path": "/jiniius-system/04_케이스스터디/의왕기업인텐트/의왕기업_인텐트_군집분석_보고서.html",
+  "sub": "04_케이스스터디/의왕기업인텐트",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "계원 · 여섯 가지 관계망",
+  "path": "/jiniius-system/04_케이스스터디/계원/계원_키워드_관계망.html",
+  "sub": "04_케이스스터디/계원",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "계원 · 여섯 가지 관계망",
+  "path": "/jiniius-system/04_케이스스터디/계원/계원_관계망_6개탭_확정본_20261205.html",
+  "sub": "04_케이스스터디/계원",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "MNS · 세 브랜드 관계망",
+  "path": "/jiniius-system/04_케이스스터디/MNS/MNS_전체_키워드_관계망.html",
+  "sub": "04_케이스스터디/MNS",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "GF · 검색어 군집 관계망",
+  "path": "/jiniius-system/04_케이스스터디/Gameaify/26_GF_군집간_연결_관계망.html",
+  "sub": "04_케이스스터디/Gameaify",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "GF 검색어 계층 군집 분석",
+  "path": "/jiniius-system/04_케이스스터디/Gameaify/24_GF_검색어_계층군집_중요도.html",
+  "sub": "04_케이스스터디/Gameaify",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "GF 리서치 한눈에 보기",
+  "path": "/jiniius-system/04_케이스스터디/Gameaify/22_GF_세션종합_공통인사이트.html",
+  "sub": "04_케이스스터디/Gameaify",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "GF 글로벌 제작 과업 지도",
+  "path": "/jiniius-system/04_케이스스터디/Gameaify/21_GF_글로벌_근거_분포와_연결.html",
+  "sub": "04_케이스스터디/Gameaify",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "GF 검색어 연결 지도",
+  "path": "/jiniius-system/04_케이스스터디/Gameaify/20_GF_국가_군집_연결어지도.html",
+  "sub": "04_케이스스터디/Gameaify",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "GF 에셋 제작 검색 경로",
+  "path": "/jiniius-system/04_케이스스터디/Gameaify/12_GF_에셋제작_한눈에보기.html",
+  "sub": "04_케이스스터디/Gameaify",
+  "date": "2026-12-07"
+ },
+ {
+  "group": "기람테크",
+  "title": "버전2- 콘텐츠 디자인 · 기람테크",
+  "path": "/gilam/exhibit16/index.html",
+  "sub": "exhibit16",
+  "date": "2026-11-18"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "학교명 출발 비교 v0.5",
+  "path": "/jiniius-system/04_케이스스터디/경기남부/학교명출발_비교보고서_v0.5.html",
+  "sub": "04_케이스스터디/경기남부",
+  "date": "2026-11-16"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "4개 예술대학 · 추천 경로 비교",
+  "path": "/jiniius-system/04_케이스스터디/경기남부/03_학교별_관계망_테스트_v0.7.html",
+  "sub": "04_케이스스터디/경기남부",
+  "date": "2026-11-16"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "4개 예술대학 · 핵심 인사이트",
+  "path": "/jiniius-system/04_케이스스터디/경기남부/02_핵심인사이트_최신.html",
+  "sub": "04_케이스스터디/경기남부",
+  "date": "2026-11-16"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 딥체크 전시",
+  "path": "/gilam/index.html",
+  "sub": "",
+  "date": "2026-11-16"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 부스 공간 비교",
+  "path": "/gilam/booth/index.html",
+  "sub": "booth",
+  "date": "2026-11-16"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 · 최신 3D 비교",
+  "path": "/gilam/booth/3D_최신.html",
+  "sub": "booth",
+  "date": "2026-11-16"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 · 3D 부스 비교",
+  "path": "/gilam/booth/3D_비교_v0.6.html",
+  "sub": "booth",
+  "date": "2026-11-16"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 · 3D 부스 비교",
+  "path": "/gilam/booth/3D_비교_v0.5.html",
+  "sub": "booth",
+  "date": "2026-11-16"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 · 3D 부스 비교",
+  "path": "/gilam/booth/3D_비교_v0.4.html",
+  "sub": "booth",
+  "date": "2026-11-16"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 · 3D 부스 비교",
+  "path": "/gilam/booth/3D_비교_v0.3.html",
+  "sub": "booth",
+  "date": "2026-11-16"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 · 3D 부스 비교",
+  "path": "/gilam/booth/3D_비교_v0.2.html",
+  "sub": "booth",
+  "date": "2026-11-16"
+ },
+ {
+  "group": "기람테크",
+  "title": "기람테크 · 3D 부스 비교",
+  "path": "/gilam/booth/3D_비교.html",
+  "sub": "booth",
+  "date": "2026-11-16"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "JINIIUS 지니어스 | 웹 데이터를 기업의 실행으로 연결하는 디자인 연구",
+  "path": "/jiniius-system/index.html",
+  "sub": "",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "계원 · 학과별로 보기",
+  "path": "/jiniius-system/04_케이스스터디/계원/03_계원_학과별_간편보기_v0.7.html",
+  "sub": "04_케이스스터디/계원",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "계원 입시 · 한국어 검색 관계망",
+  "path": "/jiniius-system/04_케이스스터디/계원/01_계원_학과별_검색관계망_v0.9.html",
+  "sub": "04_케이스스터디/계원",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "4개 예술대학 핵심 인사이트 v0.4",
+  "path": "/jiniius-system/04_케이스스터디/경기남부/핵심_인사이트_보고서_v0.4.html",
+  "sub": "04_케이스스터디/경기남부",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "4개 예술대학 · 추천 경로 비교",
+  "path": "/jiniius-system/04_케이스스터디/경기남부/01_4개학교_출발화면_v0.1.html",
+  "sub": "04_케이스스터디/경기남부",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "톤28 경영진 요약",
+  "path": "/jiniius-system/04_케이스스터디/TOUN28/summary.html",
+  "sub": "04_케이스스터디/TOUN28",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "조사 채널과 화면 · jiniius시스템",
+  "path": "/jiniius-system/04_케이스스터디/TOUN28/sources.html",
+  "sub": "04_케이스스터디/TOUN28",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "톤28 리뷰 분석",
+  "path": "/jiniius-system/04_케이스스터디/TOUN28/reviews.html",
+  "sub": "04_케이스스터디/TOUN28",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "TOUN28 사례",
+  "path": "/jiniius-system/04_케이스스터디/TOUN28/index.html",
+  "sub": "04_케이스스터디/TOUN28",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "후기 수치와 출처 · jiniius시스템",
+  "path": "/jiniius-system/04_케이스스터디/TOUN28/evidence.html",
+  "sub": "04_케이스스터디/TOUN28",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "TOUN28 Executive Summary",
+  "path": "/jiniius-system/04_케이스스터디/TOUN28/docs/23_경영진_요약_3장.html",
+  "sub": "04_케이스스터디/TOUN28/docs",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "TOUN28 — 동일 제품 디자인과 반응",
+  "path": "/jiniius-system/04_케이스스터디/TOUN28/docs/22_동일제품_디자인비교.html",
+  "sub": "04_케이스스터디/TOUN28/docs",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "TOUN28 디자인 근거 비교",
+  "path": "/jiniius-system/04_케이스스터디/TOUN28/docs/21_디자인근거_비교보드.html",
+  "sub": "04_케이스스터디/TOUN28/docs",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "TOUN28 · 검색 관계망",
+  "path": "/jiniius-system/04_케이스스터디/TOUN28/docs/18_톤28_검색관계망.html",
+  "sub": "04_케이스스터디/TOUN28/docs",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "TOUN28 · 관심의 지도",
+  "path": "/jiniius-system/04_케이스스터디/TOUN28/docs/17_톤28_관심지도.html",
+  "sub": "04_케이스스터디/TOUN28/docs",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "TOUN28 관심어 경로 비교",
+  "path": "/jiniius-system/04_케이스스터디/TOUN28/docs/15_관심어3단계_비교보드.html",
+  "sub": "04_케이스스터디/TOUN28/docs",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "톤28 지역 메인 비교",
+  "path": "/jiniius-system/04_케이스스터디/TOUN28/docs/09_지역메인_비교보드.html",
+  "sub": "04_케이스스터디/TOUN28/docs",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "세 브랜드 · 한국어 검색 관계망",
+  "path": "/jiniius-system/04_케이스스터디/MNS/01_세브랜드_한국어_검색관계망.html",
+  "sub": "04_케이스스터디/MNS",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "조사와 보고서 작성 기준 · jiniius시스템",
+  "path": "/jiniius-system/00_방법론/writing.html",
+  "sub": "00_방법론",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "레퍼런스",
+  "path": "/jiniius-system/00_방법론/references.html",
+  "sub": "00_방법론",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "인사이트 프로세스",
+  "path": "/jiniius-system/00_방법론/insight-process.html",
+  "sub": "00_방법론",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "jiniius 시스템",
+  "title": "사랑받는 브랜드를 연구하는 방법",
+  "path": "/jiniius-system/00_방법론/index.html",
+  "sub": "00_방법론",
+  "date": "2026-11-14"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "이미지를 만드는 선택 · 시각문법 수업 포스터",
+  "path": "/image-case-studies/visual-grammar-spatial/index.html",
+  "sub": "visual-grammar-spatial",
+  "date": "2026-10-22"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구계획서 3페이지 요약",
+  "path": "/phd-research-model/v0.96/검증이력/흐름동기화전_20261018/24_연구계획서_3페이지_요약.html",
+  "sub": "v0.96/검증이력/흐름동기화전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "01_연구계획서_v0.96",
+  "path": "/phd-research-model/v0.96/검증이력/흐름동기화전_20261018/01_연구계획서_v0.96.html",
+  "sub": "v0.96/검증이력/흐름동기화전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 일과 역량 — 연구 v0.96",
+  "path": "/phd-research-model/v0.96/검증이력/요약본추가전_20261018/index.html",
+  "sub": "v0.96/검증이력/요약본추가전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 AI 사용과 업무 경험 — 설문지",
+  "path": "/phd-research-model/v0.96/검증이력/요약본추가전_20261018/15_실제설문지_v0.96.html",
+  "sub": "v0.96/검증이력/요약본추가전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 일과 역량 — 연구 v0.96",
+  "path": "/phd-research-model/v0.96/검증이력/요약본추가전_20261018/00_연구개요_v0.96.html",
+  "sub": "v0.96/검증이력/요약본추가전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구계획서 3페이지 요약",
+  "path": "/phd-research-model/v0.96/검증이력/연구별분리전_20261018/24_연구계획서_3페이지_요약.html",
+  "sub": "v0.96/검증이력/연구별분리전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "01_연구계획서_v0.96",
+  "path": "/phd-research-model/v0.96/검증이력/연구별분리전_20261018/01_연구계획서_v0.96.html",
+  "sub": "v0.96/검증이력/연구별분리전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구계획서 3페이지 요약",
+  "path": "/phd-research-model/v0.96/검증이력/배경연결수정전_20261018/24_연구계획서_3페이지_요약.html",
+  "sub": "v0.96/검증이력/배경연결수정전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "01_연구계획서_v0.96",
+  "path": "/phd-research-model/v0.96/검증이력/배경연결수정전_20261018/01_연구계획서_v0.96.html",
+  "sub": "v0.96/검증이력/배경연결수정전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구계획서 3페이지 요약",
+  "path": "/phd-research-model/v0.96/검증이력/문장정리전_20261018/24_연구계획서_3페이지_요약.html",
+  "sub": "v0.96/검증이력/문장정리전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "07_연구질문·분석대응_v0.96",
+  "path": "/phd-research-model/v0.96/검증이력/문장정리전_20261018/07_연구질문·분석대응_v0.96.html",
+  "sub": "v0.96/검증이력/문장정리전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "06_이론적배경·연구공백_v0.96",
+  "path": "/phd-research-model/v0.96/검증이력/문장정리전_20261018/06_이론적배경·연구공백_v0.96.html",
+  "sub": "v0.96/검증이력/문장정리전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "01_연구계획서_v0.96",
+  "path": "/phd-research-model/v0.96/검증이력/문장정리전_20261018/01_연구계획서_v0.96.html",
+  "sub": "v0.96/검증이력/문장정리전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구계획서 3페이지 요약",
+  "path": "/phd-research-model/v0.96/검증이력/글자조절추가전_20261018/24_연구계획서_3페이지_요약.html",
+  "sub": "v0.96/검증이력/글자조절추가전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "01_연구계획서_v0.96",
+  "path": "/phd-research-model/v0.96/검증이력/글자조절추가전_20261018/01_연구계획서_v0.96.html",
+  "sub": "v0.96/검증이력/글자조절추가전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구계획서 3페이지 요약",
+  "path": "/phd-research-model/v0.96/검증이력/글자메뉴배치전_20261018/24_연구계획서_3페이지_요약.html",
+  "sub": "v0.96/검증이력/글자메뉴배치전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "01_연구계획서_v0.96",
+  "path": "/phd-research-model/v0.96/검증이력/글자메뉴배치전_20261018/01_연구계획서_v0.96.html",
+  "sub": "v0.96/검증이력/글자메뉴배치전_20261018",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구계획서 3페이지 요약",
+  "path": "/phd-research-model/v0.96/검증이력/24_요약본_모형이미지추가전_20261018.html",
+  "sub": "v0.96/검증이력",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "이론·연구공백 원문 대조",
+  "path": "/phd-research-model/v0.96/검증이력/14_원문대조_맥락확장전_20261018.html",
+  "sub": "v0.96/검증이력",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 일과 역량 — 연구 index v0.96",
+  "path": "/phd-research-model/v0.96/index.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "README",
+  "path": "/phd-research-model/v0.96/README.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "측정·분석 상세 명세",
+  "path": "/phd-research-model/v0.96/28_측정·분석_상세명세.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구계획서 3페이지 요약",
+  "path": "/phd-research-model/v0.96/24_연구계획서_3페이지_요약.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "업무 활동·설문 측정 대응 부록",
+  "path": "/phd-research-model/v0.96/23_업무활동·설문측정_대응부록.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "20_v0.96_통합검토·인용명세서",
+  "path": "/phd-research-model/v0.96/20_v0.96_통합검토·인용명세서.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "19_영문병기_인용_명세서",
+  "path": "/phd-research-model/v0.96/19_영문병기_인용_명세서.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "18_연구질문_영어본",
+  "path": "/phd-research-model/v0.96/18_연구질문_영어본.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "16_원문대조·설문지_검수",
+  "path": "/phd-research-model/v0.96/16_원문대조·설문지_검수.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 AI 사용과 업무 경험 — 설문지",
+  "path": "/phd-research-model/v0.96/15_실제설문지_v0.96.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "이론적 배경·연구공백과 원문 함께 읽기",
+  "path": "/phd-research-model/v0.96/14_이론·연구공백_원문대조.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "12_통합본_검수결과",
+  "path": "/phd-research-model/v0.96/12_통합본_검수결과.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "11_조사·분석_실행명세_v0.96",
+  "path": "/phd-research-model/v0.96/11_조사·분석_실행명세_v0.96.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "10_추가검토_인용_명세서_v0.96",
+  "path": "/phd-research-model/v0.96/10_추가검토_인용_명세서_v0.96.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "09_APA참고문헌·원문_v0.96",
+  "path": "/phd-research-model/v0.96/09_APA참고문헌·원문_v0.96.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "08_변수·문항출처_v0.96",
+  "path": "/phd-research-model/v0.96/08_변수·문항출처_v0.96.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "07_연구질문·분석대응_v0.96",
+  "path": "/phd-research-model/v0.96/07_연구질문·분석대응_v0.96.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "06_이론적배경·연구공백_v0.96",
+  "path": "/phd-research-model/v0.96/06_이론적배경·연구공백_v0.96.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "04_통합설문_v0.96_연결본",
+  "path": "/phd-research-model/v0.96/04_통합설문_v0.96_연결본.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "03_개정대조표·검수_v0.96",
+  "path": "/phd-research-model/v0.96/03_개정대조표·검수_v0.96.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "02_연구계획서_인용_명세서_v0.96",
+  "path": "/phd-research-model/v0.96/02_연구계획서_인용_명세서_v0.96.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "01_연구계획서_v0.96",
+  "path": "/phd-research-model/v0.96/01_연구계획서_v0.96.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 일과 역량 — 연구 index v0.96",
+  "path": "/phd-research-model/v0.96/00_연구개요_v0.96.html",
+  "sub": "v0.96",
+  "date": "2026-10-18"
+ },
+ {
+  "group": "Value-up 터칭데이",
+  "title": "디자인터칭데이 홍보물 제작 과정",
+  "path": "/valueup-touchingday/index.html",
+  "sub": "",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/질문_검토_최종설문_08_연구서문_사용자수정본_20261011.html",
+  "sub": "",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/질문_검토_최종설문_07_AI활용방식_보조문항_인용_명세서_v0.94.html",
+  "sub": "",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "통합 설문 v0.94",
+  "path": "/phd-research-model/질문_검토_최종설문_01_최종설문_v0.94.html",
+  "sub": "",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/질문 검토/최종설문/08_연구서문_사용자수정본_20261011.md.html",
+  "sub": "linked-package/질문 검토/최종설문",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/질문 검토/최종설문/07_AI활용방식_보조문항_인용_명세서_v0.94.md.html",
+  "sub": "linked-package/질문 검토/최종설문",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/질문 검토/최종설문/06_핵심근거_인용_명세서.md.html",
+  "sub": "linked-package/질문 검토/최종설문",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자인 업무의 변화와 대응 유형 — 연구 1·2 개요 v1.1",
+  "path": "/phd-research-model/linked-package/질문 검토/최종설문/04_연구1·2_핵심모형·보조변수_설명.html",
+  "sub": "linked-package/질문 검토/최종설문",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "설문 검토보고서",
+  "path": "/phd-research-model/linked-package/질문 검토/최종설문/03_설문_검토보고서.html",
+  "sub": "linked-package/질문 검토/최종설문",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "문항별 영한대조·핵심근거",
+  "path": "/phd-research-model/linked-package/질문 검토/최종설문/02_문항별_영한대조·핵심근거.html",
+  "sub": "linked-package/질문 검토/최종설문",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/질문 검토/최종설문/01_최종설문_v0.94.md.html",
+  "sub": "linked-package/질문 검토/최종설문",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "통합 설문 v0.94",
+  "path": "/phd-research-model/linked-package/질문 검토/최종설문/01_최종설문_v0.94.html",
+  "sub": "linked-package/질문 검토/최종설문",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "최종설문 v0.94 패키지",
+  "path": "/phd-research-model/linked-package/질문 검토/최종설문/00_시작.html",
+  "sub": "linked-package/질문 검토/최종설문",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/질문 검토/최종 설문/01_국문_설문지_v0.8.md.html",
+  "sub": "linked-package/질문 검토/최종 설문",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 1 종속변수 원문 검토 v0.1",
+  "path": "/phd-research-model/linked-package/질문 검토/종속변수 재검토_v0.1/00_종속변수_원문대조_검토자료.html",
+  "sub": "linked-package/질문 검토/종속변수 재검토_v0.1",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/질문 검토/연구1_실제설문_v0.9/02_채택판정·인용_명세서_v0.9.md.html",
+  "sub": "linked-package/질문 검토/연구1_실제설문_v0.9",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/질문 검토/연구1_실제설문_v0.9.2/02_변경·검증_메모_v0.9.2.md.html",
+  "sub": "linked-package/질문 검토/연구1_실제설문_v0.9.2",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "통합 예비 설문 v0.9.2",
+  "path": "/phd-research-model/linked-package/질문 검토/연구1_실제설문_v0.9.2/01_통합설문_v0.9.2.html",
+  "sub": "linked-package/질문 검토/연구1_실제설문_v0.9.2",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/질문 검토/04_EXP_중간응답라벨_인용_명세서.md.html",
+  "sub": "linked-package/질문 검토",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/index.html",
+  "sub": "linked-package",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/25_연구1_권장모형·설문재구성안_v0.3.md.html",
+  "sub": "linked-package",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/24_연구1_JE반영_현재모델_인수인계_v0.2.md.html",
+  "sub": "linked-package",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 생성형 AI 사용 — 연구모형과 연구질문",
+  "path": "/phd-research-model/linked-package/11_연구1·2_통합모형·연구질문_v0.1.html",
+  "sub": "linked-package",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/10_전체설문_원문검토·보상측정_인용_명세서_v0.1.md.html",
+  "sub": "linked-package",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/09_ACT_활동별사용_원설문근거_인용_명세서_v0.1.md.html",
+  "sub": "linked-package",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/08_**_연구1·2_변수별_설문문항_검토초안_v0.1.md.html",
+  "sub": "linked-package",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/linked-package/07_**_연구1·2_수정모형_EXP조절_v0.1.md.html",
+  "sub": "linked-package",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "디자인터칭데이",
+  "title": "Value-up · 디자인터칭데이 | 계원예술대학교 × VITAL 그룹",
+  "path": "/design-touching-day/index.html",
+  "sub": "",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "DataViz 작업 히스토리",
+  "title": "AI 작업 계보 시각화 히스토리",
+  "path": "/dataviz-history/index.html",
+  "sub": "",
+  "date": "2026-10-11"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "최종설문 패키지 v0.94",
+  "path": "/phd-research-model/질문_검토_최종설문_README.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 문서",
+  "path": "/phd-research-model/질문_검토_최종설문_06_핵심근거_인용_명세서.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자인 업무의 변화와 대응 유형 — 연구 1·2 개요 v1.1",
+  "path": "/phd-research-model/질문_검토_최종설문_04_연구1·2_핵심모형·보조변수_설명.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "설문 검토보고서",
+  "path": "/phd-research-model/질문_검토_최종설문_03_설문_검토보고서.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "문항별 영한대조·핵심근거",
+  "path": "/phd-research-model/질문_검토_최종설문_02_문항별_영한대조·핵심근거.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 생성형 AI 사용과 업무 경험 — 통합 설문 v0.93",
+  "path": "/phd-research-model/질문_검토_최종설문_01_최종설문_v0.93.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "최종설문 v0.94 패키지",
+  "path": "/phd-research-model/질문_검토_최종설문_00_시작.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자인 업무의 변화와 대응 유형 — 연구 1·2 개요 v1.1",
+  "path": "/phd-research-model/연구모델_04_연구1·2_핵심모형·보조변수_설명.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "다음 세션 시작문서 — 최종설문·근거 패키지",
+  "path": "/phd-research-model/27_다음세션_시작문서_최종설문·근거패키지_20261005.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 1·2 최종 연구모델 보고서 — 설계 합의안 v1.0",
+  "path": "/phd-research-model/26_연구1·2_최종연구모델_보고서_v1.0.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 1 권장모형과 설문 재구성안",
+  "path": "/phd-research-model/25_연구1_권장모형·설문재구성안_v0.3.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 1 현재 모델과 인수인계",
+  "path": "/phd-research-model/24_연구1_JE반영_현재모델_인수인계_v0.2.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 1: 과업 재설계의 이득과 비용",
+  "path": "/phd-research-model/23_연구1_TC_이득과비용_모형설명_v0.1.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구모형 변경 계기와 TV·SV 운용 방침 v0.1",
+  "path": "/phd-research-model/21_연구모형_변경계기·현재모형_TV·SV_운용방침_v0.1.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "15. 구글폼 통합 설문 v0.9 — 응답자 관점 검토",
+  "path": "/phd-research-model/15_구글폼_v0.9_응답자관점_검토_v0.1.html",
+  "sub": "",
+  "date": "2026-10-06"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "Designers’ Generative AI Use and Work Experience — English Questionnaire v0.8",
+  "path": "/phd-research-model/질문_검토_최종_설문_02_영문_설문지_v0.8.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "Designers’ Generative AI Use and Work Experience — English Questionnaire",
+  "path": "/phd-research-model/질문_검토_최종_설문_02_영문_설문지.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 생성형 AI 사용과 업무 경험 — 국문 설문지 v0.8",
+  "path": "/phd-research-model/질문_검토_최종_설문_01_국문_설문지_v0.8.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 생성형 AI 사용과 업무 경험 — 국문 설문지",
+  "path": "/phd-research-model/질문_검토_최종_설문_01_국문_설문지.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "설문 초안 v0.8 — 변경사항과 미확정 항목",
+  "path": "/phd-research-model/질문_검토_최종_설문_00_v0.8_변경사항과_미확정.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "추가_TV_원문영한대조_v0.5",
+  "path": "/phd-research-model/질문_검토_챕터_추가_TV_원문영한대조_v0.5.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "추가_SV_원문영한대조_v0.5",
+  "path": "/phd-research-model/질문_검토_챕터_추가_SV_원문영한대조_v0.5.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "부록 A. 선택 보완 후보 — 본문 기본 제외",
+  "path": "/phd-research-model/질문_검토_챕터_14_선택_보완_후보_-_본문_기본_제외.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "13. 마무리 / Closing",
+  "path": "/phd-research-model/질문_검토_챕터_13_마무리.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "12. 배경 / Background",
+  "path": "/phd-research-model/질문_검토_챕터_12_배경.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "11. 생성형 AI의 지각된 소득 영향 / Perceived income impact",
+  "path": "/phd-research-model/질문_검토_챕터_11_생성형_AI의_지각된_소득_영향.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "10. 활동별 사용 / Activity profile",
+  "path": "/phd-research-model/질문_검토_챕터_10_활동별_사용.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "9. AI 대체 위협·걱정 / AI replacement threat and worry",
+  "path": "/phd-research-model/질문_검토_챕터_09_AI_대체_위협·걱정.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "8. 생성형 AI 리터러시 / Generative AI literacy",
+  "path": "/phd-research-model/질문_검토_챕터_08_생성형_AI_리터러시.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "7. 자기평가 직업 전문성 / Self-rated occupational expertise",
+  "path": "/phd-research-model/질문_검토_챕터_07_자기평가_직업_전문성.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "6. 지각된 생산성 기여 / Perceived productivity contribution",
+  "path": "/phd-research-model/질문_검토_챕터_06_지각된_생산성_기여.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "5. 혁신적 업무행동 / Innovative work behaviour",
+  "path": "/phd-research-model/질문_검토_챕터_05_혁신적_업무행동.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "4. 스킬 크래프팅 / Promotion-oriented skill crafting",
+  "path": "/phd-research-model/질문_검토_챕터_04_스킬_크래프팅.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "3. 과업 크래프팅 / Promotion-oriented task crafting",
+  "path": "/phd-research-model/질문_검토_챕터_03_과업_크래프팅.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "2. 업무상 AI 사용 / Work-related GenAI use",
+  "path": "/phd-research-model/질문_검토_챕터_02_업무상_AI_사용.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "1. 동의·업무 경험 / Consent and work experience",
+  "path": "/phd-research-model/질문_검토_챕터_01_동의·업무_경험.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "질문 검토",
+  "path": "/phd-research-model/질문_검토_README.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 생성형 AI 사용과 업무 경험 — 영문·한글 대조 설문 v0.5 — TV·SV 추가",
+  "path": "/phd-research-model/질문_검토_12_통합설문지_TV·SV추가_v0.5.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "EXP 중간 응답라벨 검증 — 2026-10-04",
+  "path": "/phd-research-model/질문_검토_04_EXP_중간응답라벨_인용_명세서.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "TV·SV 추가 인용 명세서 v0.5",
+  "path": "/phd-research-model/질문_검토_03_TV·SV추가_인용_명세서_v0.5.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "우선 검토 사항",
+  "path": "/phd-research-model/질문_검토_02_우선검토사항.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "설문 원문 대조 인용 명세서",
+  "path": "/phd-research-model/질문_검토_01_질문검토_인용_명세서.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "설문 원문 대조 자료집",
+  "path": "/phd-research-model/질문_검토_00_설문원문_영한대조_검토자료집_v0.5.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "설문 원문 대조 자료집",
+  "path": "/phd-research-model/질문_검토_00_설문원문_영한대조_검토자료집.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "설문 배포 참고 — Dillman의 Tailored Design Method",
+  "path": "/phd-research-model/설문배포_Dillman_Tailored_Design_Method_참고_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "박사 연구모델 정리",
+  "path": "/phd-research-model/index.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "AI 크래프팅 질문지 인용 명세서 v0.1",
+  "path": "/phd-research-model/AI크래프팅_질문지_인용_명세서_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "AI 크래프팅 연구모형 질문지·연구질문 정합성 검토 v0.1",
+  "path": "/phd-research-model/AI크래프팅_연구모형_질문지·정합성검토_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "AI 크래프팅 연구모형 수집 필요자료 목록 v0.1",
+  "path": "/phd-research-model/AI크래프팅_연구모형_수집필요자료목록_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "AI 사용이 업무 변화로 이어지는 과정",
+  "path": "/phd-research-model/AI크래프팅_경로모형.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구모형 변화 이유 정리 v0.1",
+  "path": "/phd-research-model/20_연구모형_변화이유_정리_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "예비조사 항목·적격·동의·응답 앵커 결정안 v0.1",
+  "path": "/phd-research-model/19_예비조사_항목·적격·동의·앵커_결정안_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "설문 원문·영한 대조 작업 인계",
+  "path": "/phd-research-model/18_새세션_인계_20261004.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "전체 문항 근거·영한 번안·추가 리서치 인용 명세서 v0.1",
+  "path": "/phd-research-model/17_전체문항_영한대조·추가근거_인용_명세서_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "AI 사용 후 경제적 변화 — 저장 원문 재검토와 적용 판정",
+  "path": "/phd-research-model/16_AI사용후_경제적영향_원문재검토_인용_명세서_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "설문 v0.1·v0.2 원문·연구정합성·Dillman 대조 검토",
+  "path": "/phd-research-model/15_설문두버전_원문·연구정합성·Dillman_검토_인용_명세서_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "14. 통합설문지 v0.2 — Dillman TDM 점검",
+  "path": "/phd-research-model/14_통합설문지_Dillman_TDM_점검_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "13. 통합설문지 예비조사검토본 v0.1 — 검토",
+  "path": "/phd-research-model/13_통합설문지_예비조사검토본_검토_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 생성형 AI 사용과 업무 경험 설문지",
+  "path": "/phd-research-model/12_연구1·2_통합설문지_예비조사검토본_v0.3.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 생성형 AI 사용과 업무 경험 설문지",
+  "path": "/phd-research-model/12_연구1·2_통합설문지_예비조사검토본_v0.2.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 생성형 AI 사용과 업무 경험 설문지",
+  "path": "/phd-research-model/12_연구1·2_통합설문지_예비조사검토본_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 생성형 AI 사용과 업무 경험 — 영문·한글 대조 설문 v0.4",
+  "path": "/phd-research-model/12_연구1·2_통합설문지_영한대조_원문근거보완_v0.4.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "12. 양적검토조교 — 11 통합모형 검토",
+  "path": "/phd-research-model/12_양적검토조교_11통합모형_검토_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "디자이너의 생성형 AI 사용 — 연구모형과 연구질문",
+  "path": "/phd-research-model/11_연구1·2_통합모형·연구질문_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "전체 설문 원문 검토 — 보상 측정 포함",
+  "path": "/phd-research-model/10_전체설문_원문검토·보상측정_인용_명세서_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "ACT 활동별 사용 — 원설문 근거 확인",
+  "path": "/phd-research-model/09_ACT_활동별사용_원설문근거_인용_명세서_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 1·2 변수별 설문문항 — 원척도 대응 검토초안",
+  "path": "/phd-research-model/08_연구1·2_변수별_설문문항_검토초안_v0.2.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 1·2 변수별 설문문항 — 원척도 대응 검토초안",
+  "path": "/phd-research-model/08_연구1·2_변수별_설문문항_검토초안_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "변수별 설문 원문 대조·인용 명세서",
+  "path": "/phd-research-model/08_변수별설문_원문대조_인용_명세서_v0.2.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "변수별 설문 원문 대조·인용 명세서",
+  "path": "/phd-research-model/08_변수별설문_원문대조_인용_명세서_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 1·2 클래식 개념모형 — EXP·GAIL 조절 반영",
+  "path": "/phd-research-model/07_연구1·2_수정모형_EXP조절_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 1·2 — 원문 기반 모형·변수·연구질문",
+  "path": "/phd-research-model/06_연구1·2_원문기반_모형·변수·연구질문_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구 1·2 원문근거 인용 명세서",
+  "path": "/phd-research-model/06_연구1·2_원문근거_인용_명세서_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "두 축 최소모형 검토안 v0.1",
+  "path": "/phd-research-model/05_두축_최소모형_검토안_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "연구모형 간결화 결정안 v0.1",
+  "path": "/phd-research-model/04_연구모형_간결화_결정안_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "AI 사용과 인지부하 근거수집 v0.1",
+  "path": "/phd-research-model/03_AI사용과_인지부하_근거수집_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "신규 PDF 연구모델 근거 점검 v0.1",
+  "path": "/phd-research-model/02_신규PDF_연구모델_근거점검_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "박사 연구모델",
+  "title": "1편 이론배경·실증근거 수집 v0.1",
+  "path": "/phd-research-model/01_1편_이론배경·실증근거_수집_v0.1.html",
+  "sub": "",
+  "date": "2026-10-05"
+ },
+ {
+  "group": "Value-up 인포그래픽",
+  "title": "Value-up 인포그래픽",
+  "path": "/valueup-infographics/index.html",
+  "sub": "",
+  "date": "2026-09-30"
+ },
+ {
+  "group": "KCS 학습모듈 이미지",
+  "title": "KCS 학습모듈 이미지",
+  "path": "/kcs-module-images/index.html",
+  "sub": "",
+  "date": "2026-09-30"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "003 밤 시각데이터",
+  "path": "/image-case-studies/003_밤_시각데이터/index.html",
+  "sub": "003_밤_시각데이터",
+  "date": "2026-09-30"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "CHST-S3 Cooked States",
+  "path": "/image-case-studies/003_밤_시각데이터/cases/CHST-S3/index.html",
+  "sub": "003_밤_시각데이터/cases/CHST-S3",
+  "date": "2026-09-30"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "CHST-S2 Surface Turnaround",
+  "path": "/image-case-studies/003_밤_시각데이터/cases/CHST-S2/index.html",
+  "sub": "003_밤_시각데이터/cases/CHST-S2",
+  "date": "2026-09-30"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "CHST-S1 Raw Morphology",
+  "path": "/image-case-studies/003_밤_시각데이터/cases/CHST-S1/index.html",
+  "sub": "003_밤_시각데이터/cases/CHST-S1",
+  "date": "2026-09-30"
+ },
+ {
+  "group": "이미지 프로세스 최적화",
+  "title": "이미지를 만드는 두 가지 길 · 이미지 제작프로세스최적화",
+  "path": "/image-process-optimization/index.html",
+  "sub": "",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 프로세스 최적화",
+  "title": "01 프롬프트에서 정확한 이미지 제작 · 이미지 제작프로세스최적화",
+  "path": "/image-process-optimization/docs/prompt-first.html",
+  "sub": "docs",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 프로세스 최적화",
+  "title": "이미지 제작프로세스최적화 · 이미지 제작프로세스최적화",
+  "path": "/image-process-optimization/docs/overview.html",
+  "sub": "docs",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 프로세스 최적화",
+  "title": "토큰·검증·최적화 기록규칙 · 이미지 제작프로세스최적화",
+  "path": "/image-process-optimization/docs/operations.html",
+  "sub": "docs",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 프로세스 최적화",
+  "title": "02 정교한 이미지 제작 · 이미지 제작프로세스최적화",
+  "path": "/image-process-optimization/docs/geometry-first.html",
+  "sub": "docs",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "Image Case Studies",
+  "path": "/image-case-studies/index.html",
+  "sub": "",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "002 RL Purple · 전체 이미지와 제작 기록",
+  "path": "/image-case-studies/002_RL_purple/index.html",
+  "sub": "002_RL_purple",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "RL-S6 After Shower",
+  "path": "/image-case-studies/002_RL_purple/cases/RL-S6/index.html",
+  "sub": "002_RL_purple/cases/RL-S6",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "RL-S5 Alley Walk",
+  "path": "/image-case-studies/002_RL_purple/cases/RL-S5/index.html",
+  "sub": "002_RL_purple/cases/RL-S5",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "RL-S4 Garden",
+  "path": "/image-case-studies/002_RL_purple/cases/RL-S4/index.html",
+  "sub": "002_RL_purple/cases/RL-S4",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "RL-S3 Sleeve",
+  "path": "/image-case-studies/002_RL_purple/cases/RL-S3/index.html",
+  "sub": "002_RL_purple/cases/RL-S3",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "RL-S2 After Lunch",
+  "path": "/image-case-studies/002_RL_purple/cases/RL-S2/index.html",
+  "sub": "002_RL_purple/cases/RL-S2",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "RL-S1 Arrival",
+  "path": "/image-case-studies/002_RL_purple/cases/RL-S1/index.html",
+  "sub": "002_RL_purple/cases/RL-S1",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "이미지를 만드는 두 가지 길 · 이미지 제작프로세스최적화",
+  "path": "/image-case-studies/001_아이엔/process-report/이미지제작프로세스최적화_매거진.html",
+  "sub": "001_아이엔/process-report",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "이미지를 만드는 두 가지 길 · 이미지 제작프로세스최적화",
+  "path": "/image-case-studies/001_아이엔/process-report/release/index.html",
+  "sub": "001_아이엔/process-report/release",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "01 프롬프트에서 정확한 이미지 제작 · 이미지 제작프로세스최적화",
+  "path": "/image-case-studies/001_아이엔/process-report/release/docs/prompt-first.html",
+  "sub": "001_아이엔/process-report/release/docs",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "이미지 제작프로세스최적화 · 이미지 제작프로세스최적화",
+  "path": "/image-case-studies/001_아이엔/process-report/release/docs/overview.html",
+  "sub": "001_아이엔/process-report/release/docs",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "토큰·검증·최적화 기록규칙 · 이미지 제작프로세스최적화",
+  "path": "/image-case-studies/001_아이엔/process-report/release/docs/operations.html",
+  "sub": "001_아이엔/process-report/release/docs",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "02 정교한 이미지 제작 · 이미지 제작프로세스최적화",
+  "path": "/image-case-studies/001_아이엔/process-report/release/docs/geometry-first.html",
+  "sub": "001_아이엔/process-report/release/docs",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "이미지를 만드는 두 가지 길 · 이미지 제작프로세스최적화",
+  "path": "/image-case-studies/001_아이엔/process-report/index.html",
+  "sub": "001_아이엔/process-report",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "01 프롬프트에서 정확한 이미지 제작 · 이미지 제작프로세스최적화",
+  "path": "/image-case-studies/001_아이엔/process-report/docs/prompt-first.html",
+  "sub": "001_아이엔/process-report/docs",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "이미지 제작프로세스최적화 · 이미지 제작프로세스최적화",
+  "path": "/image-case-studies/001_아이엔/process-report/docs/overview.html",
+  "sub": "001_아이엔/process-report/docs",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "토큰·검증·최적화 기록규칙 · 이미지 제작프로세스최적화",
+  "path": "/image-case-studies/001_아이엔/process-report/docs/operations.html",
+  "sub": "001_아이엔/process-report/docs",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "02 정교한 이미지 제작 · 이미지 제작프로세스최적화",
+  "path": "/image-case-studies/001_아이엔/process-report/docs/geometry-first.html",
+  "sub": "001_아이엔/process-report/docs",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "$title$ · 이미지 제작프로세스최적화",
+  "path": "/image-case-studies/001_아이엔/process-report/docs/document-template.html",
+  "sub": "001_아이엔/process-report/docs",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "001 아이엔 · Image Case Study",
+  "path": "/image-case-studies/001_아이엔/index.html",
+  "sub": "001_아이엔",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "IN-S2 Couple at Table",
+  "path": "/image-case-studies/001_아이엔/cases/IN-S2/index.html",
+  "sub": "001_아이엔/cases/IN-S2",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "이미지 케이스",
+  "title": "IN-S1 Living Room",
+  "path": "/image-case-studies/001_아이엔/cases/IN-S1/index.html",
+  "sub": "001_아이엔/cases/IN-S1",
+  "date": "2026-09-24"
+ },
+ {
+  "group": "계원 입시 커뮤니케이션",
+  "title": "SET C·D·E 모바일 업그레이드 v2 · 계원 입시 커뮤니케이션",
+  "path": "/kaywon-process/v/sets345-v2/index.html",
+  "sub": "v/sets345-v2",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "계원 입시 커뮤니케이션",
+  "title": "SET C·D·E 독립 제작 1차 · 계원 입시 커뮤니케이션",
+  "path": "/kaywon-process/v/sets345-v1/index.html",
+  "sub": "v/sets345-v1",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "계원 입시 커뮤니케이션",
+  "title": "5개 독립 캐러셀 A~E 1차 — 40페이지 · 계원 입시 커뮤니케이션",
+  "path": "/kaywon-process/v/sets-a-e-v1/index.html",
+  "sub": "v/sets-a-e-v1",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "계원 입시 커뮤니케이션",
+  "title": "SET A 모바일 재설계 — 이후 모든 세트의 기준 · 계원 입시 커뮤니케이션",
+  "path": "/kaywon-process/v/set1-v2/index.html",
+  "sub": "v/set1-v2",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "계원 입시 커뮤니케이션",
+  "title": "PLAY 5.5 캐러셀 3종 파일럿 — 80점 게이트의 출발점 · 계원 입시 커뮤니케이션",
+  "path": "/kaywon-process/v/play55-pilot/index.html",
+  "sub": "v/play55-pilot",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "계원 입시 커뮤니케이션",
+  "title": "캐릭터 관련 전공 비교 캐러셀 · 계원 입시 커뮤니케이션",
+  "path": "/kaywon-process/v/character-major/index.html",
+  "sub": "v/character-major",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "계원 입시 커뮤니케이션",
+  "title": "계원 입시 커뮤니케이션 — 공식 근거와 80점 게이트의 기록",
+  "path": "/kaywon-process/index.html",
+  "sub": "",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 브랜드 리서치 — 3일의 기록",
+  "path": "/ien-process/index.html",
+  "sub": "",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 v0.8",
+  "path": "/ien-process/04_산출물/20260921_타깃확장_컨셉3세트_v0.8/index.html",
+  "sub": "04_산출물/20260921_타깃확장_컨셉3세트_v0.8",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 · 일상의 여백 · v0.8",
+  "path": "/ien-process/04_산출물/20260921_타깃확장_컨셉3세트_v0.8/03_일상의여백/index.html",
+  "sub": "04_산출물/20260921_타깃확장_컨셉3세트_v0.8/03_일상의여백",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 · 맑은 시선 · v0.8",
+  "path": "/ien-process/04_산출물/20260921_타깃확장_컨셉3세트_v0.8/02_맑은시선/index.html",
+  "sub": "04_산출물/20260921_타깃확장_컨셉3세트_v0.8/02_맑은시선",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 · 잔잔한 온기 · v0.8",
+  "path": "/ien-process/04_산출물/20260921_타깃확장_컨셉3세트_v0.8/01_잔잔한온기/index.html",
+  "sub": "04_산출물/20260921_타깃확장_컨셉3세트_v0.8/01_잔잔한온기",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 · 일상의 여백 · 독립 6페이지",
+  "path": "/ien-process/04_산출물/20260921_일상의여백_생활연결_v0.7/index.html",
+  "sub": "04_산출물/20260921_일상의여백_생활연결_v0.7",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 — 살핌·발견·준비·지원",
+  "path": "/ien-process/04_산출물/20260921_브랜드전략_인포그래픽_핵심페이지_v0.1/index.html",
+  "sub": "04_산출물/20260921_브랜드전략_인포그래픽_핵심페이지_v0.1",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 4단계 인포그래픽 — A4 가로",
+  "path": "/ien-process/04_산출물/20260921_브랜드전략_인포그래픽_핵심페이지_A4가로_v0.3/index.html",
+  "sub": "04_산출물/20260921_브랜드전략_인포그래픽_핵심페이지_A4가로_v0.3",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 4단계 인포그래픽 — A4 가로",
+  "path": "/ien-process/04_산출물/20260921_브랜드전략_인포그래픽_핵심페이지_A4가로_v0.2/index.html",
+  "sub": "04_산출물/20260921_브랜드전략_인포그래픽_핵심페이지_A4가로_v0.2",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 브랜드 전략 인포그래픽",
+  "path": "/ien-process/04_산출물/20260921_브랜드전략_인포그래픽_전체13P_A4가로_v0.1/index.html",
+  "sub": "04_산출물/20260921_브랜드전략_인포그래픽_전체13P_A4가로_v0.1",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 — 우리 주변의 다섯 생활",
+  "path": "/ien-process/04_산출물/20260921_5그룹_인물생활이미지_v0.1/index.html",
+  "sub": "04_산출물/20260921_5그룹_인물생활이미지_v0.1",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 · 색과 이미지 v0.3",
+  "path": "/ien-process/04_산출물/20260920_색상이미지_통합시안_v0.3/index.html",
+  "sub": "04_산출물/20260920_색상이미지_통합시안_v0.3",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 — 맑은 시선, 따뜻한 연결",
+  "path": "/ien-process/04_산출물/20260920_맑은시선_코랄_4단계_v0.4/index.html",
+  "sub": "04_산출물/20260920_맑은시선_코랄_4단계_v0.4",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 · 독립 디자인 3세트",
+  "path": "/ien-process/04_산출물/20260920_독립컨셉_3세트_모바일UI_A4_v0.6/index.html",
+  "sub": "04_산출물/20260920_독립컨셉_3세트_모바일UI_A4_v0.6",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 · 일상의 여백 · 독립 6페이지",
+  "path": "/ien-process/04_산출물/20260920_독립컨셉_3세트_모바일UI_A4_v0.6/03_일상의여백/index_before_v0.7.html",
+  "sub": "04_산출물/20260920_독립컨셉_3세트_모바일UI_A4_v0.6/03_일상의여백",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 · 일상의 여백 · 독립 6페이지",
+  "path": "/ien-process/04_산출물/20260920_독립컨셉_3세트_모바일UI_A4_v0.6/03_일상의여백/index.html",
+  "sub": "04_산출물/20260920_독립컨셉_3세트_모바일UI_A4_v0.6/03_일상의여백",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 · 맑은 시선 · 독립 6페이지",
+  "path": "/ien-process/04_산출물/20260920_독립컨셉_3세트_모바일UI_A4_v0.6/02_맑은시선/index.html",
+  "sub": "04_산출물/20260920_독립컨셉_3세트_모바일UI_A4_v0.6/02_맑은시선",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 · 잔잔한 온기 · 독립 6페이지",
+  "path": "/ien-process/04_산출물/20260920_독립컨셉_3세트_모바일UI_A4_v0.6/01_잔잔한온기/index.html",
+  "sub": "04_산출물/20260920_독립컨셉_3세트_모바일UI_A4_v0.6/01_잔잔한온기",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 · 독립 디자인 3세트",
+  "path": "/ien-process/04_산출물/20260920_독립컨셉_3세트_v0.5/index.html",
+  "sub": "04_산출물/20260920_독립컨셉_3세트_v0.5",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 · 일상의 여백 · 독립 6페이지",
+  "path": "/ien-process/04_산출물/20260920_독립컨셉_3세트_v0.5/03_일상의여백/index.html",
+  "sub": "04_산출물/20260920_독립컨셉_3세트_v0.5/03_일상의여백",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 · 맑은 시선 · 독립 6페이지",
+  "path": "/ien-process/04_산출물/20260920_독립컨셉_3세트_v0.5/02_맑은시선/index.html",
+  "sub": "04_산출물/20260920_독립컨셉_3세트_v0.5/02_맑은시선",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 · 잔잔한 온기 · 독립 6페이지",
+  "path": "/ien-process/04_산출물/20260920_독립컨셉_3세트_v0.5/01_잔잔한온기/index.html",
+  "sub": "04_산출물/20260920_독립컨셉_3세트_v0.5/01_잔잔한온기",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "브랜드 무드보드 3안 — v0.2 · 임차in케어",
+  "path": "/ien-process/04_산출물/20260919_브랜드무드보드_v0.2/index.html",
+  "sub": "04_산출물/20260919_브랜드무드보드_v0.2",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "A3 무드보드 3안 — v0.1 · 임차in케어",
+  "path": "/ien-process/04_산출물/20260919_브랜드무드보드_v0.1/index.html",
+  "sub": "04_산출물/20260919_브랜드무드보드_v0.1",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 색상 체계 3안",
+  "path": "/ien-process/02_브랜드컨셉/06_색상체계_3안_보드.html",
+  "sub": "02_브랜드컨셉",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "임차in케어 신규 색상·디자인 컨셉 3안",
+  "path": "/ien-process/02_브랜드컨셉/05_신규색상_디자인컨셉_3안_프리뷰.html",
+  "sub": "02_브랜드컨셉",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "디자인 요소 시각 분석 — 임차in케어",
+  "path": "/ien-process/01_리서치/실제기업_브랜드레퍼런스/04_요소별_HTML/05_디자인요소_시각.html",
+  "sub": "01_리서치/실제기업_브랜드레퍼런스/04_요소별_HTML",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "디자인 요소 추출 — 임차in케어 브랜드 레퍼런스",
+  "path": "/ien-process/01_리서치/실제기업_브랜드레퍼런스/04_요소별_HTML/04_디자인요소_추출.html",
+  "sub": "01_리서치/실제기업_브랜드레퍼런스/04_요소별_HTML",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "일상의 여백 — 디자인 요소별 보드",
+  "path": "/ien-process/01_리서치/실제기업_브랜드레퍼런스/04_요소별_HTML/03_일상의여백.html",
+  "sub": "01_리서치/실제기업_브랜드레퍼런스/04_요소별_HTML",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "맑은 시선 — 디자인 요소별 보드",
+  "path": "/ien-process/01_리서치/실제기업_브랜드레퍼런스/04_요소별_HTML/02_맑은시선.html",
+  "sub": "01_리서치/실제기업_브랜드레퍼런스/04_요소별_HTML",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "title": "잔잔한 온기 — 디자인 요소별 보드",
+  "path": "/ien-process/01_리서치/실제기업_브랜드레퍼런스/04_요소별_HTML/01_잔잔한온기.html",
+  "sub": "01_리서치/실제기업_브랜드레퍼런스/04_요소별_HTML",
+  "date": "2026-09-21"
+ },
+ {
+  "group": "마음이 캐릭터",
+  "title": "마음이 — 비 오는 날의 회복 | Higgsfield 제작과정",
+  "path": "/higgsfield-maeumi-portfolio/index.html",
+  "sub": "",
+  "date": "2026-08-29"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "작업 탭 입력 인터페이스 — v0.8 시안",
+  "path": "/lifeos-design/work-input-v08.html",
+  "sub": "",
+  "date": "2026-08-23"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "작업 입력 — 상단 고정 입력바 v1.0 시안",
+  "path": "/lifeos-design/work-input-top-v10.html",
+  "sub": "",
+  "date": "2026-08-23"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "작업 입력 — 단계별 흐름 v0.9 시안",
+  "path": "/lifeos-design/work-input-flow-v09.html",
+  "sub": "",
+  "date": "2026-08-23"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "LifeOS 2026-W34 디자인 시안",
+  "path": "/lifeos-design/w34.html",
+  "sub": "",
+  "date": "2026-08-23"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "LifeOS 전체 구조 개편 — v0.7 시안",
+  "path": "/lifeos-design/lifeos-structure-v07.html",
+  "sub": "",
+  "date": "2026-08-23"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "LifeOS 전체 구조 개편 — v0.6 시안",
+  "path": "/lifeos-design/lifeos-structure-v06.html",
+  "sub": "",
+  "date": "2026-08-23"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "LifeOS 전체 구조 개편 — v0.5 시안",
+  "path": "/lifeos-design/lifeos-structure-v05.html",
+  "sub": "",
+  "date": "2026-08-23"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "LifeOS 전체 구조 개편 — v0.4 시안",
+  "path": "/lifeos-design/lifeos-structure-v04.html",
+  "sub": "",
+  "date": "2026-08-23"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Life OS — Design History",
+  "path": "/lifeos-design/index.html",
+  "sub": "",
+  "date": "2026-08-23"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Health 블록 — A안 확정 v0.3 시안",
+  "path": "/lifeos-design/coffee-am-pm-v03.html",
+  "sub": "",
+  "date": "2026-08-23"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Health 블록 압축 — v0.2 시안",
+  "path": "/lifeos-design/coffee-am-pm-v02.html",
+  "sub": "",
+  "date": "2026-08-23"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "커피 오전/오후 입력 · Health 섹션 정리 — v0.1 시안",
+  "path": "/lifeos-design/coffee-am-pm-v01.html",
+  "sub": "",
+  "date": "2026-08-23"
+ },
+ {
+  "group": "에이전트 수업",
+  "title": "왕초보 에이전트 만들기 — 수업과제 기록",
+  "path": "/agent-class-process/index.html",
+  "sub": "",
+  "date": "2026-08-14"
+ },
+ {
+  "group": "SYNC 프로세스",
+  "title": "SYNC — Complete Production Archive",
+  "path": "/sync-process-portfolio/index.html",
+  "sub": "",
+  "date": "2026-08-12"
+ },
+ {
+  "group": "SYNC 프레임워크",
+  "title": "SYNC Framework — Visual Portfolio",
+  "path": "/sync-portfolio/index.html",
+  "sub": "",
+  "date": "2026-08-10"
+ },
+ {
+  "group": "개별 포트폴리오",
+  "title": "에듀피스 회복적 갈등해결 도우미 — AI 페르소나",
+  "path": "/portfolio/edupeace-chatbot/index.html",
+  "sub": "edupeace-chatbot",
+  "date": "2026-07-23"
+ },
+ {
+  "group": "개별 포트폴리오",
+  "title": "콕스타 접시팬 마케팅 이미지 — 작업 히스토리",
+  "path": "/portfolio/kochstar-image-history/index.html",
+  "sub": "kochstar-image-history",
+  "date": "2026-06-26"
+ },
+ {
+  "group": "개별 포트폴리오",
+  "title": "주방 이미지 투시 보정 프로세스",
+  "path": "/portfolio/kitchen-perspective/index.html",
+  "sub": "kitchen-perspective",
+  "date": "2026-06-26"
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "title": "workDashboard — UI 디자인 히스토리",
+  "path": "/workdashboard-design/index.html",
+  "sub": "",
+  "date": "2026-05-28"
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "title": "박진현 Work Dashboard — Weekly + Monthly (v0.6 · strip nav)",
+  "path": "/workdashboard-design/v0.6_weekly_strip_시안.html",
+  "sub": "",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "title": "박진현 Work Dashboard — Home (v0.6 · 최신 작업 순)",
+  "path": "/workdashboard-design/v0.6_home_시안.html",
+  "sub": "",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "title": "박진현 Work Dashboard — Weekly (v0.5 · compact)",
+  "path": "/workdashboard-design/v0.5_weekly_compact_시안.html",
+  "sub": "",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "title": "박진현 Work Dashboard — All Projects (v0.5 · v0.2 style)",
+  "path": "/workdashboard-design/v0.5_projects_index_compact_시안.html",
+  "sub": "",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "title": "박진현 Work Dashboard — Project #063 (v0.5 · compact)",
+  "path": "/workdashboard-design/v0.5_project_detail_compact_시안.html",
+  "sub": "",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "title": "박진현 Work Dashboard — Home (v0.5 · compact)",
+  "path": "/workdashboard-design/v0.5_home_compact_시안.html",
+  "sub": "",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "title": "박진현 Work Dashboard — Weekly Archive (v0.4 · 5-col)",
+  "path": "/workdashboard-design/v0.4_weekly_5col_시안.html",
+  "sub": "",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "title": "박진현 Work Dashboard — Yearly 2026 (v0.3)",
+  "path": "/workdashboard-design/v0.3_yearly.html",
+  "sub": "",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "title": "박진현 Work Dashboard — Weekly Archive (v0.3)",
+  "path": "/workdashboard-design/v0.3_weekly_index.html",
+  "sub": "",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "title": "박진현 Work Dashboard — Project #061 LifeOS (v0.3)",
+  "path": "/workdashboard-design/v0.3_project_detail.html",
+  "sub": "",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "title": "박진현 Work Dashboard — 2026 May Monthly Detail (v0.3)",
+  "path": "/workdashboard-design/v0.3_monthly_detail.html",
+  "sub": "",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "title": "박진현 Work Dashboard — Week 18 (v0.2)",
+  "path": "/workdashboard-design/v0.2_dashboard_시안.html",
+  "sub": "",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "title": "박진현 Work Dashboard — Week 18",
+  "path": "/workdashboard-design/v0.1_dashboard_시안.html",
+  "sub": "",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "ui-review-20260507",
+  "path": "/lifeos-design/process/ui-review-20260507.html",
+  "sub": "process",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "haru-conversation-evolution",
+  "path": "/lifeos-design/process/haru-conversation-evolution.html",
+  "sub": "process",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "SPEC",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/SPEC.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Stage 9 / v0.9 — 최종 시안 (모든 영역 복원)",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/17_final-design-spec.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "16_changes-impact",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/16_changes-impact.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "15_area5-architecture",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/15_area5-architecture.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "14_area4-deep",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/14_area4-deep.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "13_area4-summary",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/13_area4-summary.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "12_home-priority-v2",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/12_home-priority-v2.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "11_home-priority",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/11_home-priority.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "10_diary-final-v5",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/10_diary-final-v5.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "09_diary-final-v4",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/09_diary-final-v4.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "08_diary-final-v3",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/08_diary-final-v3.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "07_diary-final-v2",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/07_diary-final-v2.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "06_diary-final",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/06_diary-final.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "05_diary-today-scroll",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/05_diary-today-scroll.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "04_diary-time-nav",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/04_diary-time-nav.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "03_ia-bottomnav",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/03_ia-bottomnav.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "02_ia-friends",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/02_ia-friends.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "01_scope",
+  "path": "/lifeos-design/process/design_history/stage9-v2.0-killed/01_scope.html",
+  "sub": "process/design_history/stage9-v2.0-killed",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Life OS — Stage 8 Prototype (수정 후)",
+  "path": "/lifeos-design/process/design_history/stage8-prototype.html",
+  "sub": "process/design_history",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Life OS — Stage 8 UI 개선 시안",
+  "path": "/lifeos-design/process/design_history/stage8-proposal.html",
+  "sub": "process/design_history",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Life OS — Stage 8 하루/기록 개선 시안",
+  "path": "/lifeos-design/process/design_history/stage8-haru-diary.html",
+  "sub": "process/design_history",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Life OS — Stage 7 Interactive Prototype",
+  "path": "/lifeos-design/process/design_history/stage7-prototype.html",
+  "sub": "process/design_history",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Life OS",
+  "path": "/lifeos-design/process/design_history/stage7-home.html",
+  "sub": "process/design_history",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Life OS",
+  "path": "/lifeos-design/process/design_history/stage7-haru.html",
+  "sub": "process/design_history",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Life OS",
+  "path": "/lifeos-design/process/design_history/stage7-diary.html",
+  "sub": "process/design_history",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Life OS — Navigation A vs B",
+  "path": "/lifeos-design/process/design_history/stage5-nav-comparison.html",
+  "sub": "process/design_history",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Life OS — Friends Tab Prototype",
+  "path": "/lifeos-design/process/design_history/stage5-friends-prototype.html",
+  "sub": "process/design_history",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Life OS — Diary Prototype v2",
+  "path": "/lifeos-design/process/design_history/stage5-diary-prototype.html",
+  "sub": "process/design_history",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Life OS — Briefing Prototype",
+  "path": "/lifeos-design/process/design_history/stage3-briefing-prototype.html",
+  "sub": "process/design_history",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Stage 10 — v0.9.4 Changes",
+  "path": "/lifeos-design/process/design_history/stage10-v094.html",
+  "sub": "process/design_history",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Life OS — Design Moodboard v2",
+  "path": "/lifeos-design/process/design_history/stage1-2-moodboard.html",
+  "sub": "process/design_history",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "design2-ui-architecture",
+  "path": "/lifeos-design/process/design2-ui-architecture.html",
+  "sub": "process",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "Life OS — Todo / DONE 소요일 시안 (2026-05-25)",
+  "path": "/lifeos-design/done-duration-mockup.html",
+  "sub": "",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "stage9-worktree-2026-05-25",
+  "path": "/lifeos-design/archive/stage9-worktree-2026-05-25.html",
+  "sub": "archive",
+  "date": "2026-05-26"
+ },
+ {
+  "group": "LifeOS 디자인",
+  "title": "2026-05-12_v2.0_postmortem",
+  "path": "/lifeos-design/2026-05-12_v2.0_postmortem.html",
+  "sub": "",
+  "date": "2026-05-26"
+ }
+]

@@ -33,3 +33,9 @@ a:hover>.wk-shot{border-color:var(--fg)}
 .wk-about{display:grid;grid-template-columns:1fr 1.6fr;gap:40px}.wk-about h2{font-size:30px;font-weight:300;line-height:1.35;margin:0}
 .wk-links{display:flex;flex-wrap:wrap;gap:20px;font-weight:700}.wk-links a{box-shadow:inset 0 -.36em var(--accent)}
 @media(max-width:760px){.wk-about{grid-template-columns:1fr}}
+.wk-steps6{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:24px}.wk-steps6 figure{margin:0}.wk-steps6 img{width:100%;display:block;border:1px solid var(--line)}.wk-steps6 figcaption{font-size:14px;margin-top:8px}.wk-steps6 b{display:block}
+.wk-full{display:block;width:100%;border:1px solid var(--line);margin-top:20px}
+@media(max-width:760px){.wk-steps6{grid-template-columns:1fr}}
+
+.wk-more{display:flex;gap:20px;flex-wrap:wrap;margin:14px 0 22px;font-weight:700}
+.wk-more a{color:#000;text-decoration:none;border-bottom:3px solid #ffd900}

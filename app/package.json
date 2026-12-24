@@ -5,6 +5,7 @@
   "scripts": {
     "build:research": "node ../scripts/build-phd-linked-package.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/add-works-button.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

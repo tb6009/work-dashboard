@@ -17,7 +17,7 @@ def shot(url, dest, w=1280, h=860, size=960):
     png.unlink(missing_ok=True)
 
 rows = list(csv.DictReader(open(SITE / "꽁래쉬/03_분석/08_검색의도_5단계.csv", encoding="utf-8-sig")))
-def brand(r): return "브랜드명 포함" if r["꽁래쉬 포함"].strip().lower() in ("y", "yes", "true", "1", "o", "예", "포함") else "브랜드명 없음"
+def brand(r): return "꽁래쉬" if r["꽁래쉬 포함"].strip().lower() in ("y", "yes", "true", "1", "o", "예", "포함") else "다른 브랜드" if any(b in r["문구"] for b in ("깜빡", "올리오", "코링코", "피카소", "필리밀리")) else "브랜드명 없음"
 cols = [[r["기존여정"].split("_", 1)[-1] for r in rows], [r["명칭"] for r in rows], [brand(r) for r in rows]]
 W, H, NW, GAP, TOP = 720, 380, 12, 14, 44
 X = [120, 345, 574]

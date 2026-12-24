@@ -126,15 +126,6 @@
   "sections": []
  },
  {
-  "group": "DataViz 작업 히스토리",
-  "deck": "AI 작업 기록의 시각화",
-  "path": "/dataviz-history/index.html",
-  "image": "/outcome-covers/89ea995d7c.jpg",
-  "count": 1,
-  "latest": "2026-10-11",
-  "sections": []
- },
- {
   "group": "Value-up 인포그래픽",
   "deck": "Value-up 연구회를 한눈에",
   "path": "/valueup-infographics/index.html",

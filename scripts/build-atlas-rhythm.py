@@ -73,7 +73,7 @@ page = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
 .wk-nav{{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #e6e6e6;font-weight:700}}
 .wk-nav a{{color:#000;text-decoration:none;border-bottom:3px solid #ffd900}}
 .embed .wk-nav{{display:none}}</style></head><body><script>if(self!==top)document.documentElement.classList.add("embed")</script>
-<nav class="wk-nav"><a href="/outcome">← jiniius Works</a><a href="/outcome/atlas">Atlas of AI Practice</a><a href="/outcome/insights.html">분야별 작업 방식</a><a href="/outcome/atlas/process">지도를 만든 과정</a></nav>
+<nav class="wk-nav"><a href="/outcome">← jiniius Works</a><a href="/outcome/atlas">Atlas of AI Practice</a><a href="/outcome/insights.html">분야별 작업 방식</a><a href="/dataviz-history/index.html">지도를 만든 과정</a></nav>
 {body}<script>{js}</script></body></html>"""
 
 for bad in ("맨프레드", "보고살피다", "00_personal", "05_phD", "docs/logs", "/Users/", ".xlsx", ".md\"", "박준희", "김청"):

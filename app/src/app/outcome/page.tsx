@@ -48,6 +48,13 @@ export default function OutcomePage() {
               <p className="wk-links"><Link href="/outcome/atlas">지도 펼치기 →</Link></p>
             </div>
           </div>
+          <div className="wk-about" style={{ marginTop: 48 }}>
+            <h2><a href="/image-case-studies/visual-grammar-spatial/index.html">이미지를 만드는 선택<img className="wk-shot" src="/outcome-covers/special-visual-grammar.jpg" alt="시각문법 수업 포스터 첫 화면" style={{ marginTop: 16 }} /></a></h2>
+            <div>
+              <p style={{ marginTop: 0 }}>앵글, 심도, 색, 렌즈 같은 선택을 AI 이미지로 비교하는 시각문법 수업 포스터입니다. 의도를 정하고, 고르고, 결과를 보며 고칩니다.</p>
+              <p className="wk-links"><a href="/image-case-studies/visual-grammar-spatial/index.html">포스터 펼치기 →</a></p>
+            </div>
+          </div>
         </section>
         <hr className="wk-rule" />
 

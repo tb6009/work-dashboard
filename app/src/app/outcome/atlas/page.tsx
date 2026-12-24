@@ -16,7 +16,7 @@ export default function AtlasPage() {
           <p className="wk-kicker"><Link href="/outcome">← Works</Link></p>
           <h1 style={{ fontSize: 34, fontWeight: 300, margin: '0 0 8px' }}>Atlas of AI Practice</h1>
           <p className="wk-deck">2026년 2월부터 12월까지의 AI 작업을 폴더, 프로젝트, 시간의 흐름으로 그린 A1 지도입니다.</p>
-          <p className="wk-more"><Link href="/outcome/atlas/process">지도를 만든 과정 →</Link><a href="/outcome/insights.html">분야별 작업 방식 직접 눌러 보기 →</a><a href="/outcome/rhythm.html">일별 작업 리듬 →</a></p>
+          <p className="wk-more"><a href="/dataviz-history/index.html">지도를 만든 과정 →</a><a href="/outcome/insights.html">분야별 작업 방식 직접 눌러 보기 →</a><a href="/outcome/rhythm.html">일별 작업 리듬 →</a></p>
           <div className="wk-poster" dangerouslySetInnerHTML={{ __html: poster.svg }} />
         </div>
         <hr className="wk-rule" />

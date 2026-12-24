@@ -1302,13 +1302,6 @@
   "date": "2026-10-11"
  },
  {
-  "group": "DataViz 작업 히스토리",
-  "title": "AI 작업 계보 시각화 히스토리",
-  "path": "/dataviz-history/index.html",
-  "sub": "",
-  "date": "2026-10-11"
- },
- {
   "group": "박사 연구모델",
   "title": "최종설문 패키지 v0.94",
   "path": "/phd-research-model/질문_검토_최종설문_README.html",

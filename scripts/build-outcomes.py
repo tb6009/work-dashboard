@@ -25,7 +25,8 @@ for line in log.splitlines():
 items = []
 for p in sorted(PUB.rglob("*.html")):
     rel = p.relative_to(PUB)
-    if len(rel.parts) < 2: continue
+    # dataviz-history는 Atlas의 「지도를 만든 과정」으로만 연결한다. /outcome 아래 화면도 목록에 넣지 않는다.
+    if len(rel.parts) < 2 or rel.parts[0] in ("dataviz-history", "outcome"): continue
     t = p.read_text(encoding="utf-8", errors="ignore")
     m = re.search(r"<title[^>]*>(.*?)</title>", t, re.S | re.I)
     title = html.unescape(re.sub(r"\s+", " ", m.group(1)).strip()) if m else ""

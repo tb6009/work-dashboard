@@ -3,6 +3,7 @@ import Link from 'next/link';
 import PageShell from '@/components/layout/PageShell';
 import outcomes from '@/data/outcomes.json';
 import covers from '@/data/outcome-covers.json';
+import atlasCover from '@/data/atlas-cover.json';
 import './works.css';
 
 export const metadata = { title: 'jiniius Works' };
@@ -25,6 +26,10 @@ export default function OutcomePage() {
 
         <section className="wk-pad">
           <p className="wk-kicker">About · jiniius system</p>
+          <figure className="wk-fig">
+            <img src="/jiniius-system/intro/sankey.svg" alt="검색 문구 131개가 구매 여정, 검색 의도, 브랜드명 포함 여부로 나뉘는 생키 다이어그램" />
+            <figcaption>대표 이미지 · 꽁래쉬 조사의 검색 자동완성 문구 131개. 브랜드명 없이 제품을 찾는 문구가 102개입니다.</figcaption>
+          </figure>
           <div className="wk-about">
             <h2>웹 데이터에서 찾는<br />기업의 다음 행동</h2>
             <div>
@@ -41,13 +46,38 @@ export default function OutcomePage() {
               </p>
             </div>
           </div>
+          <div className="wk-shots">
+            {([['report', '에버티/index.html', '기업별 종합 보고서'], ['network', '꽁래쉬/04_UI/02_꽁래쉬_5대군집_공백_심화보드.html', '검색 군집과 공백'],
+              ['eda', '에버티/03_분석/03_에버티_EDA_foundation2.html', '탐색적 데이터 분석'], ['dashboard', '디자인터칭데이_9개사/dashboard.html', '의왕 참가 기업 대시보드']] as const).map(([img, path, label]) => (
+              <a key={img} href={encodeURI('/jiniius-system/' + path)} target="_blank" rel="noreferrer">
+                <img className="wk-shot" src={`/jiniius-system/intro/${img}.jpg`} alt={label} loading="lazy" />
+                <span>{label}</span>
+              </a>
+            ))}
+          </div>
+          <div className="wk-about" style={{ marginTop: 40 }}>
+            <h2>연구 내용과<br />기대 효과</h2>
+            <div>
+              <p style={{ marginTop: 0 }}>검색 자동완성, 공개 후기, 기업의 상품 화면을 함께 읽습니다. 검색 관계망, 탐색적 데이터 분석, 디자인 진단을 기업별 보고서 한 권으로 묶습니다.</p>
+              <ul>
+                <li>상세 페이지와 포장에서 먼저 바꿀 것을 근거를 가지고 정합니다.</li>
+                <li>한정된 광고비를 쓸 검색어와 문구의 후보를 좁힙니다.</li>
+                <li>바꾼 뒤 같은 기준으로 비교해 다음 결정을 내립니다.</li>
+              </ul>
+              <p className="wk-meta">기대 효과입니다. 매출이나 전환 효과는 아직 검증 전입니다.</p>
+            </div>
+          </div>
+          <div className="wk-about" style={{ marginTop: 40 }}>
+            <h2>의왕시·경기도<br />기업과의 협업</h2>
+            <p style={{ margin: 0 }}>지니어스는 지역 기업의 발전을 위해 지원을 받아 협업합니다. 2026년 의왕시 디자인터칭데이는 의왕시와 AIPLUS 문화예술기술융합앵커사업단이 주관하고, AGU벤처기업협회와 의왕시여성기업인협의회가 협력합니다. 재원은 RISE Value-up 지원과 의왕시 앵커 예산입니다.</p>
+          </div>
         </section>
         <hr className="wk-rule" />
 
         <section className="wk-pad">
           <p className="wk-kicker">Special</p>
           <div className="wk-about">
-            <h2><Link href="/outcome/atlas">Atlas of AI Practice</Link></h2>
+            <h2><Link href="/outcome/atlas">Atlas of AI Practice<img className="wk-shot" src={atlasCover.src} alt="Atlas of AI Practice 지도" style={{ marginTop: 16 }} /></Link></h2>
             <div>
               <p style={{ marginTop: 0 }}>2026년의 AI 작업을 폴더, 프로젝트, 시간의 흐름으로 그린 A1 지도입니다. 생각이 가지가 되는 과정을 한 장에 담았습니다.</p>
               <p className="wk-links"><Link href="/outcome/atlas">지도 펼치기 →</Link></p>

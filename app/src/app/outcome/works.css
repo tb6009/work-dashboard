@@ -34,3 +34,6 @@ a:hover>.wk-shot{border-color:var(--fg)}
 .wk-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:24px 0}.wk-steps div{border-top:2px solid var(--fg);padding-top:10px;font-size:15px}.wk-steps b{display:block}
 .wk-links{display:flex;flex-wrap:wrap;gap:20px;font-weight:700}.wk-links a{box-shadow:inset 0 -.36em var(--accent)}
 @media(max-width:760px){.wk-about,.wk-steps{grid-template-columns:1fr}}
+.wk-fig{margin:0 0 40px}.wk-fig img{width:100%;display:block}.wk-fig figcaption{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+.wk-shots{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:32px}.wk-shots span{display:block;font-size:14px;font-weight:700;margin-top:6px}
+@media(max-width:760px){.wk-shots{grid-template-columns:1fr}}

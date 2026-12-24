@@ -27,9 +27,9 @@ export default function OutcomePage() {
         <section className="wk-pad">
           <p className="wk-kicker">About</p>
           <div className="wk-about">
-            <h2><a href="/jiniius-system/about.html" target="_blank" rel="noreferrer">jiniius system<img className="wk-shot" src="/jiniius-system/intro/process.svg" alt="jiniius 연구 흐름도" style={{ marginTop: 16 }} /></a></h2>
+            <h2><a href="/jiniius-system/about.html" target="_blank" rel="noreferrer">jiniius system<img className="wk-shot" src="/jiniius-system/intro/compass-flow.svg" alt="지니어스 컴파스 진행 순서" style={{ marginTop: 16 }} /></a></h2>
             <div>
-              <p style={{ marginTop: 0 }}>검색어와 후기에서 고객의 질문을 찾아, 지역 중소기업이 먼저 바꿀 일을 정하는 연구입니다. 의왕시 디자인터칭데이 기업과 함께 진행합니다.</p>
+              <p style={{ marginTop: 0 }}>검색어와 후기에서 고객의 질문을 찾아, 지역 중소기업이 먼저 바꿀 일을 정하는 연구입니다. 결과는 지니어스 컴파스의 공백 지도와 방향 제안으로 나옵니다. 의왕시 디자인터칭데이 기업과 함께 진행합니다.</p>
               <p className="wk-links">
                 <a href="/jiniius-system/about.html" target="_blank" rel="noreferrer">연구 소개 →</a>
                 <a href="/jiniius-system/index.html" target="_blank" rel="noreferrer">jiniius 시스템 ↗</a>

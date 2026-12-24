@@ -1,52 +1,115 @@
+/* eslint-disable @next/next/no-img-element, @next/next/no-page-custom-font */
+import Link from 'next/link';
 import PageShell from '@/components/layout/PageShell';
 import outcomes from '@/data/outcomes.json';
+import covers from '@/data/outcome-covers.json';
+import './works.css';
 
-type Item = (typeof outcomes)[number];
-
-export const metadata = { title: 'Work Outcome' };
-
-function Row({ item, showGroup }: { item: Item; showGroup?: boolean }) {
-  return (
-    <li style={{ display: 'flex', gap: 'var(--sp-4)', padding: '6px 0', borderBottom: 'var(--border-1)', fontSize: 'var(--text-sm)' }}>
-      <span style={{ color: 'var(--gray-400)', flexShrink: 0, width: 88 }}>{item.date}</span>
-      <a href={encodeURI(item.path)} target="_blank" rel="noreferrer" style={{ color: 'var(--black)', flex: 1 }}>{item.title}</a>
-      <span style={{ color: 'var(--gray-400)', fontSize: 'var(--text-xs)' }}>{showGroup ? item.group : item.sub}</span>
-    </li>
-  );
-}
+export const metadata = { title: 'jiniius Works' };
+const no = (n: number) => String(n).padStart(2, '0');
 
 export default function OutcomePage() {
-  // outcomes.json은 최신순으로 저장돼 있어, 묶음도 최근 갱신 순서가 된다.
-  const groups = new Map<string, Item[]>();
-  for (const item of outcomes) {
-    if (!groups.has(item.group)) groups.set(item.group, []);
-    groups.get(item.group)!.push(item);
-  }
-  const h2 = { fontSize: 'var(--text-lg)', fontWeight: 700, margin: 'var(--sp-10) 0 var(--sp-4)' } as const;
-
+  const [top, ...rest] = covers;
+  const latest = outcomes[0]?.date ?? '';
   return (
     <PageShell active="outcome">
-      <h1 style={{ fontSize: 'var(--text-2xl)', fontWeight: 700 }}>Work Outcome</h1>
-      <p style={{ color: 'var(--gray-500)', fontSize: 'var(--text-sm)' }}>
-        사이트에 올린 결과 페이지 {outcomes.length}개 · 묶음 {groups.size}개. 날짜는 사이트에 처음 올린 날입니다.
-      </p>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@200;400;700&display=swap" />
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+      <main className="wk">
+        <div className="wk-head"><span></span><span>{latest} · {covers.length} projects · {outcomes.length} pages</span></div>
+        <header className="wk-pad" style={{ paddingTop: 0 }}>
+          <h1 className="wk-title"><small>jiniius</small><span>Works</span></h1>
+          <p className="wk-lead">연구, 디자인, 기업 조사에서 만든 결과를 한 권으로 모았습니다. 최근에 갱신한 작업부터 실었습니다.</p>
+        </header>
+        <hr className="wk-rule" />
 
-      <h2 style={h2}>최근 30개</h2>
-      <ul style={{ listStyle: 'none', padding: 0 }}>
-        {outcomes.slice(0, 30).map(i => <Row key={i.path} item={i} showGroup />)}
-      </ul>
+        <section className="wk-pad">
+          <p className="wk-kicker">About · jiniius system</p>
+          <div className="wk-about">
+            <h2>웹 데이터에서 찾는<br />기업의 다음 행동</h2>
+            <div>
+              <p style={{ marginTop: 0 }}>지니어스는 디자인대학 교수이자 연구자가 시작한 프로젝트입니다. 웹에서 관찰한 고객의 관심과 불편이 지역 중소기업의 결정에 어떤 도움을 주는지 연구합니다. 검색어와 후기에서 고객의 질문을 찾고, 기업의 설명과 비교해 무엇을 먼저 바꿀지 제안합니다.</p>
+              <div className="wk-steps">
+                <div><b>관찰</b>조사 범위를 정하고, 검색 추천과 공개 후기를 같은 조건으로 반복 수집합니다.</div>
+                <div><b>해석</b>검색 관계망과 군집을 살펴 고객의 질문을 정리하고 기업의 답과 대조합니다.</div>
+                <div><b>검증</b>바꿀 일의 순서를 정하고, 변경 전후를 같은 기준으로 비교합니다.</div>
+              </div>
+              <p className="wk-meta">검색 추천은 화면에 노출된 관계이며 실제 구매 경로나 매출을 뜻하지 않습니다.</p>
+              <p className="wk-links">
+                <a href="/jiniius-system/index.html" target="_blank" rel="noreferrer">jiniius 시스템 ↗</a>
+                <a href="/jiniius-system/about.html" target="_blank" rel="noreferrer">연구 소개 ↗</a>
+              </p>
+            </div>
+          </div>
+        </section>
+        <hr className="wk-rule" />
 
-      <h2 style={h2}>프로젝트별 전체</h2>
-      {[...groups].map(([name, items]) => (
-        <details key={name} style={{ border: 'var(--border-1)', background: 'var(--white)', padding: 'var(--sp-4)', marginBottom: 'var(--sp-3)' }}>
-          <summary style={{ cursor: 'pointer', fontWeight: 600 }}>
-            {name} <span style={{ color: 'var(--gray-400)', fontWeight: 400 }}>{items.length}개 · 최근 {items[0].date}</span>
-          </summary>
-          <ul style={{ listStyle: 'none', padding: 0, marginTop: 'var(--sp-3)' }}>
-            {items.map(i => <Row key={i.path} item={i} />)}
-          </ul>
-        </details>
-      ))}
+        <section className="wk-pad">
+          <p className="wk-kicker">Special</p>
+          <div className="wk-about">
+            <h2><Link href="/outcome/atlas">Atlas of AI Practice</Link></h2>
+            <div>
+              <p style={{ marginTop: 0 }}>2026년의 AI 작업을 폴더, 프로젝트, 시간의 흐름으로 그린 A1 지도입니다. 생각이 가지가 되는 과정을 한 장에 담았습니다.</p>
+              <p className="wk-links"><Link href="/outcome/atlas">지도 펼치기 →</Link></p>
+            </div>
+          </div>
+        </section>
+        <hr className="wk-rule" />
+
+        {top && (
+          <section className="wk-pad">
+            <p className="wk-kicker">Cover story</p>
+            <div className="wk-cover">
+              <a href={encodeURI(top.path)} target="_blank" rel="noreferrer"><img className="wk-shot" src={top.image} alt="" /></a>
+              <div>
+                <h2><a href={encodeURI(top.path)} target="_blank" rel="noreferrer">{top.group}</a></h2>
+                <p className="wk-deck">{top.deck}</p>
+                <p className="wk-meta">{top.latest} · {top.count} pages</p>
+                <ul className="wk-sec">
+                  {top.sections.map(s => <li key={s.path}><a href={encodeURI(s.path)} target="_blank" rel="noreferrer">{s.title}</a></li>)}
+                </ul>
+              </div>
+            </div>
+          </section>
+        )}
+        <hr className="wk-rule" />
+
+        <section className="wk-pad">
+          <p className="wk-kicker">Features</p>
+          <div className="wk-grid">
+            {rest.map((c, i) => (
+              <article key={c.group}>
+                <a href={encodeURI(c.path)} target="_blank" rel="noreferrer">
+                  <img className="wk-shot" src={c.image} alt="" loading="lazy" />
+                  <h3><span className="wk-no">{no(i + 2)}</span>{c.group}</h3>
+                </a>
+                <p className="wk-deck">{c.deck}</p>
+                <p className="wk-meta">{c.latest} · {c.count} pages</p>
+                {c.sections.length > 0 && (
+                  <ul className="wk-sec">
+                    {c.sections.slice(0, 3).map(s => <li key={s.path}><a href={encodeURI(s.path)} target="_blank" rel="noreferrer">{s.title}</a></li>)}
+                  </ul>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+        <hr className="wk-rule" />
+
+        <section className="wk-pad">
+          <p className="wk-kicker">Index · 전체 페이지</p>
+          {covers.map(c => (
+            <details key={c.group}>
+              <summary><span>{c.group}</span><span className="wk-meta">{c.count}</span></summary>
+              <ul>
+                {outcomes.filter(o => o.group === c.group).map(o => (
+                  <li key={o.path}><a href={encodeURI(o.path)} target="_blank" rel="noreferrer">{o.title}</a></li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </section>
+      </main>
     </PageShell>
   );
 }

@@ -19,7 +19,7 @@ const NAV_ITEMS: Array<{ key: NavKey; label: string; href: string }> = [
   { key: 'monthly',  label: '월간',     href: `/monthly/${nowMonthId()}` },
   { key: 'yearly',   label: '연간',     href: `/yearly/${nowYear()}` },
   { key: 'projects', label: '프로젝트', href: '/projects' },
-  { key: 'outcome',  label: 'Work Outcome', href: '/outcome' },
+  { key: 'outcome',  label: 'Works', href: '/outcome' },
 ];
 
 interface Props {
@@ -62,7 +62,7 @@ export default function Topbar({
           </div>
           <div style={{ lineHeight: 1.2 }}>
             <div style={{ fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--black)' }}>
-              {active === 'current' ? 'JINIIUS' : '박진현'} Work Dashboard
+              {active === 'current' ? 'jiniius' : '박진현'} Work Dashboard
             </div>
             <div
               style={{

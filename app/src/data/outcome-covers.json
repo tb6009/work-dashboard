@@ -1,0 +1,296 @@
+[
+ {
+  "group": "기람테크",
+  "deck": "딥체크 전시에서 회사 소개와 웹사이트까지",
+  "path": "/gilam/index.html",
+  "image": "/outcome-covers/38c75d1db3.jpg",
+  "count": 29,
+  "latest": "2026-12-22",
+  "sections": [
+   {
+    "title": "기람테크 부스 공간 비교",
+    "path": "/gilam/booth/index.html"
+   },
+   {
+    "title": "기람테크 디자인 파운데이션 · v0.15",
+    "path": "/gilam/design-system/index.html"
+   },
+   {
+    "title": "버전2- 콘텐츠 디자인 · 기람테크",
+    "path": "/gilam/exhibit16/index.html"
+   },
+   {
+    "title": "기람테크 브랜드 콘셉트 PT",
+    "path": "/gilam/pt/brand/index.html"
+   },
+   {
+    "title": "기람테크 Foundation 회사 소개자료 v1.4",
+    "path": "/gilam/pt/foundation/index.html"
+   }
+  ]
+ },
+ {
+  "group": "jiniius 시스템",
+  "deck": "검색어와 후기에서 고객의 질문을 찾는 기업 조사",
+  "path": "/jiniius-system/index.html",
+  "image": "/outcome-covers/4051cadf63.jpg",
+  "count": 86,
+  "latest": "2026-12-16",
+  "sections": [
+   {
+    "title": "사랑받는 브랜드를 연구하는 방법",
+    "path": "/jiniius-system/00_방법론/index.html"
+   },
+   {
+    "title": "10. 꽁래쉬 · 시장과 디자인 실행안",
+    "path": "/jiniius-system/꽁래쉬/index.html"
+   },
+   {
+    "title": "11. 에버티 · 시장과 디자인 실행안",
+    "path": "/jiniius-system/에버티/index.html"
+   },
+   {
+    "title": "TOUN28 사례",
+    "path": "/jiniius-system/04_케이스스터디/TOUN28/index.html"
+   }
+  ]
+ },
+ {
+  "group": "이미지 케이스",
+  "deck": "생성 이미지 제작 사례 모음",
+  "path": "/image-case-studies/index.html",
+  "image": "/outcome-covers/52c5ed7baa.jpg",
+  "count": 28,
+  "latest": "2026-10-22",
+  "sections": [
+   {
+    "title": "001 아이엔 · Image Case Study",
+    "path": "/image-case-studies/001_아이엔/index.html"
+   },
+   {
+    "title": "002 RL Purple · 전체 이미지와 제작 기록",
+    "path": "/image-case-studies/002_RL_purple/index.html"
+   },
+   {
+    "title": "003 밤 시각데이터",
+    "path": "/image-case-studies/003_밤_시각데이터/index.html"
+   },
+   {
+    "title": "이미지를 만드는 선택 · 시각문법 수업 포스터",
+    "path": "/image-case-studies/visual-grammar-spatial/index.html"
+   },
+   {
+    "title": "이미지를 만드는 두 가지 길 · 이미지 제작프로세스최적화",
+    "path": "/image-case-studies/001_아이엔/process-report/index.html"
+   }
+  ]
+ },
+ {
+  "group": "박사 연구모델",
+  "deck": "생성형 AI 사용과 업무 성과의 연구 모델",
+  "path": "/phd-research-model/index.html",
+  "image": "/outcome-covers/9b5008f88a.jpg",
+  "count": 146,
+  "latest": "2026-10-18",
+  "sections": [
+   {
+    "title": "연구 문서",
+    "path": "/phd-research-model/linked-package/index.html"
+   },
+   {
+    "title": "디자이너의 일과 역량 — 연구 index v0.96",
+    "path": "/phd-research-model/v0.96/index.html"
+   },
+   {
+    "title": "디자이너의 일과 역량 — 연구 v0.96",
+    "path": "/phd-research-model/v0.96/검증이력/요약본추가전_20261018/index.html"
+   }
+  ]
+ },
+ {
+  "group": "Value-up 터칭데이",
+  "deck": "기업 진단에서 교수 연결까지",
+  "path": "/valueup-touchingday/index.html",
+  "image": "/outcome-covers/c222f9ca33.jpg",
+  "count": 1,
+  "latest": "2026-10-11",
+  "sections": []
+ },
+ {
+  "group": "디자인터칭데이",
+  "deck": "의왕시 기업과 대학의 만남",
+  "path": "/design-touching-day/index.html",
+  "image": "/outcome-covers/2b22c8f88b.jpg",
+  "count": 1,
+  "latest": "2026-10-11",
+  "sections": []
+ },
+ {
+  "group": "DataViz 작업 히스토리",
+  "deck": "AI 작업 기록의 시각화",
+  "path": "/dataviz-history/index.html",
+  "image": "/outcome-covers/89ea995d7c.jpg",
+  "count": 1,
+  "latest": "2026-10-11",
+  "sections": []
+ },
+ {
+  "group": "Value-up 인포그래픽",
+  "deck": "Value-up 연구회를 한눈에",
+  "path": "/valueup-infographics/index.html",
+  "image": "/outcome-covers/6dc111a5e0.jpg",
+  "count": 1,
+  "latest": "2026-09-30",
+  "sections": []
+ },
+ {
+  "group": "KCS 학습모듈 이미지",
+  "deck": "AI 비주얼 스토리텔링 교재 도판",
+  "path": "/kcs-module-images/index.html",
+  "image": "/outcome-covers/ada3202d34.jpg",
+  "count": 1,
+  "latest": "2026-09-30",
+  "sections": []
+ },
+ {
+  "group": "이미지 프로세스 최적화",
+  "deck": "이미지 제작 절차의 정리",
+  "path": "/image-process-optimization/index.html",
+  "image": "/outcome-covers/b07111a6f3.jpg",
+  "count": 5,
+  "latest": "2026-09-24",
+  "sections": []
+ },
+ {
+  "group": "계원 입시 커뮤니케이션",
+  "deck": "입시 메시지와 화면 시안",
+  "path": "/kaywon-process/index.html",
+  "image": "/outcome-covers/8c7105328e.jpg",
+  "count": 7,
+  "latest": "2026-09-21",
+  "sections": [
+   {
+    "title": "캐릭터 관련 전공 비교 캐러셀 · 계원 입시 커뮤니케이션",
+    "path": "/kaywon-process/v/character-major/index.html"
+   },
+   {
+    "title": "PLAY 5.5 캐러셀 3종 파일럿 — 80점 게이트의 출발점 · 계원 입시 커뮤니케이션",
+    "path": "/kaywon-process/v/play55-pilot/index.html"
+   },
+   {
+    "title": "SET A 모바일 재설계 — 이후 모든 세트의 기준 · 계원 입시 커뮤니케이션",
+    "path": "/kaywon-process/v/set1-v2/index.html"
+   },
+   {
+    "title": "5개 독립 캐러셀 A~E 1차 — 40페이지 · 계원 입시 커뮤니케이션",
+    "path": "/kaywon-process/v/sets-a-e-v1/index.html"
+   },
+   {
+    "title": "SET C·D·E 독립 제작 1차 · 계원 입시 커뮤니케이션",
+    "path": "/kaywon-process/v/sets345-v1/index.html"
+   }
+  ]
+ },
+ {
+  "group": "아이엔 컨셉 작업",
+  "deck": "임차인 케어 서비스의 타깃과 컨셉",
+  "path": "/ien-process/index.html",
+  "image": "/outcome-covers/f431b62cdf.jpg",
+  "count": 31,
+  "latest": "2026-09-21",
+  "sections": [
+   {
+    "title": "A3 무드보드 3안 — v0.1 · 임차in케어",
+    "path": "/ien-process/04_산출물/20260919_브랜드무드보드_v0.1/index.html"
+   },
+   {
+    "title": "브랜드 무드보드 3안 — v0.2 · 임차in케어",
+    "path": "/ien-process/04_산출물/20260919_브랜드무드보드_v0.2/index.html"
+   },
+   {
+    "title": "임차in케어 · 독립 디자인 3세트",
+    "path": "/ien-process/04_산출물/20260920_독립컨셉_3세트_v0.5/index.html"
+   },
+   {
+    "title": "임차in케어 · 독립 디자인 3세트",
+    "path": "/ien-process/04_산출물/20260920_독립컨셉_3세트_모바일UI_A4_v0.6/index.html"
+   },
+   {
+    "title": "임차in케어 — 맑은 시선, 따뜻한 연결",
+    "path": "/ien-process/04_산출물/20260920_맑은시선_코랄_4단계_v0.4/index.html"
+   }
+  ]
+ },
+ {
+  "group": "마음이 캐릭터",
+  "deck": "캐릭터의 비율, 표정, 색",
+  "path": "/higgsfield-maeumi-portfolio/index.html",
+  "image": "/outcome-covers/f386facf62.jpg",
+  "count": 1,
+  "latest": "2026-08-29",
+  "sections": []
+ },
+ {
+  "group": "LifeOS 디자인",
+  "deck": "하루를 기록하는 앱의 정보구조 시안",
+  "path": "/lifeos-design/index.html",
+  "image": "/outcome-covers/be4b78c7b5.jpg",
+  "count": 49,
+  "latest": "2026-08-23",
+  "sections": []
+ },
+ {
+  "group": "에이전트 수업",
+  "deck": "비개발자를 위한 에이전트 만들기",
+  "path": "/agent-class-process/index.html",
+  "image": "/outcome-covers/3c0a416095.jpg",
+  "count": 1,
+  "latest": "2026-08-14",
+  "sections": []
+ },
+ {
+  "group": "SYNC 프로세스",
+  "deck": "SYNC 작업 과정",
+  "path": "/sync-process-portfolio/index.html",
+  "image": "/outcome-covers/3dc7de1bcc.jpg",
+  "count": 1,
+  "latest": "2026-08-12",
+  "sections": []
+ },
+ {
+  "group": "SYNC 프레임워크",
+  "deck": "SYNC 프레임워크 소개",
+  "path": "/sync-portfolio/index.html",
+  "image": "/outcome-covers/07b60aa7d3.jpg",
+  "count": 1,
+  "latest": "2026-08-10",
+  "sections": []
+ },
+ {
+  "group": "개별 포트폴리오",
+  "deck": "프로젝트별 단독 소개 페이지",
+  "path": "/portfolio/edupeace-chatbot/index.html",
+  "image": "/outcome-covers/bc9aedfc8f.jpg",
+  "count": 3,
+  "latest": "2026-07-23",
+  "sections": [
+   {
+    "title": "주방 이미지 투시 보정 프로세스",
+    "path": "/portfolio/kitchen-perspective/index.html"
+   },
+   {
+    "title": "콕스타 접시팬 마케팅 이미지 — 작업 히스토리",
+    "path": "/portfolio/kochstar-image-history/index.html"
+   }
+  ]
+ },
+ {
+  "group": "워크 대시보드 디자인",
+  "deck": "작업 기록을 보여 주는 화면 설계",
+  "path": "/workdashboard-design/index.html",
+  "image": "/outcome-covers/a6549abda3.jpg",
+  "count": 14,
+  "latest": "2026-05-28",
+  "sections": []
+ }
+]

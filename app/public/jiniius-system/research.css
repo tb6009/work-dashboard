@@ -4,7 +4,7 @@ a{color:var(--fg);text-underline-offset:4px}a:hover,a:focus-visible{background:v
 .menu a{text-decoration:none}.menu a:first-child{margin-right:auto;font:700 21px var(--en);letter-spacing:.06em}.menu [aria-current]{box-shadow:inset 0 -7px var(--accent)}
 .wrap,.page{max-width:1120px;margin:auto;background:var(--bg);border:1px solid var(--line);padding:34px 72px 64px}
 .ey,.no,.tl .d,.byline,figcaption,.note{font:13px/1.7 var(--mono);letter-spacing:.015em}
-.ey{letter-spacing:.07em;text-transform:uppercase}
+.ey{letter-spacing:.07em}
 .intro{display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:20px;padding:52px 0 32px}
 .intro h1,.paper h1{font-size:56px;line-height:1.17;letter-spacing:-.06em;font-weight:400;margin:20px 0 24px}
 .intro h1 span{box-shadow:inset 0 -.34em var(--accent)}

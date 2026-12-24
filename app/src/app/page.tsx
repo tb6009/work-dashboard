@@ -27,7 +27,7 @@ import type { ProjectContribution, ProjectType } from '@/types/dashboard';
 function ResearchIntro() {
   return (
     <aside aria-label="지니어스 연구 소개" style={{ marginBottom: 32, padding: '18px 22px', background: '#fff', color: '#000', borderBlock: '1px solid #000', lineHeight: 1.7, wordBreak: 'keep-all' }}>
-      <a href="/jiniius-system/index.html" style={{ color: '#000', fontWeight: 700, fontSize: 21, boxShadow: 'inset 0 -0.36em #ffd900' }}>JINIIUS　웹 데이터를 기업의 실행으로 연결하는 디자인 연구 ↗</a>
+      <a href="/jiniius-system/index.html" style={{ color: '#000', fontWeight: 700, fontSize: 21, boxShadow: 'inset 0 -0.36em #ffd900' }}>jiniius　웹 데이터를 기업의 실행으로 연결하는 디자인 연구 ↗</a>
       <p style={{ margin: '8px 0', fontSize: 15.5 }}>검색어와 후기에서 사용자가 해결하려는 문제(인텐트)를 추적합니다. 탐색적 데이터 분석(EDA)으로 반복되는 질문과 변화를 찾아 지역 중소기업이 디자인과 마케팅에서 먼저 바꿀 일을 제안합니다.</p>
       <div style={{ display: 'flex', gap: '6px 20px', flexWrap: 'wrap', fontSize: 14, textDecoration: 'underline' }}>
         <a href="/jiniius-system/about.html">연구 소개 · 분석 방법</a>
@@ -766,4 +766,4 @@ function EmptyState({ weekId }: { weekId: string }) {
   );
 }
 
-export const metadata = { title: "JINIIUS | Work Dashboard" };
+export const metadata = { title: "jiniius | Work Dashboard" };
